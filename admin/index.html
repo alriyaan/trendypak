@@ -251,9 +251,9 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 </style></head>
 <body>
 <div id="loginWrap"><div class="login-card">
-<div class="logo">Trendy<span>Pak</span><small>TRENDYPAK.COM · ADMIN PANEL</small></div>
-<p id="loginText">Admin password likhein</p>
-<input type="password" id="pw" placeholder="Admin password" autocomplete="current-password">
+<div class="logo">Trendy<span>Pak</span><small>TRENDYPAK.COM</small></div>
+<p id="loginText">Enter password</p>
+<input type="password" id="pw" placeholder="Enter password" autocomplete="current-password">
 <button onclick="doLogin()">Login</button>
 </div></div>
 <div class="topsticky"><header><div class="wrap"><div class="hrow">
@@ -331,7 +331,7 @@ let orders={},notifs=[],byCategory={},recent=[],totalOrders=0,range={from:'',to:
 let lastSeen=+localStorage.getItem('tp-admin-seen')||0;
 const IMG={};document.querySelectorAll('#image-assets img').forEach(i=>IMG[i.dataset.img]=i.src);
 document.querySelectorAll('[data-catimg]').forEach(i=>i.src=IMG[i.dataset.catimg]||'');
-function loginMode(){document.getElementById('loginText').textContent='Admin password likhein';}
+function loginMode(){document.getElementById('loginText').textContent='Enter password';}
 async function doLogin(){const v=document.getElementById('pw').value;if(!v)return alert('Password likhein');
 try{const r=await fetch('/api/login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})});
 const j=await r.json();if(j.ok)enter();else alert(j.error||'Password ghalat hai');}

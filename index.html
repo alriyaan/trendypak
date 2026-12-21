@@ -426,7 +426,7 @@ function doTrack(){
  var no=document.getElementById("t-order").value.trim(),phone=document.getElementById("t-phone").value.trim(),box=document.getElementById("trackResult"),btn=document.getElementById("t-btn");
  if(!no||!phone){box.innerHTML='<p style="color:#D92D20;font-weight:800">Please write both your order number and mobile number.</p>';return}
  btn.disabled=true;btn.textContent="Checking…";box.innerHTML='<p style="color:var(--mut);font-weight:700">Checking your order…</p>';
- fetch("api/track.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_no:no,phone:phone})})
+ fetch("/api/track.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_no:no,phone:phone})})
  .then(function(r){return r.json()}).then(function(j){
   btn.disabled=false;btn.textContent="Track Order";
   if(!j.ok){box.innerHTML='<p style="color:#D92D20;font-weight:800">'+esc(j.error||"Order not found. Please check the order number and mobile number.")+'</p>';return}
@@ -521,7 +521,7 @@ function placeOrder(){
  lastOrder={d:d,text:orderText(d),total:subtotal()+ship(),items:cartItems().map(function(x){return{name:x.p.name,q:x.q,price:x.p.price,img:x.p.img}}),no:"TP-"+String(Date.now()).slice(-6)};
  // Order backend par bhi save karo (admin panel ke liye). WhatsApp wala
  // rasta waisa hi hai — backend fail ho jaye to bhi order rukta nahi.
- try{fetch("api/order.php",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+ try{fetch("/api/order.php",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
   body:JSON.stringify({name:d.name,phone:d.phone,city:d.city,area:d.area,address:d.addr,note:d.note,
    items:cartItems().map(function(x){return{id:x.p.id,name:x.p.name,cat:x.p.cat,qty:x.q,price:x.p.price}})})})
   .then(function(r){return r.json()}).then(function(j){if(j&&j.order_no&&lastOrder)lastOrder.no=j.order_no}).catch(function(){});}catch(e){}

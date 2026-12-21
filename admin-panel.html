@@ -333,12 +333,12 @@ const IMG={};document.querySelectorAll('#image-assets img').forEach(i=>IMG[i.dat
 document.querySelectorAll('[data-catimg]').forEach(i=>i.src=IMG[i.dataset.catimg]||'');
 function loginMode(){document.getElementById('loginText').textContent='Admin password likhein';}
 async function doLogin(){const v=document.getElementById('pw').value;if(!v)return alert('Password likhein');
-try{const r=await fetch('api/login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})});
+try{const r=await fetch('/api/login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})});
 const j=await r.json();if(j.ok)enter();else alert(j.error||'Password ghalat hai');}
 catch(e){alert('Backend se rabta nahi ho saka. Panel trendypak.com par kholein, backend wahi chalega.');}}
 function enter(){document.getElementById('loginWrap').hidden=true;loadOrders();render();
 setInterval(loadOrders,30000);}
-async function logout(){try{await fetch('api/login.php',{method:'DELETE'})}catch(e){}location.reload();}
+async function logout(){try{await fetch('/api/login.php',{method:'DELETE'})}catch(e){}location.reload();}
 function setCat(c,btn){curCat=c;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.cat===c));
 document.getElementById('gridTitle').textContent=c==='all'?'All Products':CATNAME[c];render();
 document.getElementById('products').scrollIntoView({behavior:'smooth'});}
@@ -356,14 +356,14 @@ document.querySelectorAll('.dbtn').forEach(b=>b.classList.toggle('on',b===btn));
 document.getElementById('dateLabel').textContent=label;loadOrders();}
 async function loadOrders(){try{
 const q=new URLSearchParams();if(range.from)q.set('from',range.from);if(range.to)q.set('to',range.to);
-const r=await fetch('api/orders.php?'+q.toString());const j=await r.json();
+const r=await fetch('/api/orders.php?'+q.toString());const j=await r.json();
 if(!j.ok){if(r.status===401)document.getElementById('loginWrap').hidden=false;return}
 orders=j.by_product||{};byCategory=j.by_category||{};notifs=j.orders||[];recent=j.recent||[];totalOrders=j.total_orders||0;
 render();}catch(e){}}
 function copyCust(btn){navigator.clipboard.writeText(btn.dataset.copy).then(()=>{const o=btn.textContent;btn.textContent='Copy ho gaya ✓';setTimeout(()=>btn.textContent=o,1500)})}
 async function saveOrder(id,btn){const box=btn.closest('.ostatus');const body={id,status:box.querySelector('.o-st').value,courier:box.querySelector('.o-courier').value,tracking_no:box.querySelector('.o-track').value,tracking_url:box.querySelector('.o-url').value,markaz_order_no:box.querySelector('.o-markaz').value};
 btn.disabled=true;btn.textContent='Save ho raha hai…';
-try{const r=await fetch('api/update-order.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
+try{const r=await fetch('/api/update-order.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
 btn.textContent=j.ok?'Save ho gaya ✓':'Save nahi hua';if(j.ok){const o=notifs.find(x=>x.id===id);if(o)Object.assign(o,body);}}catch(e){btn.textContent='Save nahi hua'}
 setTimeout(()=>{btn.disabled=false;btn.textContent='Status save karo'},1800);}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -412,6 +412,6 @@ if(p.classList.contains('open')){p.scrollIntoView({behavior:'smooth'});
 const mx=recent.reduce((a,r)=>Math.max(a,r.id),0);
 if(mx>lastSeen){lastSeen=mx;localStorage.setItem('tp-admin-seen',String(mx));setTimeout(render,600);}}}
 loginMode();render();
-fetch('api/login.php').then(r=>r.json()).then(j=>{if(j.logged_in)enter()}).catch(()=>{});
+fetch('/api/login.php').then(r=>r.json()).then(j=>{if(j.logged_in)enter()}).catch(()=>{});
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 </script></body></html>

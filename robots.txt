@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin-panel.html
+Disallow: /admin-items.html
+Disallow: /api/
+
+Sitemap: https://trendypak.com/sitemap.xml

@@ -222,14 +222,14 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 #loginWrap[hidden]{display:none}
 html.tp-checking body{visibility:hidden}
 .login-card{background:#fff;border-radius:20px;padding:34px 30px;width:100%;max-width:400px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.login-card .logo{font-size:34px;text-align:left;width:fit-content;margin:0 auto}.login-card p{color:var(--mut);font-weight:600;margin:10px 0 16px}
+.login-card .logo{font-size:34px;text-align:left;width:fit-content;margin:0 auto}.login-card .logo small{text-align:justify;text-align-last:justify}.login-card p{color:var(--mut);font-weight:600;margin:10px 0 16px}
 .login-card input{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:16px;outline:none}
 .login-card input:focus{border-color:var(--teal)}
 .login-card button{width:100%;margin-top:14px;background:var(--orange);color:#fff;font-weight:800;font-size:16px;padding:14px;border-radius:12px}
 .login-card .forgot{display:inline-block;margin-top:16px;color:var(--teal);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;background:none;border:0;padding:4px}
 .login-card .login-msg{color:var(--teal-d);font-weight:700;font-size:14px;margin-top:14px;display:none}
 
-.datebar{margin-top:18px;background:linear-gradient(100deg,var(--teal-d),var(--teal) 60%,#11707F);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.datebar{margin-top:8px;background:linear-gradient(100deg,var(--teal-d),var(--teal) 60%,#11707F);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .datebar h2{font-size:22px;margin:0}
 .datebar .dsub{color:#C9E6EB;font-weight:700;font-size:13.5px}
 .dbtns{display:flex;gap:8px;flex-wrap:wrap}
@@ -305,7 +305,7 @@ html.tp-checking body{visibility:hidden}
 }
 
 /* Safa-style simple two-line orders box + equal section gaps */
-main.wrap>section{margin-top:18px}
+main.wrap>section{margin-top:8px}
 #notifPanel{margin-top:18px}
 .datebar{display:block;height:auto;min-height:0;padding:16px 18px;overflow:visible}
 .datebar .ddates{display:flex;align-items:center;gap:10px}
@@ -486,7 +486,7 @@ else if(kind==='7'||kind==='30'){const n=+kind;from=dstr(new Date(now-(n-1)*864e
 else if(kind==='custom'){from=document.getElementById('dFrom').value;to=document.getElementById('dTo').value;
 if(!from||!to)return alert('Please select both dates');if(from>to){const t=from;from=to;to=t}
 label=from+' to '+to}
-range={from,to,label};
+if(kind!=='custom'){document.getElementById('dFrom').value='';document.getElementById('dTo').value=''}range={from,to,label};
 document.querySelectorAll('.dbtn').forEach(b=>b.classList.toggle('on',b===btn));
 document.querySelector('.datebar').title=label;loadOrders();}
 async function loadOrders(){try{
@@ -517,14 +517,11 @@ const q=(document.getElementById('q').value||'').toLowerCase();
 const list=PRODUCTS.map((p,i)=>({...p,i})).filter(p=>(curCat==='all'||p.cat===curCat)&&(!q||p.name.toLowerCase().includes(q)||p.markaz.toLowerCase().includes(q)));
 document.getElementById('gridCount').textContent=list.length+' products';
 document.getElementById('grid').innerHTML=list.map(p=>{const net=p.sale-p.cost-215,qty=orders[p.i+1]||0;return `
-<article class="card" id="prod-${p.i+1}"><div class="ph"><img src="${IMG[p.img]||''}" alt="">
-<span class="cod">${p.stock}</span><span class="qtyb ${qty?'':'zero'}">${qty?'+'+qty+' order':'0 order'}</span></div>
-<div class="bd"><span class="ct">${CATNAME[p.cat]}</span><h3>${p.name}</h3>
-<div class="stars">★★★★★ <small>${p.stars} · ${p.sold.toLocaleString()} sold</small></div>
-<div class="adm-stock">Markaz: ${p.markaz}</div>
-<div class="adm-cost">Cost price (Markaz)<br><b>${fmt(p.cost)}</b></div>
-<div class="adm-sale">Sale price (ours)<br><b>${fmt(p.sale)}</b> <s>${fmt(p.was)}</s></div>
-<div class="adm-net">Net margin ${fmt(net)} ✓</div>
+<article class="card" id="prod-${p.i+1}"><div class="ph"><img src="${IMG[p.img]||''}" alt=""></div>
+<div class="bd"><h3>${p.name}</h3>
+<div class="adm-cost">Cost price<br><b>${fmt(p.cost)}</b></div>
+<div class="adm-sale">Sale price<br><b>${fmt(p.sale)}</b></div>
+<div class="adm-net">Profit margin ${fmt(net)} (${Math.round((p.sale/p.cost-1)*100)}%)</div>
 <div class="add"><a class="markaz-btn" href="${p.link}" target="_blank" rel="noopener">Open on Markaz ↗</a></div>
 </div></article>`}).join('')||'<p style="font-weight:700;color:var(--mut)">No products found.</p>';
 const unseenIds=new Set(recent.filter(r=>r.id>lastSeen).map(r=>r.id));

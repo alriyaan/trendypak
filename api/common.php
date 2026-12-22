@@ -5,8 +5,13 @@ date_default_timezone_set('Asia/Karachi');
 
 function tp_config(): array
 {
-    $file = __DIR__ . '/config.php';
-    if (!is_file($file)) {
+    // config.php deploy se bachane ke liye public_html se bahar wali jagah bhi dekho:
+    // domains/trendypak.com/trendypak-config.php
+    $file = '';
+    foreach ([__DIR__ . '/config.php', dirname(__DIR__, 2) . '/trendypak-config.php', dirname(__DIR__) . '/../trendypak-config.php'] as $candidate) {
+        if (is_file($candidate)) { $file = $candidate; break; }
+    }
+    if ($file === '') {
         tp_json(['ok' => false, 'error' => 'Backend config missing. config.sample.php ko config.php bana kar details bhar dein.'], 500);
     }
     $cfg = require $file;

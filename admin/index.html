@@ -36,7 +36,7 @@ header{background:#fff}
 nav{background:var(--teal);color:#fff}
 nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav .wrap::-webkit-scrollbar{display:none}
-nav button{color:#DCEFF2;font-weight:700;font-size:14px;padding:12px 16px;white-space:nowrap;display:flex;gap:7px;align-items:center;min-height:44px}
+nav button{color:#DCEFF2;font-weight:700;font-size:13px;padding:12px 10px;white-space:nowrap;display:flex;gap:7px;align-items:center;min-height:44px}
 nav button:hover{background:rgba(255,255,255,.09);color:#fff}
 nav button.on{background:var(--teal-d);color:#fff;box-shadow:inset 0 -3px 0 var(--orange)}
 nav .all{background:var(--orange);color:#fff}nav .all:hover{background:var(--orange-d)}
@@ -237,6 +237,20 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 .dtotal{margin-left:auto;text-align:right}
 .dtotal b{font-size:30px;display:block;line-height:1}
 .dtotal small{color:#C9E6EB;font-weight:800;letter-spacing:.08em}
+
+.catbar{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:22px}
+.catcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 10px 13px;text-align:center;position:relative;transition:.15s}
+.catcard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.catcard.on{border-color:var(--orange);background:#FFF4EC}
+.catcard b{display:block;font-size:13.5px;line-height:1.3;color:var(--teal-d)}
+.catcard small{color:var(--mut);font-weight:700;font-size:11.5px}
+.catcard .ord{display:block;margin-top:7px;font-weight:900;font-size:12px;color:var(--mut)}
+.catcard.hasorder{border-color:#D7263D}
+.catcard .ordmark{position:absolute;top:-11px;right:-6px;background:#D7263D;color:#fff;font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(215,38,61,.4);white-space:nowrap}
+.card.hl{outline:3px solid #D7263D;box-shadow:0 0 0 6px rgba(215,38,61,.18)}
+.notif.hl{background:#FFF1F3;border:2px solid #D7263D;border-radius:14px;padding:14px}
+@media(max-width:1020px){.catbar{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.catbar{grid-template-columns:repeat(2,1fr)}}
 .newbadge{background:#D7263D;color:#fff;font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:.04em;white-space:nowrap}
 .catcount{background:var(--orange);color:#fff;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:999px;display:inline-grid;place-items:center;padding:0 6px}
 .copybtn{background:var(--teal);color:#fff;font-weight:800;padding:9px 15px;border-radius:9px;min-height:44px}
@@ -282,7 +296,7 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 <button class="hact" onclick="toggleNotif()" aria-label="Notifications"><span class="ic">🔔</span><span class="count" id="bellCount">0</span><span class="tx"><small>ORDERS</small><b>Notifications</b></span></button>
 <button class="hact" onclick="logout()"><span class="ic">⎋</span><span class="tx"><small>ADMIN</small><b>Logout</b></span></button>
 </div></div></div>
-<nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>
+<nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen Gadgets</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty &amp; Personal Care</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics &amp; Gadgets</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>
 <main class="wrap">
 <section class="datebar" aria-label="Orders date filter">
 <div><h2>Orders</h2><div class="dsub" id="dateLabel">Saray orders</div></div>
@@ -297,6 +311,8 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 <div class="dtotal"><small>TOTAL ORDERS</small><b id="statOrders">0</b></div>
 </section>
 <div id="notifPanel"><h3>Order Notifications</h3><div id="notifList"><p style="color:var(--mut);font-weight:600;padding:10px 0">Abhi koi order nahi aaya.</p></div></div>
+<section aria-label="Categories"><div class="shead"><h2>Categories</h2><p>Jis category mein order aaya hoga, us par laal nishan hoga</p></div>
+<div class="catbar" id="catbar"></div></section>
 <section id="products"><div class="shead"><h2 id="gridTitle">All Products</h2><p id="gridCount"></p></div>
 <div class="grid" id="grid"></div></section>
 </main>
@@ -406,7 +422,7 @@ const q=(document.getElementById('q').value||'').toLowerCase();
 const list=PRODUCTS.map((p,i)=>({...p,i})).filter(p=>(curCat==='all'||p.cat===curCat)&&(!q||p.name.toLowerCase().includes(q)||p.markaz.toLowerCase().includes(q)));
 document.getElementById('gridCount').textContent=list.length+' products';
 document.getElementById('grid').innerHTML=list.map(p=>{const net=p.sale-p.cost-215,qty=orders[p.i+1]||0;return `
-<article class="card"><div class="ph"><img src="${IMG[p.img]||''}" alt="">
+<article class="card" id="prod-${p.i+1}"><div class="ph"><img src="${IMG[p.img]||''}" alt="">
 <span class="cod">${p.stock}</span><span class="qtyb ${qty?'':'zero'}">${qty?'+'+qty+' order':'0 order'}</span></div>
 <div class="bd"><span class="ct">${CATNAME[p.cat]}</span><h3>${p.name}</h3>
 <div class="stars">★★★★★ <small>${p.stars} · ${p.sold.toLocaleString()} sold</small></div>
@@ -425,11 +441,20 @@ b.querySelectorAll('.catcount,.newbadge').forEach(x=>x.remove());
 const n=c==='all'?totalOrders:(byCategory[c]||0);
 if(n)b.insertAdjacentHTML('beforeend','<span class="catcount">'+n+'</span>');
 if(c!=='all'&&newCats.has(c))b.insertAdjacentHTML('beforeend','<span class="newbadge">New Order</span>');});
+const catOrderCount=c=>c==='all'?totalOrders:(byCategory[c]||0);
+document.getElementById('catbar').innerHTML=['all','winter','kitchen','beauty','fashion','electronics','kids'].map(c=>{
+const n=catOrderCount(c),pc=c==='all'?PRODUCTS.length:PRODUCTS.filter(x=>x.cat===c).length;
+const isNew=c!=='all'&&newCats.has(c);
+return `<button class="catcard ${curCat===c?'on':''} ${n?'hasorder':''}" onclick="goCat('${c}')">
+${n?`<span class="ordmark">${isNew?'● New Order':'● Order aaya hai'}</span>`:''}
+<b>${c==='all'?'All Products':CATNAME[c]}</b><small>${pc} products</small>
+<span class="ord">${n?n+' order':'0 order'}</span></button>`}).join('');
 document.getElementById('notifList').innerHTML=notifs.length?notifs.map(o=>{
 const first=(o.items||[])[0];const prod=first?PRODUCTS[first.product_id-1]:null;
 const lines=(o.items||[]).map(it=>it.product_name+' x'+it.qty).join(', ');
 const copy=[o.customer_name,o.phone,o.address+(o.area?', '+o.area:''),o.city,lines,'Total: '+fmt(o.total)+' (Cash on Delivery)'].join('\n');
-return `<div class="notif"><span>🛒 <b>${esc(o.order_no)}</b> — ${esc(lines)}<br>
+const ocats=[...new Set((o.items||[]).map(it=>PRODUCTS[it.product_id-1]?.cat).filter(Boolean))].join(' ');
+return `<div class="notif" id="order-${o.id}" data-cats="${ocats}"><span>🛒 <b>${esc(o.order_no)}</b> — ${esc(lines)}<br>
 <small>${esc(o.created_at)} · ${esc(o.customer_name)} · ${esc(o.phone)} · ${esc(o.city)}<br>${esc(o.address)}${o.area?', '+esc(o.area):''} · Total ${fmt(o.total)}</small></span>
 <span class="acts"><button class="copybtn" data-copy="${esc(copy)}" onclick="copyCust(this)">Customer copy karo</button>
 ${prod?`<a href="${prod.link}" target="_blank" rel="noopener">Markaz item ↗</a>`:''}</span>
@@ -441,6 +466,16 @@ ${prod?`<a href="${prod.link}" target="_blank" rel="noopener">Markaz item ↗</a
 <button onclick="saveOrder(${o.id},this)">Status save karo</button></span></div>`}).join('')
 :'<p style="color:var(--mut);font-weight:600;padding:10px 0">Is date mein koi order nahi aaya.</p>';
 }
+function goCat(c){setCat(c);
+const target=c==='all'?notifs[0]:notifs.find(o=>(o.items||[]).some(it=>PRODUCTS[it.product_id-1]?.cat===c));
+if(target){const p=document.getElementById('notifPanel');p.classList.add('open');
+const pid=(target.items||[]).find(it=>c==='all'||PRODUCTS[it.product_id-1]?.cat===c)?.product_id;
+setTimeout(()=>{const el=document.getElementById('order-'+target.id);
+document.querySelectorAll('.notif.hl,.card.hl').forEach(x=>x.classList.remove('hl'));
+if(el)el.classList.add('hl');
+const card=pid?document.getElementById('prod-'+pid):null;
+if(card){card.classList.add('hl');card.scrollIntoView({behavior:'smooth',block:'center'});}
+else if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},80);}}
 function toggleNotif(){const p=document.getElementById('notifPanel');p.classList.toggle('open');
 if(p.classList.contains('open')){p.scrollIntoView({behavior:'smooth'});
 const mx=recent.reduce((a,r)=>Math.max(a,r.id),0);

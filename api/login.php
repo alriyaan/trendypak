@@ -22,8 +22,16 @@ if ($method !== 'POST') {
 
 $cfg = tp_config();
 $expected = (string)($cfg['admin_password'] ?? '');
-if ($expected === '') {
-    tp_json(['ok' => false, 'error' => 'api/config.php mein admin_password set nahi hai. Pehle wo likh dein.'], 500);
+$storedHash = '';
+try {
+    $db = tp_db();
+    tp_admin_tables($db);
+    $st = $db->prepare("SELECT setting_value FROM admin_settings WHERE setting_key = 'admin_password_hash'");
+    $st->execute();
+    $storedHash = (string)($st->fetchColumn() ?: '');
+} catch (Throwable $e) { $storedHash = ''; }
+if ($expected === '' && $storedHash === '') {
+    tp_json(['ok' => false, 'error' => 'Admin password set nahi hai. Forgot password se naya password bana lein.'], 500);
 }
 
 // Ghalat password par thodi dair — taake koi baar baar try na kar sakay.
@@ -34,7 +42,8 @@ if ($tries >= 10) {
 
 $d = tp_body();
 $given = (string)($d['password'] ?? '');
-if (!hash_equals($expected, $given)) {
+$passwordOk = $storedHash !== '' ? password_verify($given, $storedHash) : hash_equals($expected, $given);
+if (!$passwordOk) {
     $_SESSION['tp_tries'] = $tries + 1;
     usleep(400000);
     tp_json(['ok' => false, 'error' => 'Password ghalat hai.'], 401);

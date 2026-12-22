@@ -75,3 +75,28 @@ function tp_require_admin(): void
         tp_json(['ok' => false, 'error' => 'Login zaroori hai.'], 401);
     }
 }
+
+function tp_admin_tables(PDO $db): void
+{
+    $db->exec("CREATE TABLE IF NOT EXISTS admin_settings (
+        setting_key VARCHAR(60) PRIMARY KEY,
+        setting_value TEXT NOT NULL,
+        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $db->exec("CREATE TABLE IF NOT EXISTS password_resets (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        token_hash CHAR(64) NOT NULL,
+        expires_at DATETIME NOT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_reset_hash (token_hash),
+        INDEX idx_reset_created (created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+}
+
+function tp_recovery_email(array $cfg): string
+{
+    $email = trim((string)($cfg['recovery_email'] ?? ''));
+    if ($email === '') $email = trim((string)($cfg['notify_email'] ?? ''));
+    if ($email === '') $email = 'orders@trendypak.com';
+    return strtolower($email);
+}

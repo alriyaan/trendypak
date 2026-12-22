@@ -223,6 +223,8 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 .login-card input{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:16px;outline:none}
 .login-card input:focus{border-color:var(--teal)}
 .login-card button{width:100%;margin-top:14px;background:var(--orange);color:#fff;font-weight:800;font-size:16px;padding:14px;border-radius:12px}
+.login-card .forgot{display:inline-block;margin-top:16px;color:var(--teal);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;background:none;border:0;padding:4px}
+.login-card .login-msg{color:var(--teal-d);font-weight:700;font-size:14px;margin-top:14px;display:none}
 
 .datebar{margin-top:18px;background:linear-gradient(100deg,var(--teal-d),var(--teal) 60%,#11707F);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .datebar h2{font-size:22px;margin:0}
@@ -252,9 +254,26 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 <body>
 <div id="loginWrap"><div class="login-card">
 <div class="logo">Trendy<span>Pak</span><small>TRENDYPAK.COM</small></div>
+<div id="loginBox">
 <p id="loginText">Enter password</p>
 <input type="password" id="pw" placeholder="Enter password" autocomplete="current-password">
 <button onclick="doLogin()">Login</button>
+<br><a class="forgot" onclick="showForgot()">Forgot password?</a>
+</div>
+<div id="forgotBox" hidden>
+<p>Enter your email. A password reset link will be sent to it.</p>
+<input type="email" id="forgotEmail" placeholder="Enter your email" autocomplete="email">
+<button onclick="doForgot()">Send reset link</button>
+<br><a class="forgot" onclick="showLogin()">Back to login</a>
+<p class="login-msg" id="forgotMsg"></p>
+</div>
+<div id="resetBox" hidden>
+<p>Set a new password</p>
+<input type="password" id="newPw" placeholder="New password (at least 8 characters)" autocomplete="new-password">
+<input type="password" id="newPw2" placeholder="Write new password again" autocomplete="new-password" style="margin-top:10px">
+<button onclick="doReset()">Set new password</button>
+<p class="login-msg" id="resetMsg"></p>
+</div>
 </div></div>
 <div class="topsticky"><header><div class="wrap"><div class="hrow">
 <div class="logo" onclick="setCat('all')">Trendy<span>Pak</span><small>TRENDYPAK.COM · ADMIN</small></div>
@@ -332,6 +351,21 @@ let lastSeen=+localStorage.getItem('tp-admin-seen')||0;
 const IMG={};document.querySelectorAll('#image-assets img').forEach(i=>IMG[i.dataset.img]=i.src);
 document.querySelectorAll('[data-catimg]').forEach(i=>i.src=IMG[i.dataset.catimg]||'');
 function loginMode(){document.getElementById('loginText').textContent='Enter password';}
+function showForgot(){document.getElementById('loginBox').hidden=true;document.getElementById('resetBox').hidden=true;document.getElementById('forgotBox').hidden=false;}
+function showLogin(){document.getElementById('forgotBox').hidden=true;document.getElementById('resetBox').hidden=true;document.getElementById('loginBox').hidden=false;}
+async function doForgot(){const v=document.getElementById('forgotEmail').value.trim();if(!v)return alert('Please enter your email');
+try{const r=await fetch('/api/forgot-password.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v})});
+const j=await r.json();const m=document.getElementById('forgotMsg');m.style.display='block';m.textContent=j.message||'If this email is correct, a password reset link has been sent. Please check your inbox.';}
+catch(e){alert('Could not connect. Please try again.');}}
+async function doReset(){const a=document.getElementById('newPw').value,b=document.getElementById('newPw2').value;
+if(a.length<8)return alert('Password must be at least 8 characters');
+if(a!==b)return alert('Both passwords do not match');
+const token=new URLSearchParams(location.search).get('reset')||'';
+try{const r=await fetch('/api/reset-password.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token,password:a})});
+const j=await r.json();
+if(j.ok){history.replaceState(null,'','/admin/');showLogin();alert('Password set. Now login with your new password.');}
+else alert(j.error||'Reset link is not valid. Please request a new link.');}
+catch(e){alert('Could not connect. Please try again.');}}
 async function doLogin(){const v=document.getElementById('pw').value;if(!v)return alert('Password likhein');
 try{const r=await fetch('/api/login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})});
 const j=await r.json();if(j.ok)enter();else alert(j.error||'Password ghalat hai');}
@@ -412,6 +446,7 @@ if(p.classList.contains('open')){p.scrollIntoView({behavior:'smooth'});
 const mx=recent.reduce((a,r)=>Math.max(a,r.id),0);
 if(mx>lastSeen){lastSeen=mx;localStorage.setItem('tp-admin-seen',String(mx));setTimeout(render,600);}}}
 loginMode();render();
-fetch('/api/login.php').then(r=>r.json()).then(j=>{if(j.logged_in)enter()}).catch(()=>{});
+if(new URLSearchParams(location.search).get('reset')){document.getElementById('loginBox').hidden=true;document.getElementById('resetBox').hidden=false;}
+else fetch('/api/login.php').then(r=>r.json()).then(j=>{if(j.logged_in)enter()}).catch(()=>{});
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 </script></body></html>

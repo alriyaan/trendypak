@@ -17,7 +17,7 @@ if ($method === 'DELETE') {
 }
 
 if ($method !== 'POST') {
-    tp_json(['ok' => false, 'error' => 'Method allowed nahi hai.'], 405);
+    tp_json(['ok' => false, 'error' => 'Method not allowed.'], 405);
 }
 
 $cfg = tp_config();
@@ -31,13 +31,13 @@ try {
     $storedHash = (string)($st->fetchColumn() ?: '');
 } catch (Throwable $e) { $storedHash = ''; }
 if ($expected === '' && $storedHash === '') {
-    tp_json(['ok' => false, 'error' => 'Admin password set nahi hai. Forgot password se naya password bana lein.'], 500);
+    tp_json(['ok' => false, 'error' => 'Admin password is not set. Please create a new password using Forgot password.'], 500);
 }
 
 // Ghalat password par thodi dair — taake koi baar baar try na kar sakay.
 $tries = (int)($_SESSION['tp_tries'] ?? 0);
 if ($tries >= 10) {
-    tp_json(['ok' => false, 'error' => 'Bohat zyada ghalat tries. Kuch dair baad dobara koshish karein.'], 429);
+    tp_json(['ok' => false, 'error' => 'Too many incorrect attempts. Please try again later.'], 429);
 }
 
 $d = tp_body();
@@ -46,7 +46,7 @@ $passwordOk = $storedHash !== '' ? password_verify($given, $storedHash) : hash_e
 if (!$passwordOk) {
     $_SESSION['tp_tries'] = $tries + 1;
     usleep(400000);
-    tp_json(['ok' => false, 'error' => 'Password ghalat hai.'], 401);
+    tp_json(['ok' => false, 'error' => 'Incorrect password.'], 401);
 }
 
 session_regenerate_id(true);

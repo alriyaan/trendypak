@@ -6,7 +6,7 @@
 require __DIR__ . '/common.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    tp_json(['ok' => false, 'error' => 'Sirf POST allowed hai.'], 405);
+    tp_json(['ok' => false, 'error' => 'Only POST is allowed.'], 405);
 }
 
 $d = tp_body();
@@ -50,7 +50,7 @@ $st->execute([$id, $phone]);
 $o = $st->fetch();
 
 if (!$o) {
-    tp_json(['ok' => false, 'error' => 'Is order number aur mobile number par koi order nahi mila. Dono dobara check karein.'], 404);
+    tp_json(['ok' => false, 'error' => 'No order found for this order number and mobile number. Please check both and try again.'], 404);
 }
 
 $st = $db->prepare(

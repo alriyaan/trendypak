@@ -5,7 +5,7 @@ require __DIR__ . '/common.php';
 
 tp_session();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    tp_json(['ok' => false, 'error' => 'Method allowed nahi hai.'], 405);
+    tp_json(['ok' => false, 'error' => 'Method not allowed.'], 405);
 }
 
 $generic = ['ok' => true, 'message' => 'If this email is correct, a password reset link has been sent. Please check your inbox.'];
@@ -41,11 +41,11 @@ try {
 
     $link = 'https://trendypak.com/admin/?reset=' . $token;
     $from = trim((string)($cfg['from_email'] ?? 'orders@trendypak.com'));
-    $body = "Assalam-o-Alaikum,\n\n"
-        . "TrendyPak admin panel ka password reset karne ke liye neeche wale link par click karein:\n\n"
+    $body = "Hello,\n\n"
+        . "Click the link below to reset your TrendyPak admin panel password:\n\n"
         . $link . "\n\n"
-        . "Ye link sirf 1 ghante ke liye hai aur sirf ek dafa chalega.\n"
-        . "Agar aap ne ye request nahi ki to is email ko ignore kar dein, password nahi badlega.\n\n"
+        . "This link is valid for 1 hour and can be used only once.\n"
+        . "If you did not request this, ignore this email and your password will not change.\n\n"
         . "TrendyPak.com";
     $headers = 'From: TrendyPak <' . $from . ">\r\n"
         . "MIME-Version: 1.0\r\n"

@@ -6,7 +6,7 @@ require __DIR__ . '/common.php';
 tp_require_admin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-    tp_json(['ok' => false, 'error' => 'Sirf GET allowed hai.'], 405);
+    tp_json(['ok' => false, 'error' => 'Only GET is allowed.'], 405);
 }
 
 $db = tp_db();

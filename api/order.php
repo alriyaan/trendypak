@@ -4,7 +4,7 @@
 require __DIR__ . '/common.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    tp_json(['ok' => false, 'error' => 'Sirf POST allowed hai.'], 405);
+    tp_json(['ok' => false, 'error' => 'Only POST is allowed.'], 405);
 }
 
 $d = tp_body();
@@ -25,7 +25,7 @@ $items = $d['items'] ?? [];
 if (mb_strlen($name) < 3 || !preg_match('/^03\d{9}$/', $phone)
     || mb_strlen($city) < 2 || mb_strlen($addr) < 10
     || !is_array($items) || count($items) === 0 || count($items) > 50) {
-    tp_json(['ok' => false, 'error' => 'Order details adhoori hain.'], 422);
+    tp_json(['ok' => false, 'error' => 'Order details are incomplete.'], 422);
 }
 
 $clean = [];
@@ -35,7 +35,7 @@ foreach ($items as $it) {
     $price = max(0, (int)($it['price'] ?? 0));
     $pname = trim((string)($it['name'] ?? ''));
     if ($pname === '' || $price === 0) {
-        tp_json(['ok' => false, 'error' => 'Item details ghalat hain.'], 422);
+        tp_json(['ok' => false, 'error' => 'Item details are incorrect.'], 422);
     }
     $clean[] = [
         'product_id'   => (int)($it['id'] ?? 0),
@@ -75,7 +75,7 @@ try {
     $db->commit();
 } catch (Throwable $e) {
     $db->rollBack();
-    tp_json(['ok' => false, 'error' => 'Order save nahi ho saka.'], 500);
+    tp_json(['ok' => false, 'error' => 'Could not save the order.'], 500);
 }
 
 // Order notification email — panel bell ke saath orders@trendypak.com par bhi.
@@ -87,7 +87,7 @@ try {
     $from = trim((string)($cfg['from_email'] ?? 'orders@trendypak.com'));
     if (filter_var($to, FILTER_VALIDATE_EMAIL)) {
         $orderNo = 'TP-' . str_pad((string)$orderId, 6, '0', STR_PAD_LEFT);
-        $lines = ["Naya order TrendyPak.com par aaya hai.", "", "Order: $orderNo", ""];
+        $lines = ["A new order has arrived on TrendyPak.com.", "", "Order: $orderNo", ""];
         foreach ($clean as $it) {
             $lines[] = '- ' . $it['product_name'] . ' x' . $it['qty']
                 . ' = Rs ' . number_format($it['price'] * $it['qty']);
@@ -105,7 +105,7 @@ try {
             $lines[] = 'Note: ' . $note;
         }
         $lines[] = '';
-        $lines[] = 'Admin panel mein order dekh kar Markaz par lagayein aur status update karein.';
+        $lines[] = 'Open the admin panel, place the order on Markaz, and update the status.';
         $headers = 'From: TrendyPak Orders <' . $from . ">\r\n"
             . "MIME-Version: 1.0\r\n"
             . 'Content-Type: text/plain; charset=UTF-8';

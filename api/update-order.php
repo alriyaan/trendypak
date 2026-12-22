@@ -7,7 +7,7 @@ require __DIR__ . '/common.php';
 tp_require_admin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    tp_json(['ok' => false, 'error' => 'Sirf POST allowed hai.'], 405);
+    tp_json(['ok' => false, 'error' => 'Only POST is allowed.'], 405);
 }
 
 $d = tp_body();
@@ -15,7 +15,7 @@ $id = (int)($d['id'] ?? 0);
 $status = trim((string)($d['status'] ?? ''));
 $allowed = ['new', 'confirmed', 'processing', 'shipped', 'in_transit', 'delivered', 'cancelled', 'returned'];
 if ($id <= 0 || !in_array($status, $allowed, true)) {
-    tp_json(['ok' => false, 'error' => 'Order ya status ghalat hai.'], 422);
+    tp_json(['ok' => false, 'error' => 'Invalid order or status.'], 422);
 }
 
 $courier = mb_substr(trim((string)($d['courier'] ?? '')), 0, 80);
@@ -58,7 +58,7 @@ if ($st->rowCount() === 0) {
     $chk = $db->prepare('SELECT COUNT(*) FROM orders WHERE id = ?');
     $chk->execute([$id]);
     if ((int)$chk->fetchColumn() === 0) {
-        tp_json(['ok' => false, 'error' => 'Order nahi mila.'], 404);
+        tp_json(['ok' => false, 'error' => 'Order not found.'], 404);
     }
 }
 

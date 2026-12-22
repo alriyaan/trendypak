@@ -16,7 +16,7 @@ function tp_config(): array
     }
     $cfg = require $file;
     if (!is_array($cfg) || empty($cfg['db_name']) || empty($cfg['db_user'])) {
-        tp_json(['ok' => false, 'error' => 'Backend config adhoora hai. api/config.php mein database details bhar dein.'], 500);
+        tp_json(['ok' => false, 'error' => 'Backend config is incomplete. Please add the database details.'], 500);
     }
     return $cfg;
 }
@@ -37,7 +37,7 @@ function tp_db(): PDO
         ]);
         $pdo->exec("SET time_zone = '+05:00'");
     } catch (PDOException $e) {
-        tp_json(['ok' => false, 'error' => 'Database se connect nahi ho saka. config.php ki details check karein.'], 500);
+        tp_json(['ok' => false, 'error' => 'Could not connect to the database. Please check the config details.'], 500);
     }
     return $pdo;
 }
@@ -77,7 +77,7 @@ function tp_require_admin(): void
 {
     tp_session();
     if (empty($_SESSION['tp_admin'])) {
-        tp_json(['ok' => false, 'error' => 'Login zaroori hai.'], 401);
+        tp_json(['ok' => false, 'error' => 'Login required.'], 401);
     }
 }
 

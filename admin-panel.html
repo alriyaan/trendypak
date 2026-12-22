@@ -269,6 +269,31 @@ html.tp-checking body{visibility:hidden}
 .drange{grid-column:1/3;grid-row:3}
 .drange input{width:auto;flex:1 1 0;min-width:0}
 }
+
+/* elegant datebar: left Orders+number, right big range buttons to end */
+.datebar{grid-template-columns:190px minmax(0,1fr);grid-template-rows:56px 52px;height:152px;padding:20px 26px;border-radius:24px;box-shadow:0 14px 34px rgba(6,60,70,.20);background:linear-gradient(105deg,#073B44,var(--teal) 58%,#128091)}
+.datebar .dtotal{grid-column:1;grid-row:1/3;text-align:left;align-self:center;border-right:1px solid rgba(255,255,255,.22);padding-right:20px}
+.datebar .dtotal small{font-size:13px;letter-spacing:.22em;color:#F6B183}
+.datebar>div.dtotal{display:block;flex-direction:column}.datebar .dtotal small{display:block}.datebar .dtotal b{display:block;font-size:44px;margin:3px 0}
+.datebar .dsub{display:block;height:auto;font-size:12.5px;color:#C9E6EB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datebar .dbtns{grid-column:2;grid-row:1;justify-content:flex-end;gap:10px}
+.datebar .dbtn{flex:1 1 0;max-width:170px;padding:14px 10px;font-size:16px;border-radius:14px;background:rgba(255,255,255,.12);transition:.15s}
+.datebar .dbtn:hover{background:rgba(255,255,255,.22)}
+.datebar .dbtn.on{background:var(--orange);box-shadow:0 8px 18px rgba(240,118,43,.35)}
+.datebar .drange{grid-column:2;grid-row:2;justify-content:flex-end}
+.datebar .drange input{border-radius:12px;padding:11px 13px;color:#17323A}
+.search{background:#fff;border:1.5px solid #DCE9EB;border-radius:999px;box-shadow:0 6px 18px rgba(7,59,68,.08)}
+.search:focus-within{border-color:var(--teal);box-shadow:0 8px 22px rgba(7,59,68,.14)}
+.search input{padding:12px 20px}
+.search button{border-radius:999px;margin:4px;padding:0 26px}
+@media(max-width:760px){
+.datebar{grid-template-columns:minmax(0,1fr);grid-template-rows:76px auto 52px;height:auto;min-height:256px}
+.datebar .dtotal{grid-column:1;grid-row:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.22);padding:0 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.datebar .dtotal b{font-size:34px}
+.datebar .dbtns{grid-column:1;grid-row:2;flex-wrap:wrap;justify-content:stretch}
+.datebar .dbtn{flex:1 1 30%;max-width:none;font-size:15px;padding:13px 6px}
+.datebar .drange{grid-column:1;grid-row:3;justify-content:stretch}
+}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
@@ -287,7 +312,7 @@ html.tp-checking body{visibility:hidden}
 <nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>
 <main class="wrap">
 <section class="datebar" aria-label="Orders date filter">
-<div><div class="dsub" id="dateLabel">All orders</div></div>
+<div class="dtotal"><small>ORDERS</small><b id="statOrders">0</b><span class="dsub" id="dateLabel">All time</span></div>
 <div class="dbtns">
 <button class="dbtn" data-range="today" onclick="setRange('today',this)">Today</button>
 <button class="dbtn" data-range="yesterday" onclick="setRange('yesterday',this)">Yesterday</button>
@@ -296,7 +321,6 @@ html.tp-checking body{visibility:hidden}
 <button class="dbtn on" data-range="all" onclick="setRange('all',this)">All</button>
 </div>
 <div class="drange"><input type="date" id="dFrom" aria-label="Start date"><span>to</span><input type="date" id="dTo" aria-label="End date"><button class="dbtn" data-range="custom" onclick="setRange('custom',this)">Apply dates</button></div>
-<div class="dtotal"><small>TOTAL ORDERS</small><b id="statOrders">0</b></div>
 </section>
 <div id="notifPanel"><h3>Order Notifications</h3><div id="notifList"><p style="color:var(--mut);font-weight:600;padding:10px 0">No orders yet.</p></div></div>
 <section id="products"><div class="shead"><h2 id="gridTitle">All Products</h2><p id="gridCount"></p></div>
@@ -348,7 +372,7 @@ const PRODUCTS=[{"name": "Winter Beanie + Neck Warmer Set — Fleece Lined", "ca
 const CATNAME={"winter": "Winter Essentials", "kitchen": "Home & Kitchen Gadgets", "beauty": "Beauty & Personal Care", "fashion": "Fashion Accessories", "electronics": "Electronics & Gadgets", "kids": "Kids & Baby"};
 const fmt=n=>'Rs '+n.toLocaleString('en-PK');
 let curCat='all';
-let orders={},notifs=[],byCategory={},recent=[],totalOrders=0,range={from:'',to:'',label:'All orders'};
+let orders={},notifs=[],byCategory={},recent=[],totalOrders=0,range={from:'',to:'',label:'All time'};
 let lastSeen=+localStorage.getItem('tp-admin-seen')||0;
 const IMG={};document.querySelectorAll('#image-assets img').forEach(i=>IMG[i.dataset.img]=i.src);
 document.querySelectorAll('[data-catimg]').forEach(i=>i.src=IMG[i.dataset.catimg]||'');
@@ -367,13 +391,13 @@ document.getElementById('gridTitle').textContent=c==='all'?'All Products':CATNAM
 document.getElementById('products').scrollIntoView({behavior:'smooth'});}
 
 function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function setRange(kind,btn){const now=new Date();let from='',to='',label='All orders';
-if(kind==='today'){from=to=dstr(now);label='Today\'s orders — '+from}
-else if(kind==='yesterday'){const y=new Date(now-864e5);from=to=dstr(y);label='Yesterday\'s orders — '+from}
+function setRange(kind,btn){const now=new Date();let from='',to='',label='All time';
+if(kind==='today'){from=to=dstr(now);label='Today — '+from}
+else if(kind==='yesterday'){const y=new Date(now-864e5);from=to=dstr(y);label='Yesterday — '+from}
 else if(kind==='7'||kind==='30'){const n=+kind;from=dstr(new Date(now-(n-1)*864e5));to=dstr(now);label='Last '+n+' days — '+from+' to '+to}
 else if(kind==='custom'){from=document.getElementById('dFrom').value;to=document.getElementById('dTo').value;
 if(!from||!to)return alert('Please select both dates');if(from>to){const t=from;from=to;to=t}
-label='Orders from '+from+' to '+to}
+label=from+' to '+to}
 range={from,to,label};
 document.querySelectorAll('.dbtn').forEach(b=>b.classList.toggle('on',b===btn));
 document.getElementById('dateLabel').textContent=label;loadOrders();}

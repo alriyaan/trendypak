@@ -82,6 +82,43 @@ $st = $db->prepare('SELECT COUNT(*) FROM orders WHERE 1=1' . $where);
 $st->execute($params);
 $totalOrders = (int)$st->fetchColumn();
 
+// Upar walay do-line summary box ke asal numbers (date filter ke hisaab se).
+// Sale/COD/Net Profit mein cancelled aur returned orders shamil nahi.
+// COD = jo rakam abhi delivery par leni hai (delivered ke ilawa).
+$st = $db->prepare(
+    "SELECT COUNT(*) AS total_orders,
+            COALESCE(SUM(status = 'new'), 0) AS new_orders,
+            COALESCE(SUM(status = 'processing'), 0) AS processing,
+            COALESCE(SUM(status = 'delivered'), 0) AS delivered,
+            COALESCE(SUM(status NOT IN ('cancelled', 'returned')), 0) AS live_orders,
+            COALESCE(SUM(CASE WHEN status NOT IN ('cancelled', 'returned')
+                              THEN total ELSE 0 END), 0) AS sale,
+            COALESCE(SUM(CASE WHEN status NOT IN ('delivered', 'cancelled', 'returned')
+                              THEN total ELSE 0 END), 0) AS cod
+     FROM orders WHERE 1=1" . $where
+);
+$st->execute($params);
+$summary = $st->fetch() ?: [];
+foreach ($summary as $k => $v) {
+    $summary[$k] = (int)$v;
+}
+
+// Net Profit ke liye har product ki kul qty aur kul sale rakam.
+// Cost price panel ke paas hai, wahan se net profit banta hai.
+$st = $db->prepare(
+    "SELECT i.product_id, SUM(i.qty) AS qty, SUM(i.qty * i.price) AS amount
+     FROM orders o
+     JOIN order_items i ON i.order_id = o.id
+     WHERE o.status NOT IN ('cancelled', 'returned')" . $where . '
+     GROUP BY i.product_id'
+);
+$st->execute($params);
+$summary['profit_items'] = array_map(fn($r) => [
+    'product_id' => (int)$r['product_id'],
+    'qty' => (int)$r['qty'],
+    'amount' => (int)$r['amount'],
+], $st->fetchAll());
+
 // Bell / "New Order" ke liye: date filter se alag, taaza orders ki id + category.
 $recent = $db->query(
     'SELECT o.id, i.category FROM orders o
@@ -96,6 +133,7 @@ unset($r);
 tp_json([
     'ok' => true,
     'total_orders' => $totalOrders,
+    'summary' => $summary,
     'by_product' => $byProduct,
     'by_category' => $byCategory,
     'orders' => $orders,

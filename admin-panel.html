@@ -294,6 +294,36 @@ html.tp-checking body{visibility:hidden}
 .datebar .dbtn{flex:1 1 30%;max-width:none;font-size:15px;padding:13px 6px}
 .datebar .drange{grid-column:1;grid-row:3;justify-content:stretch}
 }
+
+/* Safa-style simple two-line orders box + equal section gaps */
+main.wrap>section{margin-top:18px}
+#notifPanel{margin-top:18px}
+.datebar{display:block;height:auto;min-height:0;padding:16px 18px;overflow:visible}
+.datebar .ddates{display:flex;align-items:center;gap:10px}
+.datebar .dbtns{flex:1 1 auto;display:flex;gap:8px;flex-wrap:nowrap;overflow:visible}
+.datebar .dbtn{flex:1 1 0;max-width:none;padding:12px 8px;font-size:15px;border-radius:12px}
+.datebar .drange{flex:0 0 auto;display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+.datebar .drange input{width:140px;padding:11px 10px;border-radius:12px}
+.datebar .drange .dbtn{flex:0 0 auto;padding:12px 16px}
+.datebar .dstats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px}
+.datebar .dstat{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:11px 12px;min-width:0}
+.datebar .dstat small{display:block;color:#C9E6EB;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datebar .dstat b{display:block;font-size:clamp(18px,2vw,24px);line-height:1.2;margin-top:3px;white-space:nowrap}
+.datebar .dstat.profit b{color:#8CF0B3}
+@media(max-width:900px){
+.datebar .ddates{flex-wrap:wrap}
+.datebar .dbtns{flex-basis:100%}
+.datebar .drange{flex:1 1 100%}
+.datebar .drange input{flex:1 1 0;width:auto;min-width:0}
+.datebar .dstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+.datebar{grid-template-columns:none;grid-template-rows:none;height:auto;min-height:0;padding:14px}
+.datebar .dbtns{flex-wrap:wrap}
+.datebar .dbtn{flex:1 1 30%;font-size:14px;padding:12px 6px}
+.datebar .dstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.datebar .dstat:last-child{grid-column:1/3}
+}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
@@ -311,8 +341,8 @@ html.tp-checking body{visibility:hidden}
 </div></div></div>
 <nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>
 <main class="wrap">
-<section class="datebar" aria-label="Orders date filter">
-<div class="dtotal"><small>ORDERS</small><b id="statOrders">0</b><span class="dsub" id="dateLabel">All time</span></div>
+<section class="datebar" aria-label="Orders summary and date filter">
+<div class="ddates">
 <div class="dbtns">
 <button class="dbtn" data-range="today" onclick="setRange('today',this)">Today</button>
 <button class="dbtn" data-range="yesterday" onclick="setRange('yesterday',this)">Yesterday</button>
@@ -321,6 +351,16 @@ html.tp-checking body{visibility:hidden}
 <button class="dbtn on" data-range="all" onclick="setRange('all',this)">All</button>
 </div>
 <div class="drange"><input type="date" id="dFrom" aria-label="Start date"><span>to</span><input type="date" id="dTo" aria-label="End date"><button class="dbtn" data-range="custom" onclick="setRange('custom',this)">Apply dates</button></div>
+</div>
+<div class="dstats">
+<div class="dstat"><small>Total Orders</small><b id="statTotal">0</b></div>
+<div class="dstat"><small>New Orders</small><b id="statNew">0</b></div>
+<div class="dstat"><small>Processing</small><b id="statProcessing">0</b></div>
+<div class="dstat"><small>Delivered</small><b id="statDelivered">0</b></div>
+<div class="dstat"><small>Sale</small><b id="statSale">Rs 0</b></div>
+<div class="dstat"><small>COD</small><b id="statCod">Rs 0</b></div>
+<div class="dstat profit"><small>Net Profit</small><b id="statProfit">Rs 0</b></div>
+</div>
 </section>
 <div id="notifPanel"><h3>Order Notifications</h3><div id="notifList"><p style="color:var(--mut);font-weight:600;padding:10px 0">No orders yet.</p></div></div>
 <section id="products"><div class="shead"><h2 id="gridTitle">All Products</h2><p id="gridCount"></p></div>
@@ -372,7 +412,7 @@ const PRODUCTS=[{"name": "Winter Beanie + Neck Warmer Set — Fleece Lined", "ca
 const CATNAME={"winter": "Winter Essentials", "kitchen": "Home & Kitchen Gadgets", "beauty": "Beauty & Personal Care", "fashion": "Fashion Accessories", "electronics": "Electronics & Gadgets", "kids": "Kids & Baby"};
 const fmt=n=>'Rs '+n.toLocaleString('en-PK');
 let curCat='all';
-let orders={},notifs=[],byCategory={},recent=[],totalOrders=0,range={from:'',to:'',label:'All time'};
+let orders={},notifs=[],byCategory={},recent=[],totalOrders=0,summary={},range={from:'',to:'',label:'All time'};
 let lastSeen=+localStorage.getItem('tp-admin-seen')||0;
 const IMG={};document.querySelectorAll('#image-assets img').forEach(i=>IMG[i.dataset.img]=i.src);
 document.querySelectorAll('[data-catimg]').forEach(i=>i.src=IMG[i.dataset.catimg]||'');
@@ -400,19 +440,29 @@ if(!from||!to)return alert('Please select both dates');if(from>to){const t=from;
 label=from+' to '+to}
 range={from,to,label};
 document.querySelectorAll('.dbtn').forEach(b=>b.classList.toggle('on',b===btn));
-document.getElementById('dateLabel').textContent=label;loadOrders();}
+document.querySelector('.datebar').title=label;loadOrders();}
 async function loadOrders(){try{
 const q=new URLSearchParams();if(range.from)q.set('from',range.from);if(range.to)q.set('to',range.to);
 const r=await fetch('/api/orders.php?'+q.toString());const j=await r.json();
 if(!j.ok){if(r.status===401){showLoginPage();return}}
-orders=j.by_product||{};byCategory=j.by_category||{};notifs=j.orders||[];recent=j.recent||[];totalOrders=j.total_orders||0;
+orders=j.by_product||{};byCategory=j.by_category||{};notifs=j.orders||[];recent=j.recent||[];totalOrders=j.total_orders||0;summary=j.summary||{};
 render();}catch(e){}}
 function copyCust(btn){navigator.clipboard.writeText(btn.dataset.copy).then(()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)})}
 async function saveOrder(id,btn){const box=btn.closest('.ostatus');const body={id,status:box.querySelector('.o-st').value,courier:box.querySelector('.o-courier').value,tracking_no:box.querySelector('.o-track').value,tracking_url:box.querySelector('.o-url').value,markaz_order_no:box.querySelector('.o-markaz').value};
 btn.disabled=true;btn.textContent='Saving…';
 try{const r=await fetch('/api/update-order.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
-btn.textContent=j.ok?'Saved ✓':'Could not save';if(j.ok){const o=notifs.find(x=>x.id===id);if(o)Object.assign(o,body);}}catch(e){btn.textContent='Could not save'}
+btn.textContent=j.ok?'Saved ✓':'Could not save';if(j.ok){const o=notifs.find(x=>x.id===id);if(o)Object.assign(o,body);loadOrders();}}catch(e){btn.textContent='Could not save'}
 setTimeout(()=>{btn.disabled=false;btn.textContent='Save status'},1800);}
+function updateSummary(){const sm=summary||{};
+document.getElementById('statTotal').textContent=sm.total_orders??totalOrders;
+document.getElementById('statNew').textContent=sm.new_orders||0;
+document.getElementById('statProcessing').textContent=sm.processing||0;
+document.getElementById('statDelivered').textContent=sm.delivered||0;
+document.getElementById('statSale').textContent=fmt(sm.sale||0);
+document.getElementById('statCod').textContent=fmt(sm.cod||0);
+let net=-(215*(sm.live_orders||0));
+(sm.profit_items||[]).forEach(it=>{const p=PRODUCTS[it.product_id-1];if(p)net+=(it.amount||0)-(p.cost*(it.qty||0));});
+document.getElementById('statProfit').textContent=fmt(net===0?0:net);}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){
 const q=(document.getElementById('q').value||'').toLowerCase();
@@ -431,7 +481,7 @@ document.getElementById('grid').innerHTML=list.map(p=>{const net=p.sale-p.cost-2
 </div></article>`}).join('')||'<p style="font-weight:700;color:var(--mut)">No products found.</p>';
 const unseenIds=new Set(recent.filter(r=>r.id>lastSeen).map(r=>r.id));
 const bc=document.getElementById('bellCount');bc.textContent=unseenIds.size;bc.hidden=false;
-document.getElementById('statOrders').textContent=totalOrders;
+updateSummary();
 const newCats=new Set(recent.filter(r=>r.id>lastSeen).map(r=>r.category));
 document.querySelectorAll('#nav button').forEach(b=>{const c=b.dataset.cat;
 b.querySelectorAll('.catcount,.newbadge').forEach(x=>x.remove());

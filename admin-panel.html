@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<script>if(location.search&&!new URLSearchParams(location.search).has('reset')){history.replaceState(null,'',location.pathname+location.hash);}</script>
+<script>if(location.search&&!new URLSearchParams(location.search).has('reset')){history.replaceState(null,'',location.pathname+location.hash);}try{if(new URLSearchParams(location.search).get('reset')||localStorage.getItem('tp-admin-logged')!=='1')document.documentElement.classList.add('tp-checking')}catch(e){document.documentElement.classList.add('tp-checking')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,"><title>TrendyPak Admin Panel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,6 +220,7 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 .markaz-btn:hover{background:var(--orange-d)}
 #loginWrap{position:fixed;inset:0;z-index:200;background:linear-gradient(120deg,var(--teal-d),var(--teal) 60%,#11707F);display:grid;place-items:center;padding:18px}
 #loginWrap[hidden]{display:none}
+html.tp-checking body{visibility:hidden}
 .login-card{background:#fff;border-radius:20px;padding:34px 30px;width:100%;max-width:400px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .login-card .logo{font-size:34px;text-align:left;width:fit-content;margin:0 auto}.login-card .logo small{text-align:left}.login-card p{color:var(--mut);font-weight:600;margin:10px 0 16px}
 .login-card input{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:16px;outline:none}
@@ -253,7 +254,7 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 
 /* datebar fixed size: box never grows/shrinks on range click */
 .datebar{display:grid;grid-template-columns:210px minmax(0,1fr) 130px;grid-template-rows:52px 52px;column-gap:18px;row-gap:10px;height:158px;align-items:center;overflow:hidden}
-.datebar>div:first-child{grid-row:1/3;min-width:0}
+.datebar>div:first-child{grid-row:1/3;min-width:0;display:flex;align-items:center}
 .datebar .dsub{height:38px;line-height:1.35;overflow:hidden}
 .dbtns{flex-wrap:nowrap;overflow:hidden}
 .dbtn{white-space:nowrap;flex:0 0 auto}
@@ -270,7 +271,7 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 }
 </style></head>
 <body>
-<div id="loginWrap"><div class="login-card">
+<div id="loginWrap" hidden><div class="login-card">
 <div class="logo">Trendy<span>Pak</span><small>TRENDYPAK.COM</small></div>
 <p id="loginText">Enter password</p>
 <input type="password" id="pw" placeholder="Enter password" autocomplete="current-password">
@@ -286,7 +287,7 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 <nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>
 <main class="wrap">
 <section class="datebar" aria-label="Orders date filter">
-<div><h2>Orders</h2><div class="dsub" id="dateLabel">All orders</div></div>
+<div><div class="dsub" id="dateLabel">All orders</div></div>
 <div class="dbtns">
 <button class="dbtn" data-range="today" onclick="setRange('today',this)">Today</button>
 <button class="dbtn" data-range="yesterday" onclick="setRange('yesterday',this)">Yesterday</button>
@@ -356,9 +357,11 @@ async function doLogin(){const v=document.getElementById('pw').value;if(!v)retur
 try{const r=await fetch('/api/login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})});
 const j=await r.json();if(j.ok)enter();else alert(j.error||'Incorrect password');}
 catch(e){alert('Could not connect to the backend. Please open the panel on trendypak.com.');}}
-function enter(){document.getElementById('loginWrap').hidden=true;loadOrders();render();
-setInterval(loadOrders,30000);}
-async function logout(){try{await fetch('/api/login.php',{method:'DELETE'})}catch(e){}location.reload();}
+let entered=false;
+function showLoginPage(){try{localStorage.removeItem('tp-admin-logged')}catch(e){}document.documentElement.classList.remove('tp-checking');document.getElementById('loginWrap').hidden=false;}
+function enter(){try{localStorage.setItem('tp-admin-logged','1')}catch(e){}document.documentElement.classList.remove('tp-checking');document.getElementById('loginWrap').hidden=true;loadOrders();render();
+if(!entered){entered=true;setInterval(loadOrders,30000);}}
+async function logout(){try{localStorage.removeItem('tp-admin-logged')}catch(e){}try{await fetch('/api/login.php',{method:'DELETE'})}catch(e){}location.reload();}
 function setCat(c,btn){curCat=c;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.cat===c));
 document.getElementById('gridTitle').textContent=c==='all'?'All Products':CATNAME[c];render();
 document.getElementById('products').scrollIntoView({behavior:'smooth'});}
@@ -377,7 +380,7 @@ document.getElementById('dateLabel').textContent=label;loadOrders();}
 async function loadOrders(){try{
 const q=new URLSearchParams();if(range.from)q.set('from',range.from);if(range.to)q.set('to',range.to);
 const r=await fetch('/api/orders.php?'+q.toString());const j=await r.json();
-if(!j.ok){if(r.status===401)document.getElementById('loginWrap').hidden=false;return}
+if(!j.ok){if(r.status===401){showLoginPage();return}}
 orders=j.by_product||{};byCategory=j.by_category||{};notifs=j.orders||[];recent=j.recent||[];totalOrders=j.total_orders||0;
 render();}catch(e){}}
 function copyCust(btn){navigator.clipboard.writeText(btn.dataset.copy).then(()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)})}
@@ -432,6 +435,6 @@ if(p.classList.contains('open')){p.scrollIntoView({behavior:'smooth'});
 const mx=recent.reduce((a,r)=>Math.max(a,r.id),0);
 if(mx>lastSeen){lastSeen=mx;localStorage.setItem('tp-admin-seen',String(mx));setTimeout(render,600);}}}
 loginMode();render();
-fetch('/api/login.php').then(r=>r.json()).then(j=>{if(j.logged_in)enter()}).catch(()=>{});
+fetch('/api/login.php').then(r=>r.json()).then(j=>{if(j.logged_in)enter();else showLoginPage()}).catch(()=>{try{if(localStorage.getItem('tp-admin-logged')==='1')return}catch(e){}showLoginPage()});
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 </script></body></html>

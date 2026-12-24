@@ -255,9 +255,12 @@ body{padding-bottom:78px}.wa-float{position:fixed;right:14px;bottom:calc(12px + 
  html,body{overflow-x:clip}
  header{position:static;background:transparent;box-shadow:none}
  header .wrap,.hrow{display:contents}
- .topbar{position:fixed;top:0;left:0;right:0;z-index:60;background:#fff;display:flex;align-items:center;gap:10px;padding:8px 18px 6px;box-shadow:0 1px 0 var(--line)}
- .searchrow{display:flex;align-items:center;gap:10px;background:#fff;padding:6px 18px 10px;margin-top:60px}
- header nav{position:fixed;top:124px}
+ .topbar{background:#fff;display:flex;align-items:center;gap:10px;padding:8px 18px 6px;box-shadow:0 1px 0 var(--line)}
+ .searchrow{display:flex;align-items:center;gap:10px;background:#fff;padding:6px 18px 10px}
+ header nav{position:fixed;top:134px;left:18px;right:18px;width:auto;min-height:340px;max-height:calc(100dvh - 150px);overflow-y:auto;z-index:65}
+ .place-order{position:fixed;left:18px;right:18px;bottom:12px;width:auto;z-index:65;margin:0;box-shadow:0 12px 28px rgba(242,101,34,.45)}
+ body.on-checkout .co{padding-bottom:84px}
+ .order-summary{position:static;max-height:none}
  header .logo{display:inline-grid;grid-template-columns:auto auto;align-items:start}
  header .logo small{grid-column:1;grid-row:2;display:flex;justify-content:space-between;width:100%;min-width:0}
  .cats{align-items:flex-start}
@@ -270,6 +273,7 @@ body{padding-bottom:78px}.wa-float{position:fixed;right:14px;bottom:calc(12px + 
 .logo small{width:9.99em;text-align:justify;text-align-last:justify}
 .logo small span{color:inherit}
 .logo .trendy{color:inherit}
+body.on-checkout .wa-float,body.on-checkout footer{display:none}
 </style>
 </head>
 <body>
@@ -283,7 +287,7 @@ body{padding-bottom:78px}.wa-float{position:fixed;right:14px;bottom:calc(12px + 
  <div class="topbar">
  <div class="logo" onclick="go('home')" role="button" aria-label="TrendyPak home"><span class="trendy">Trendy</span><span>Pak</span><small><span>T</span><span>R</span><span>E</span><span>N</span><span>D</span><span>Y</span><span>P</span><span>A</span><span>K</span><span>.</span><span>C</span><span>O</span><span>M</span></small></div>
  <div class="hacts">
-  <a class="hact" href="https://wa.me/923358378698" target="_blank" rel="noopener" aria-label="Help line on WhatsApp"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><span class="tx"><small>HELP LINE</small><b>0335 8378698</b></span></a>
+  <a class="hact" href="tel:03358378698" aria-label="Call us"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><span class="tx"><small>HELP LINE</small><b>0335 8378698</b></span></a>
   <button class="hact account" onclick="toast('No account needed — add to cart and order with Cash on Delivery')"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span class="tx"><small>HELLO, GUEST</small><b>Account</b></span></button>
   <button class="hact" onclick="openCart()" aria-label="Open cart"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L22 7H6"/></svg></span><span class="count" id="ccount" hidden>0</span><span class="tx"><small>YOUR CART</small><b id="ctotal">Rs 0</b></span></button>
  </div>
@@ -311,7 +315,7 @@ body{padding-bottom:78px}.wa-float{position:fixed;right:14px;bottom:calc(12px + 
   <li><button onclick="go('info','track')">Track Your Order</button></li></ul></div>
  <div><h4>Contact Us</h4><ul>
   <li><a href="https://wa.me/923358378698" target="_blank" rel="noopener">WhatsApp: 0335 8378698</a></li>
-  <li><a href="tel:+923358378698">Call: 0335 8378698</a></li>
+  <li><a href="tel:03358378698">Call: 0335 8378698</a></li>
   <li style="font-weight:600;font-size:14px;padding:6px 0">Delivering all over Pakistan — Karachi, Lahore, Islamabad, Faisalabad &amp; more</li>
   <li style="font-weight:600;font-size:14px;padding:6px 0">Open 7 days, 9am – 10pm</li></ul></div>
 </div>
@@ -569,7 +573,7 @@ function checkoutHTML(){
  '<div class="field"><label for="i-note">Note for Us (optional)</label><input id="i-note" placeholder="Colour choice, best delivery time…"></div>'+
  '<h3 style="margin-top:22px">Payment</h3><p class="sub">One simple option — the way Pakistan shops.</p>'+
  '<div class="payopt"><span style="font-size:26px">💵</span><div><b>Cash on Delivery</b><small>Pay cash to the courier when your parcel arrives. Pakistan stock takes 3–5 days, imported items 10–17 days. No advance, no card.</small></div><span style="margin-left:auto;color:var(--green);font-weight:800">✓</span></div>'+
- '<button class="big" type="submit">Place Order — '+rs(subtotal()+ship())+"</button>"+
+ '<button class="big place-order" type="submit">Place Order — '+rs(subtotal()+ship())+"</button>"+
  '<p style="text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;margin-top:10px">Prefer chat? <a href="#" onclick="event.preventDefault();waOrder()" style="color:var(--teal);font-weight:800;text-decoration:underline;padding:6px 2px;display:inline-block">Send this order on WhatsApp instead</a></p></form>'+
   '<div class="panel order-summary"><h3>Your Order Summary</h3><p class="sub">Pakistan stock 3–5 days · imported 10–17 days · checked before dispatch</p>'+
  cartItems().map(function(x){return '<div class="citem"><img src="'+imgSrc(x.p.img)+'" alt=""><div><h4>'+x.p.name+'</h4><div class="cp">'+rs(x.p.price*x.q)+'</div><small style="color:var(--mut);font-weight:700">Qty '+x.q+" × "+rs(x.p.price)+"</small></div></div>"}).join("")+
@@ -654,6 +658,7 @@ function liveSearch(){var q=$("#q").value.trim();
 var catScrollRAF=null;
 function initCatAutoScroll(){var grid=document.querySelector('.cats');if(!grid)return;if(catScrollRAF)cancelAnimationFrame(catScrollRAF);var direction=1,position=0,pausedUntil=0,pointerDown=false,lastTime=null;grid.scrollLeft=0;grid.addEventListener('pointerdown',function(){pointerDown=true},{passive:true});function release(){if(pointerDown){pointerDown=false;position=grid.scrollLeft;pausedUntil=Date.now()+3000}}addEventListener('pointerup',release,{passive:true});addEventListener('pointercancel',release,{passive:true});grid.addEventListener('wheel',function(){position=grid.scrollLeft;pausedUntil=Date.now()+3000},{passive:true});function step(time){catScrollRAF=requestAnimationFrame(step);if(window.innerWidth>760||pointerDown||Date.now()<pausedUntil){lastTime=time;return}var max=grid.scrollWidth-grid.clientWidth;if(max<=0){lastTime=time;return}if(lastTime===null)lastTime=time;var dt=Math.min(time-lastTime,50);lastTime=time;position+=direction*0.025*dt;if(position>=max){position=max;direction=-1;pausedUntil=Date.now()+1000}else if(position<=0){position=0;direction=1;pausedUntil=Date.now()+1000}grid.scrollLeft=position}catScrollRAF=requestAnimationFrame(step)}
 function render(){
+ document.body.classList.toggle("on-checkout",view.t==="checkout");
  renderNav();
  $("#app").innerHTML=view.t==="home"?homeHTML():view.t==="shop"?shopHTML():view.t==="checkout"?checkoutHTML():view.t==="success"?successHTML():infoHTML(view.k);
  tick();initCatAutoScroll();

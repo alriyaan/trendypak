@@ -25,6 +25,8 @@ h1,h2,h3,.logo{font-family:Poppins,Manrope,sans-serif}
 .ann b{color:#FFB27A}.ann span.sep{opacity:.4}.ann a{color:#7EE8A2;font-weight:800}
 header{background:#fff;position:sticky;top:0;z-index:60;box-shadow:0 1px 0 var(--line)}
 .hrow{display:flex;align-items:center;gap:22px;padding:14px 0 12px}
+.topbar,.searchrow{display:contents}
+.hrow .logo{order:1}.hrow .search{order:2}.hrow .cat-toggle{order:3}.hrow .hacts{order:4}
 .logo{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--teal);white-space:nowrap;line-height:1;cursor:pointer}
 .logo span{color:var(--orange)}
 .logo small{display:block;width:9.97em;font-family:Manrope;font-size:.317em;font-weight:700;letter-spacing:0;color:var(--mut);margin-top:3px;text-align:justify;text-align-last:justify}
@@ -251,9 +253,13 @@ body{padding-bottom:78px}.wa-float{position:fixed;right:14px;bottom:calc(12px + 
  .cat .ring{width:50px;height:50px;margin-bottom:5px}
  .cat small{display:none}
  html,body{overflow-x:clip}
- header{position:sticky;top:0;z-index:60}
- .logo{display:inline-block}
- header .logo small{display:flex;justify-content:space-between;width:100%}
+ header{position:static;background:transparent;box-shadow:none}
+ header .wrap,.hrow{display:contents}
+ .topbar{position:fixed;top:0;left:0;right:0;z-index:60;background:#fff;display:flex;align-items:center;gap:10px;padding:8px 18px 6px;box-shadow:0 1px 0 var(--line)}
+ .searchrow{display:flex;align-items:center;gap:10px;background:#fff;padding:6px 18px 10px;margin-top:60px}
+ header nav{position:fixed;top:124px}
+ header .logo{display:inline-grid;grid-template-columns:auto auto;align-items:start}
+ header .logo small{grid-column:1;grid-row:2;display:flex;justify-content:space-between;width:100%;min-width:0}
  .cats{align-items:flex-start}
  .cat{align-self:flex-start}
  .cat b{min-height:28px}
@@ -263,6 +269,7 @@ body{padding-bottom:78px}.wa-float{position:fixed;right:14px;bottom:calc(12px + 
 
 .logo small{width:9.99em;text-align:justify;text-align-last:justify}
 .logo small span{color:inherit}
+.logo .trendy{color:inherit}
 </style>
 </head>
 <body>
@@ -273,16 +280,20 @@ body{padding-bottom:78px}.wa-float{position:fixed;right:14px;bottom:calc(12px + 
 <a class="hide" href="https://wa.me/923358378698?text=Assalamualaikum!%20I%20want%20to%20order%20from%20TrendyPak.com" target="_blank" rel="noopener">Order on WhatsApp</a>
 </div></div>
 <header><div class="wrap"><div class="hrow">
- <div class="logo" onclick="go('home')" role="button" aria-label="TrendyPak home">Trendy<span>Pak</span><small><span>T</span><span>R</span><span>E</span><span>N</span><span>D</span><span>Y</span><span>P</span><span>A</span><span>K</span><span>.</span><span>C</span><span>O</span><span>M</span></small></div>
+ <div class="topbar">
+ <div class="logo" onclick="go('home')" role="button" aria-label="TrendyPak home"><span class="trendy">Trendy</span><span>Pak</span><small><span>T</span><span>R</span><span>E</span><span>N</span><span>D</span><span>Y</span><span>P</span><span>A</span><span>K</span><span>.</span><span>C</span><span>O</span><span>M</span></small></div>
+ <div class="hacts">
+  <a class="hact" href="https://wa.me/923358378698" target="_blank" rel="noopener" aria-label="Help line on WhatsApp"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><span class="tx"><small>HELP LINE</small><b>0335 8378698</b></span></a>
+  <button class="hact account" onclick="toast('No account needed — add to cart and order with Cash on Delivery')"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span class="tx"><small>HELLO, GUEST</small><b>Account</b></span></button>
+  <button class="hact" onclick="openCart()" aria-label="Open cart"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L22 7H6"/></svg></span><span class="count" id="ccount" hidden>0</span><span class="tx"><small>YOUR CART</small><b id="ctotal">Rs 0</b></span></button>
+ </div>
+ </div>
+ <div class="searchrow">
  <form class="search" onsubmit="event.preventDefault();doSearch()">
   <input id="q" type="search" placeholder="Search shawls, kitchen gadgets, beauty &amp; more…" aria-label="Search products" oninput="liveSearch()">
   <button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
  </form>
  <button class="cat-toggle" id="catToggle" type="button" aria-label="Categories" aria-haspopup="true" aria-expanded="false" onclick="toggleCats(event)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
- <div class="hacts">
-  <a class="hact" href="https://wa.me/923358378698" target="_blank" rel="noopener" aria-label="Help line on WhatsApp"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><span class="tx"><small>HELP LINE</small><b>0335 8378698</b></span></a>
-  <button class="hact account" onclick="toast('No account needed — add to cart and order with Cash on Delivery')"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span class="tx"><small>HELLO, GUEST</small><b>Account</b></span></button>
-  <button class="hact" onclick="openCart()" aria-label="Open cart"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L22 7H6"/></svg></span><span class="count" id="ccount" hidden>0</span><span class="tx"><small>YOUR CART</small><b id="ctotal">Rs 0</b></span></button>
  </div>
 </div></div>
 <nav><div class="wrap" id="nav"></div></nav>

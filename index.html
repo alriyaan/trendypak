@@ -27,8 +27,8 @@ header{background:#fff;position:sticky;top:0;z-index:60;box-shadow:0 1px 0 var(-
 .hrow{display:flex;align-items:center;gap:22px;padding:14px 0 12px}
 .topbar,.searchrow{display:contents}
 .hrow .logo{order:1}.hrow .search{order:2}.hrow .cat-toggle{order:3}.hrow .hacts{order:4}
-.logo{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--teal);white-space:nowrap;line-height:1;cursor:pointer}
-.logo span{color:var(--orange)}
+.logo{outline:none;-webkit-tap-highlight-color:transparent;user-select:none;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--teal);white-space:nowrap;line-height:1;cursor:pointer}
+.logo span{color:var(--orange)}.logo:focus,.logo:focus-visible,.logo:active{outline:none;box-shadow:none}
 .logo small{display:block;width:9.97em;font-family:Manrope;font-size:.317em;font-weight:700;letter-spacing:0;color:var(--mut);margin-top:3px;text-align:justify;text-align-last:justify}
 .search{flex:1;display:flex;background:#EFF5F6;border:2px solid transparent;border-radius:999px;overflow:hidden;max-width:620px}
 .search:focus-within{border-color:var(--teal);background:#fff}
@@ -316,11 +316,10 @@ body.on-checkout .wa-float,body.on-checkout footer,body.on-checkout .seo-cats{di
  <div><h4>Contact Us</h4><ul>
   <li><a href="https://wa.me/923358378698" target="_blank" rel="noopener">WhatsApp: 0335 8378698</a></li>
   <li><a href="tel:03358378698">Call: 0335 8378698</a></li>
-  <li style="font-weight:600;font-size:14px;padding:6px 0">Delivering all over Pakistan — Karachi, Lahore, Islamabad, Faisalabad &amp; more</li>
-  <li style="font-weight:600;font-size:14px;padding:6px 0">Open 7 days, 9am – 10pm</li></ul></div>
+  <li><a href="mailto:orders@trendypak.com">Email: orders@trendypak.com</a></li></ul></div>
 </div>
 <div class="fbot"><span>© 2026 TrendyPak.com — All rights reserved.</span>
-<div class="pay"><span>CASH ON DELIVERY</span><span>7-DAY RETURN</span><span>WHATSAPP SUPPORT</span></div></div>
+</div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/923358378698?text=Assalamualaikum!%20I%20want%20to%20order%20from%20TrendyPak.com" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span>Order on WhatsApp</span></a>
@@ -437,9 +436,12 @@ function card(p){
 }
 function grid(list){return list.length?'<div class="grid">'+list.map(card).join("")+"</div>":'<div class="empty"><h3>Nothing found</h3><p>Try a different word — for example “shawl”, “chopper” or “perfume”.</p></div>'}
 function homeHTML(){
- var best=P.slice().sort(function(a,b){return b.reviews-a.reviews}).slice(0,10);
- var winter=P.filter(function(p){return p.cat==="winter"});
- var under=P.filter(function(p){return p.price<1999}).slice(0,5);
+ var used={};
+ var winter=P.filter(function(p){return p.cat==="winter"}).slice(0,10);
+ winter.forEach(function(p){used[p.id]=1});
+ var best=P.slice().sort(function(a,b){return b.reviews-a.reviews}).filter(function(p){return !used[p.id]}).slice(0,10);
+ best.forEach(function(p){used[p.id]=1});
+ var under=P.filter(function(p){return p.price<1999&&!used[p.id]}).slice(0,5);
  return ''+
  '<div class="hero"><div class="hero-t"><span class="tag">❄ WINTER COLLECTION 2026</span>'+
  '<h1>Winter Sale<br>Up To <em>40% Off</em></h1>'+

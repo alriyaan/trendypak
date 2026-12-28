@@ -245,6 +245,21 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .gal.multi img.prod,img.prod{height:max(140px,calc(100dvh - 424px))}
 .gal.multi .gal-thumbs{max-height:max(140px,calc(100dvh - 424px))}
 }
+
+/* Product mobile v20 FINAL (2026-12-29): selection pictures below item, Buy Now full width on top, Add to Cart + Order on WhatsApp one line, trust badges two lines each */
+@media(max-width:760px){
+.gal.multi{display:block}
+.gal.multi .gal-thumbs{order:0;flex:none;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:6px 1px 0;gap:6px;max-height:none}
+.gal.multi .gal-thumbs button{flex:0 0 46px;width:46px;height:46px}
+.gal.multi img.prod{height:max(140px,calc(100dvh - 422px))}
+img.prod{height:max(140px,calc(100dvh - 370px))}
+.wrap>div:last-child{display:flex;flex-wrap:wrap;column-gap:8px}
+.wrap>div:last-child>*{flex:0 0 100%;min-width:0}
+.wrap .btn.buy{order:1}
+.wrap .btn.add,.wrap .btn.wa{order:2;flex:1 1 0;font-size:13.5px;padding:0 6px}
+.wrap .trust{order:3}
+.wrap .trust div{height:42px;font-size:9.5px;line-height:1.3;padding:4px 2px;white-space:nowrap;overflow:hidden}
+}
 </style></head><body><div class="ann"><div class="annwrap">
 <span><b>Cash on Delivery</b> All Over Pakistan</span><span class="sep hide">|</span>
 <span class="hide">Pakistan Stock Delivery in 3–5 Days</span><span class="sep">|</span>
@@ -259,7 +274,7 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 </div>
 </div></header><main>
 <p class="crumb"><a href="../">Home</a> › <a href="../category/kitchen.html">Home &amp; Kitchen Gadgets</a> › Manual Vegetable Chopper — 12-in-1 Dicer Set</p>
-<div class="wrap"><div class="gal"><div class="gal-track"><img class="prod" src="../images/manual-vegetable-chopper-12-in-1-dicer-set.jpg?v=18" alt="Manual Vegetable Chopper — 12-in-1 Dicer Set"></div></div>
+<div class="wrap"><div class="gal"><div class="gal-track"><img class="prod" src="../images/manual-vegetable-chopper-12-in-1-dicer-set.jpg?v=20" alt="Manual Vegetable Chopper — 12-in-1 Dicer Set"></div></div>
 <div><span class="ct">Home &amp; Kitchen Gadgets</span><h1>Manual Vegetable Chopper — 12-in-1 Dicer Set</h1><div class="stars"><small>New arrival — no reviews yet</small></div>
 <p class="price">Rs 2,499 <s>Rs 2,999</s> <span class="off">-17% OFF</span></p>
 <p class="desc">Chop onions, tomatoes and potatoes in seconds without tears or messy boards. Swap the blades for dicing, slicing and grating — everything falls straight into the container.</p>
@@ -267,7 +282,7 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 <button class="btn add" id="addBtn" onclick="addCart(false)">Add to Cart</button>
 <button class="btn buy" onclick="addCart(true)">Buy Now — Cash on Delivery</button>
 <a class="btn wa" href="https://wa.me/923358378698?text=I%20want%20to%20order%3A%20Manual%20Vegetable%20Chopper%20%E2%80%94%2012-in-1%20Dicer%20Set%20-%20Rs%202%2C499%20%28Cash%20on%20Delivery%29" target="_blank" rel="noopener">Order on WhatsApp</a>
-<div class="trust"><div>💵 Cash on Delivery<br>Pay at your door</div><div>🚚 Delivery Rs 199<br>Free over Rs 2,999</div><div>↩️ 7-Day Easy Return<br>Wrong or damaged</div></div>
+<div class="trust"><div>💵 Cash on Delivery<br>Pay at your door</div><div>🚚 Delivery Rs 199<br>Free over Rs 2,999</div><div>↩️ 7-Day Easy Return<br>Within 7 days</div></div>
 </div></div>
 <section class="box"><h2>Customer Reviews</h2><p>No reviews yet for this item. Order with Cash on Delivery and pay only when your parcel arrives.</p></section>
 <section class="box" id="delivery-returns"><h2>Delivery &amp; Returns</h2><p class="desc">Cash on Delivery all over Pakistan — pay the courier when your parcel arrives, no advance payment. Delivery Rs 199, free on orders of Rs 2,999 or above. Delivery time 3–5 business days for Pakistan-stock items. 7-day easy return from delivery if the item is wrong, different, incomplete, damaged or faulty.</p></section>
@@ -297,7 +312,7 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 <script>
 var PID=7;
 function cart(){try{return JSON.parse(localStorage.getItem("trendypak-cart-v1")||"{}")||{}}catch(e){return {}}}
-function paint(){var b=document.getElementById("addBtn");if(cart()[PID]){b.textContent="✓ Added to Cart — View Cart";b.classList.add("added");b.onclick=function(){location.href="../?cart=1"}}}
+function paint(){var b=document.getElementById("addBtn");if(cart()[PID]){b.textContent="✓ Added — View Cart";b.classList.add("added");b.onclick=function(){location.href="../?cart=1"}}}
 function addCart(buy){var c=cart();c[PID]=(c[PID]||0)+1;try{localStorage.setItem("trendypak-cart-v1",JSON.stringify(c))}catch(e){}
  if(buy){location.href="../?view=checkout"}else{paint();paintCount()}}
 

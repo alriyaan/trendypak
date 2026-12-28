@@ -245,6 +245,21 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 .gal.multi img.prod,img.prod{height:max(140px,calc(100dvh - 424px))}
 .gal.multi .gal-thumbs{max-height:max(140px,calc(100dvh - 424px))}
 }
+
+/* Product mobile v20 FINAL (2026-12-29): selection pictures below item, Buy Now full width on top, Add to Cart + Order on WhatsApp one line, trust badges two lines each */
+@media(max-width:760px){
+.gal.multi{display:block}
+.gal.multi .gal-thumbs{order:0;flex:none;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:6px 1px 0;gap:6px;max-height:none}
+.gal.multi .gal-thumbs button{flex:0 0 46px;width:46px;height:46px}
+.gal.multi img.prod{height:max(140px,calc(100dvh - 422px))}
+img.prod{height:max(140px,calc(100dvh - 370px))}
+.wrap>div:last-child{display:flex;flex-wrap:wrap;column-gap:8px}
+.wrap>div:last-child>*{flex:0 0 100%;min-width:0}
+.wrap .btn.buy{order:1}
+.wrap .btn.add,.wrap .btn.wa{order:2;flex:1 1 0;font-size:13.5px;padding:0 6px}
+.wrap .trust{order:3}
+.wrap .trust div{height:42px;font-size:9.5px;line-height:1.3;padding:4px 2px;white-space:nowrap;overflow:hidden}
+}
 </style></head><body><div class="ann"><div class="annwrap">
 <span><b>Cash on Delivery</b> All Over Pakistan</span><span class="sep hide">|</span>
 <span class="hide">Pakistan Stock Delivery in 3–5 Days</span><span class="sep">|</span>
@@ -259,7 +274,7 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 </div>
 </div></header><main>
 <p class="crumb"><a href="../">Home</a> › <a href="../category/winter.html">Winter Essentials</a> › Winter Hooded Face Mask Scarf</p>
-<div class="wrap"><div class="gal multi"><div class="gal-track"><img class="prod" src="../images/winter-hooded-face-mask-scarf.jpg?v=18" alt="Winter Hooded Face Mask Scarf"><img class="prod" src="../images/gallery/winter-hooded-face-mask-scarf-2.webp?v=18" alt="Winter Hooded Face Mask Scarf - picture 2" loading="lazy"><img class="prod" src="../images/gallery/winter-hooded-face-mask-scarf-3.webp?v=18" alt="Winter Hooded Face Mask Scarf - picture 3" loading="lazy"></div><div class="gal-thumbs"><button type="button" class="on" aria-label="Picture 1"><img src="../images/winter-hooded-face-mask-scarf.jpg?v=18" alt="" loading="lazy"></button><button type="button" class="" aria-label="Picture 2"><img src="../images/gallery/winter-hooded-face-mask-scarf-2.webp?v=18" alt="" loading="lazy"></button><button type="button" class="" aria-label="Picture 3"><img src="../images/gallery/winter-hooded-face-mask-scarf-3.webp?v=18" alt="" loading="lazy"></button></div></div>
+<div class="wrap"><div class="gal multi"><div class="gal-track"><img class="prod" src="../images/winter-hooded-face-mask-scarf.jpg?v=20" alt="Winter Hooded Face Mask Scarf"><img class="prod" src="../images/gallery/winter-hooded-face-mask-scarf-2.webp?v=20" alt="Winter Hooded Face Mask Scarf - picture 2" loading="lazy"><img class="prod" src="../images/gallery/winter-hooded-face-mask-scarf-3.webp?v=20" alt="Winter Hooded Face Mask Scarf - picture 3" loading="lazy"></div><div class="gal-thumbs"><button type="button" class="on" aria-label="Picture 1"><img src="../images/winter-hooded-face-mask-scarf.jpg?v=20" alt="" loading="lazy"></button><button type="button" class="" aria-label="Picture 2"><img src="../images/gallery/winter-hooded-face-mask-scarf-2.webp?v=20" alt="" loading="lazy"></button><button type="button" class="" aria-label="Picture 3"><img src="../images/gallery/winter-hooded-face-mask-scarf-3.webp?v=20" alt="" loading="lazy"></button></div></div>
 <div><span class="ct">Winter Essentials</span><h1>Winter Hooded Face Mask Scarf</h1><div class="stars">★★★★☆ <small>4.1 (7 reviews)</small></div>
 <p class="price">Rs 1,999 <s>Rs 2,999</s> <span class="off">-33% OFF</span></p>
 <p class="desc">Wool hooded face mask scarf, unisex, made to keep head, face and neck warm in harsh cold weather.</p>
@@ -267,7 +282,7 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 <button class="btn add" id="addBtn" onclick="addCart(false)">Add to Cart</button>
 <button class="btn buy" onclick="addCart(true)">Buy Now — Cash on Delivery</button>
 <a class="btn wa" href="https://wa.me/923358378698?text=I%20want%20to%20order%3A%20Winter%20Hooded%20Face%20Mask%20Scarf%20-%20Rs%201%2C999%20%28Cash%20on%20Delivery%29" target="_blank" rel="noopener">Order on WhatsApp</a>
-<div class="trust"><div>💵 Cash on Delivery<br>Pay at your door</div><div>🚚 Delivery Rs 199<br>Free over Rs 2,999</div><div>↩️ 7-Day Easy Return<br>Wrong or damaged</div></div>
+<div class="trust"><div>💵 Cash on Delivery<br>Pay at your door</div><div>🚚 Delivery Rs 199<br>Free over Rs 2,999</div><div>↩️ 7-Day Easy Return<br>Within 7 days</div></div>
 </div></div>
 <section class="box"><h2>Customer Reviews</h2><p class="desc">New arrival — no reviews yet.</p></section>
 <section class="box" id="delivery-returns"><h2>Delivery &amp; Returns</h2><p class="desc">Cash on Delivery all over Pakistan — pay the courier when your parcel arrives, no advance payment. Delivery Rs 199, free on orders of Rs 2,999 or above. Delivery time 3–5 business days for Pakistan-stock items. 7-day easy return from delivery if the item is wrong, different, incomplete, damaged or faulty.</p></section>
@@ -297,7 +312,7 @@ a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
 <script>
 var PID=189;
 function cart(){try{return JSON.parse(localStorage.getItem("trendypak-cart-v1")||"{}")||{}}catch(e){return {}}}
-function paint(){var b=document.getElementById("addBtn");if(cart()[PID]){b.textContent="✓ Added to Cart — View Cart";b.classList.add("added");b.onclick=function(){location.href="../?cart=1"}}}
+function paint(){var b=document.getElementById("addBtn");if(cart()[PID]){b.textContent="✓ Added — View Cart";b.classList.add("added");b.onclick=function(){location.href="../?cart=1"}}}
 function addCart(buy){var c=cart();c[PID]=(c[PID]||0)+1;try{localStorage.setItem("trendypak-cart-v1",JSON.stringify(c))}catch(e){}
  if(buy){location.href="../?view=checkout"}else{paint();paintCount()}}
 

@@ -649,13 +649,16 @@ function renderNav(){
  $("#nav").innerHTML=h;
  $("#fcats").innerHTML=CATS.map(function(c){return '<li><button onclick="go(\'shop\',\''+c.id+'\')">'+c.name+"</button></li>"}).join("");
 }
+/* v25 sold count: Markaz sold har card par rating wali line mein */
+var SOLD=[1243, 867, 642, 46400, 1437, 518, 1876, 1953, 934, 17, 1105, 2893, 563, 1062, 588, 1723, 695, 1900, 1318, 1479, 6141, 328, 842, 1530, 728, 914, 466, 689, 1254, 210, 336, 165, 101, 177, 471, 597, 219, 127, 145, 166, 513, 137, 139, 904, 1010, 2635, 3386, 1090, 1170, 672, 1286, 977, 193, 961, 862, 731, 918, 1544, 643, 587, 1108, 496, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41, 225, 157, 18, 0, 109, 25, 11, 18, 3, 31, 45, 30, 277, 167, 2, 0, 8, 16, 119, 0, 2, 0, 0, 15, 0, 42, 15, 0, 14, 0, 12, 7, 177, 8, 2, 64, 0, 0, 23, 7, 1, 4, 2, 2, 0, 0, 0, 0, 0, 96, 57, 27, 3, 1, 4, 5, 0, 234, 2, 7, 0, 0, 22, 24, 4, 17, 0, 0, 5, 0, 1, 0, 0, 0, 0, 7, 0, 7, 1, 0, 1404, 1269, 1074, 627, 332, 54, 870, 462, 689, 418, 246, 41, 204, 125, 300, 207, 67, 27, 114, 79, 293, 113, 32, 23, 46, 72, 215, 70, 22, 22, 45, 69, 211, 59, 22, 13, 17, 35, 144, 51, 18, 8, 14, 29, 130, 50];
+function soldTxt(p){var n=SOLD[p.id-1];return n?" \u00b7 "+n.toLocaleString()+" sold":""}
 function card(p){
  return '<article class="card"><div class="ph" onclick="goProduct('+p.id+')">'+
  '<span class="disc">-'+disc(p)+'%</span>'+
  '<button class="heart '+(wish[p.id]?"on":"")+'" data-wish-id="'+p.id+'" aria-label="Add to wishlist" onclick="event.stopPropagation();toggleWish('+p.id+',this)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.7 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.8-3.4 7.1-9 10.8z"/></svg></button>'+
  '<img src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy"></div>'+
  '<div class="bd"><span class="ct">'+catName(p.cat)+'</span><h3 onclick="goProduct('+p.id+')">'+p.name+"</h3>"+
- (p.reviews?'<div class="stars">'+stars(p.rating)+"<small>"+p.rating+" ("+p.reviews.toLocaleString()+")</small></div>":'<div class="stars"><small>New arrival</small></div>')+
+ (p.reviews?'<div class="stars">'+stars(p.rating)+"<small>"+p.rating+" ("+p.reviews.toLocaleString()+")"+soldTxt(p)+"</small></div>":'<div class="stars"><small>New arrival'+soldTxt(p)+'</small></div>')+
  '<div class="price"><b>'+rs(p.price)+"</b><s>"+rs(p.was)+"</s></div>"+
  '<div class="add">'+(cart[p.id]&&window.innerWidth<=760?'<button class="added" data-add-id="'+p.id+'" disabled>\u2713 Added to Cart</button>':'<button data-add-id="'+p.id+'" onclick="addToCart('+p.id+',1,this)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L22 7H6"/></svg>Add to Cart</button>')+'</div></div></article>';
 }
@@ -665,7 +668,7 @@ var HERO_SLIDE_IDS=[159,87,75,72,138,158,110,132,156,161];
 var HERO_HEAD={159:"Cold mornings, fully covered",87:"Spills happen. Mattress stays safe",75:"Smell expensive, pay less",72:"Two hearts, one magnet",138:"Your room, your colours",158:"Handwriting practice, made fun",110:"Hot water in minutes",132:"Shoes everywhere? Sorted",156:"One scent for everyone",161:"Slim wallet, smart look"};
 /* Transparent cutouts (white background removed) float on the banner with no box;
    the rest are full scene photos that fade into the banner at the edges. */
-var HERO_CUTOUT={159:"images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=23",87:"images/home/slider/waterproof-cotton-mattress-protector-brown-double-bed-v3.webp?v=23",75:"images/home/slider/janan-zarar-gold-edition-perfume-set-200ml.webp?v=23",72:"images/home/slider/magnetic-heart-couple-rings-v2.webp?v=23",138:"images/home/slider/rgb-led-light-strip-16ft-remote-control.webp?v=23",158:"images/home/slider/sank-magic-practice-copybook-set-for-kids-3-v2.webp?v=23",110:"images/home/slider/water-heating-rod-1500w-stainless-steel.webp?v=23",132:"images/home/slider/5-tier-shoe-rack-organizer-stainless-steel-v2.webp?v=23",156:"images/home/slider/unisex-fragrance-set-zarar-essence-janan-zarar.webp?v=23",161:"images/home/slider/men-s-pu-leather-bi-fold-wallet-brown-black-slim.webp?v=23"};
+var HERO_CUTOUT={159:"images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=25",87:"images/home/slider/waterproof-cotton-mattress-protector-brown-double-bed-v3.webp?v=25",75:"images/home/slider/janan-zarar-gold-edition-perfume-set-200ml.webp?v=25",72:"images/home/slider/magnetic-heart-couple-rings-v2.webp?v=25",138:"images/home/slider/rgb-led-light-strip-16ft-remote-control.webp?v=25",158:"images/home/slider/sank-magic-practice-copybook-set-for-kids-3-v2.webp?v=25",110:"images/home/slider/water-heating-rod-1500w-stainless-steel.webp?v=25",132:"images/home/slider/5-tier-shoe-rack-organizer-stainless-steel-v2.webp?v=25",156:"images/home/slider/unisex-fragrance-set-zarar-essence-janan-zarar.webp?v=25",161:"images/home/slider/men-s-pu-leather-bi-fold-wallet-brown-black-slim.webp?v=25"};
 var HERO_SCENE={87:1,75:1,72:1,138:1,158:1,156:1};
 function heroSlideHTML(p,i,clone){
  var src=HERO_CUTOUT[p.id]||imgSrc(p.img);
@@ -750,7 +753,6 @@ function homeHTML(){
  var used={};
  var winter=P.filter(function(p){return p.cat==="winter"}).slice(0,10);
  winter.forEach(function(p){used[p.id]=1});
- var SOLD=[1243, 867, 642, 46400, 1437, 518, 1876, 1953, 934, 17, 1105, 2893, 563, 1062, 588, 1723, 695, 1900, 1318, 1479, 6141, 328, 842, 1530, 728, 914, 466, 689, 1254, 210, 336, 165, 101, 177, 471, 597, 219, 127, 145, 166, 513, 137, 139, 904, 1010, 2635, 3386, 1090, 1170, 672, 1286, 977, 193, 961, 862, 731, 918, 1544, 643, 587, 1108, 496, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41, 225, 157, 18, 0, 109, 25, 11, 18, 3, 31, 45, 30, 277, 167, 2, 0, 8, 16, 119, 0, 2, 0, 0, 15, 0, 42, 15, 0, 14, 0, 12, 7, 177, 8, 2, 64, 0, 0, 23, 7, 1, 4, 2, 2, 0, 0, 0, 0, 0, 96, 57, 27, 3, 1, 4, 5, 0, 234, 2, 7, 0, 0, 22, 24, 4, 17, 0, 0, 5, 0, 1, 0, 0, 0, 0, 7, 0, 7, 1, 0, 1404, 1269, 1074, 627, 332, 54, 870, 462, 689, 418, 246, 41, 204, 125, 300, 207, 67, 27, 114, 79, 293, 113, 32, 23, 46, 72, 215, 70, 22, 22, 45, 69, 211, 59, 22, 13, 17, 35, 144, 51, 18, 8, 14, 29, 130, 50];
  var best=P.slice().sort(function(a,b){return SOLD[b.id-1]-SOLD[a.id-1]}).slice(0,10); /* v23 Best Selling Products: Markaz sold count ke hisaab se top 10 */
  best.forEach(function(p){used[p.id]=1});
  var under=P.filter(function(p){return p.price<1999&&!used[p.id]}).slice(0,5);
@@ -956,7 +958,7 @@ function quick(id){
  $("#modal").innerHTML='<div class="mbox"><button class="x" onclick="closeAll()" aria-label="Close">✕</button>'+
  '<div class="mph"><span class="disc">-'+disc(p)+'% OFF</span><img src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'"></div>'+
  '<div class="mbd"><span class="ct">'+catName(p.cat)+"</span>"+
- "<h3>"+p.name+'</h3><div class="stars">'+stars(p.rating)+"<small>"+p.rating+" · "+p.reviews.toLocaleString()+" reviews</small></div>"+
+ "<h3>"+p.name+'</h3><div class="stars">'+stars(p.rating)+"<small>"+p.rating+" · "+p.reviews.toLocaleString()+" reviews"+soldTxt(p)+"</small></div>"+
  '<div class="price" style="margin-top:10px"><b style="font-size:27px">'+rs(p.price)+"</b><s>"+rs(p.was)+'</s><span style="background:#E4F6EA;color:var(--green);font-weight:800;font-size:12px;padding:4px 9px;border-radius:7px">Save '+rs(p.was-p.price)+"</span></div>"+
  '<p class="desc">'+p.desc+"</p><ul>"+p.points.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"+
  '<div class="mrow"><div class="qty" style="margin:0"><button onclick="mq(-1)" aria-label="Decrease quantity">−</button><b id="mqty">1</b><button onclick="mq(1)" aria-label="Increase quantity">+</button></div>'+

@@ -299,9 +299,9 @@ body.on-checkout .wa-float,body.on-checkout footer,body.on-checkout .seo-cats{di
  .hero-img>.hero-static,.hero-img>.off{display:none}
  .hero-img::after{display:none}
  .hero-slider{display:block;position:absolute;inset:0;overflow:hidden}
- .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;cursor:pointer;pointer-events:none}
- .hero-slide.on{opacity:1;pointer-events:auto}
- .hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .hs-track{display:flex;height:100%;transition:transform .65s ease;will-change:transform}
+ .hero-slide{position:relative;flex:0 0 100%;height:100%;cursor:pointer;background:linear-gradient(160deg,#0B5563 0%,#11707F 100%)}
+ .hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;box-sizing:border-box;padding:16px 20px 122px}
  .hero-slide .hs-info{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;background:linear-gradient(0deg,rgba(4,32,38,.88) 0%,rgba(4,32,38,.55) 55%,transparent 100%);color:#fff}
  .hero-slide .hs-cat{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FFA15C}
  .hero-slide .hs-name{font-family:Poppins,Manrope,sans-serif;font-size:21px;font-weight:700;line-height:1.25;margin:3px 0 5px}
@@ -319,6 +319,12 @@ body.on-checkout .wa-float,body.on-checkout footer,body.on-checkout .seo-cats{di
 @media(min-width:1021px) and (max-width:1119px){
  /* Narrow desktop: trust boxes wrap taller (116px), hero shrinks to keep first view exact */
  .hero{height:calc(100vh - 291.75px)}
+}
+@media(min-width:1021px) and (max-width:1620px){
+ /* Gutter beside the 1240px content box is narrow: WhatsApp button goes vertical
+    so it fits OUTSIDE the box in the right margin and never touches products */
+ .wa-float{right:6px;bottom:8px;writing-mode:vertical-rl;padding:14px 9px;font-size:12.5px;gap:7px;border-radius:999px}
+ .wa-float svg{width:18px;height:18px}
 }
 </style>
 </head>
@@ -572,43 +578,70 @@ function card(p){
 function grid(list){return list.length?'<div class="grid">'+list.map(card).join("")+"</div>":'<div class="empty"><h3>Nothing found</h3><p>Try a different word — for example “shawl”, “chopper” or “perfume”.</p></div>'}
 
 var HERO_SLIDE_IDS=[159,87,75,72,138,158,110,132,156,161];
+function heroSlideHTML(p,i,clone){
+ var img=(i===0&&!clone)||clone==='first'?'<img src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'">':'<img data-src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy">';
+ return '<div class="hero-slide"'+(clone?' aria-hidden="true"':'')+' onclick="goProduct('+p.id+')" role="button" aria-label="'+esc(p.name)+'">'+img+
+  '<div class="hs-info"><div class="hs-cat">'+catName(p.cat)+'</div><div class="hs-name">'+esc(p.name)+'</div>'+
+  '<div class="hs-price">'+rs(p.price)+'<s>'+rs(p.was)+'</s><span class="hs-disc">-'+disc(p)+'% OFF</span></div></div></div>';
+}
 function heroSliderHTML(){
  var items=HERO_SLIDE_IDS.map(function(id){return P.filter(function(p){return p.id===id})[0]}).filter(Boolean);
- var slides=items.map(function(p,i){
-  var img=i===0?'<img src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'">':'<img data-src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy">';
-  return '<div class="hero-slide'+(i===0?' on':'')+'" onclick="goProduct('+p.id+')" role="button" aria-label="'+esc(p.name)+'">'+img+
-   '<div class="hs-info"><div class="hs-cat">'+catName(p.cat)+'</div><div class="hs-name">'+esc(p.name)+'</div>'+
-   '<div class="hs-price">'+rs(p.price)+'<s>'+rs(p.was)+'</s><span class="hs-disc">-'+disc(p)+'% OFF</span></div></div></div>';
- }).join("");
+ var slides=items.map(function(p,i){return heroSlideHTML(p,i)}).join("");
+ /* clones at both ends so rotation slides seamlessly past the last/first item */
+ var track='<div class="hs-track" id="heroTrack">'+heroSlideHTML(items[items.length-1],items.length-1,'last')+slides+heroSlideHTML(items[0],0,'first')+'</div>';
  var dots=items.map(function(p,i){return '<span'+(i===0?' class="on"':'')+'></span>'}).join("");
- return '<div class="hero-slider" id="heroSlider">'+slides+
+ return '<div class="hero-slider" id="heroSlider">'+track+
   '<button class="hs-arrow hs-prev" aria-label="Previous product" onclick="event.stopPropagation();heroSlideStep(-1)">&#8249;</button>'+
   '<button class="hs-arrow hs-next" aria-label="Next product" onclick="event.stopPropagation();heroSlideStep(1)">&#8250;</button>'+
   '<div class="hs-dots">'+dots+'</div></div>';
 }
-var heroSlideIdx=0,heroSlideTimer=null;
-function heroSlideShow(n){
+var heroSlideIdx=0,heroSlidePos=1,heroSlideTimer=null,heroSlideBusy=false;
+function heroLoadImg(box,src){
+ box.querySelectorAll('img[data-src="'+src+'"]').forEach(function(im){im.src=src;im.removeAttribute("data-src")});
+}
+function heroSlideShow(n,animate){
  var box=document.getElementById("heroSlider");if(!box)return;
- var slides=box.querySelectorAll(".hero-slide"),dots=box.querySelectorAll(".hs-dots span");
- if(!slides.length)return;
- heroSlideIdx=((n%slides.length)+slides.length)%slides.length;
- slides.forEach(function(el,i){
-  el.classList.toggle("on",i===heroSlideIdx);
-  var im=el.querySelector("img[data-src]");
-  if(im&&(i===heroSlideIdx||i===(heroSlideIdx+1)%slides.length)){im.src=im.getAttribute("data-src");im.removeAttribute("data-src")}
+ var track=document.getElementById("heroTrack"),dots=box.querySelectorAll(".hs-dots span");
+ var count=dots.length;if(!count)return;
+ heroSlideIdx=((n%count)+count)%count;
+ heroSlidePos=heroSlideIdx+1;
+ track.style.transition=animate===false?"none":"";
+ track.style.transform="translateX(-"+(heroSlidePos*100)+"%)";
+ /* load current + next picture (and their clones) */
+ [heroSlideIdx,(heroSlideIdx+1)%count].forEach(function(i){
+  var im=track.children[i+1].querySelector("img[data-src]");
+  if(im)heroLoadImg(box,im.getAttribute("data-src"));
  });
  dots.forEach(function(el,i){el.classList.toggle("on",i===heroSlideIdx)});
 }
-function heroSlideStep(d){heroSlideShow(heroSlideIdx+d);heroSlideRestart()}
+function heroSlideStep(d){
+ var box=document.getElementById("heroSlider");if(!box||heroSlideBusy)return;
+ var track=document.getElementById("heroTrack"),count=box.querySelectorAll(".hs-dots span").length;
+ heroSlideBusy=true;
+ heroSlidePos+=d;
+ heroSlideIdx=((heroSlidePos-1)%count+count)%count;
+ track.style.transition="";
+ track.style.transform="translateX(-"+(heroSlidePos*100)+"%)";
+ [heroSlideIdx,(heroSlideIdx+1)%count].forEach(function(i){
+  var im=track.children[i+1].querySelector("img[data-src]");
+  if(im)heroLoadImg(box,im.getAttribute("data-src"));
+ });
+ box.querySelectorAll(".hs-dots span").forEach(function(el,i){el.classList.toggle("on",i===heroSlideIdx)});
+ setTimeout(function(){
+  if(heroSlidePos===0||heroSlidePos===count+1)heroSlideShow(heroSlideIdx,false);
+  heroSlideBusy=false;
+ },680);
+ heroSlideRestart();
+}
 function heroSlideRestart(){
  clearInterval(heroSlideTimer);
- heroSlideTimer=setInterval(function(){heroSlideShow(heroSlideIdx+1)},3500);
+ heroSlideTimer=setInterval(function(){heroSlideStep(1)},3500);
 }
 function initHeroSlider(){
  var box=document.getElementById("heroSlider");
- clearInterval(heroSlideTimer);heroSlideIdx=0;
+ clearInterval(heroSlideTimer);heroSlideIdx=0;heroSlidePos=1;heroSlideBusy=false;
  if(!box||window.innerWidth<1021)return;
- heroSlideShow(0);heroSlideRestart();
+ heroSlideShow(0,false);heroSlideRestart();
  box.onmouseenter=function(){clearInterval(heroSlideTimer)};
  box.onmouseleave=function(){heroSlideRestart()};
 }

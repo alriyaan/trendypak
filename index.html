@@ -284,8 +284,11 @@ body{padding-bottom:78px}.wa-float{position:fixed;right:14px;bottom:calc(12px + 
 .logo .trendy{color:inherit}
 body.on-checkout .wa-float,body.on-checkout footer,body.on-checkout .seo-cats{display:none}
 
+/* Hero product slider: desktop only, mobile keeps the original static picture */
+.hero-slider{display:none}
 @media(min-width:1021px){
- .hero{margin-top:10px;min-height:0;height:420px}
+ /* First view exactly: ann 32.75 + header 123 + hero margin 10 + hero + 5 gap + trust 93.25 + 5 gap = 100vh */
+ .hero{margin-top:10px;min-height:0;height:calc(100vh - 269px)}
  .hero-t{padding:20px 20px 18px 46px}
  .hero .cta{margin-top:16px}
  .trust{margin-top:5px}
@@ -293,6 +296,29 @@ body.on-checkout .wa-float,body.on-checkout footer,body.on-checkout .seo-cats{di
  .trust + section{margin-top:5px}
  .wa-float{right:8px;bottom:8px;padding:7px 11px;font-size:12.5px;gap:5px}
  .wa-float svg{width:18px;height:18px}
+ .hero-img>.hero-static,.hero-img>.off{display:none}
+ .hero-img::after{display:none}
+ .hero-slider{display:block;position:absolute;inset:0;overflow:hidden}
+ .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;cursor:pointer;pointer-events:none}
+ .hero-slide.on{opacity:1;pointer-events:auto}
+ .hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .hero-slide .hs-info{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;background:linear-gradient(0deg,rgba(4,32,38,.88) 0%,rgba(4,32,38,.55) 55%,transparent 100%);color:#fff}
+ .hero-slide .hs-cat{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FFA15C}
+ .hero-slide .hs-name{font-family:Poppins,Manrope,sans-serif;font-size:21px;font-weight:700;line-height:1.25;margin:3px 0 5px}
+ .hero-slide .hs-price{font-size:19px;font-weight:800}
+ .hero-slide .hs-price s{font-size:14px;font-weight:600;color:#C9E6EB;margin-left:8px}
+ .hero-slide .hs-disc{background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:10px;vertical-align:2px}
+ .hs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(4,32,38,.55);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s ease}
+ .hs-arrow:hover{background:rgba(4,32,38,.85)}
+ .hs-prev{left:14px}.hs-next{right:14px}
+ .hero-img:hover .hs-arrow{opacity:1}
+ .hs-dots{position:absolute;right:18px;top:16px;z-index:3;display:flex;gap:6px}
+ .hs-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
+ .hs-dots span.on{background:#fff}
+}
+@media(min-width:1021px) and (max-width:1119px){
+ /* Narrow desktop: trust boxes wrap taller (116px), hero shrinks to keep first view exact */
+ .hero{height:calc(100vh - 291.75px)}
 }
 </style>
 </head>
@@ -544,6 +570,48 @@ function card(p){
  '<div class="add">'+(cart[p.id]&&window.innerWidth<=760?'<button class="added" data-add-id="'+p.id+'" disabled>\u2713 Added to Cart</button>':'<button data-add-id="'+p.id+'" onclick="addToCart('+p.id+',1,this)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L22 7H6"/></svg>Add to Cart</button>')+'</div></div></article>';
 }
 function grid(list){return list.length?'<div class="grid">'+list.map(card).join("")+"</div>":'<div class="empty"><h3>Nothing found</h3><p>Try a different word — for example “shawl”, “chopper” or “perfume”.</p></div>'}
+
+var HERO_SLIDE_IDS=[159,87,75,72,138,158,110,132,156,161];
+function heroSliderHTML(){
+ var items=HERO_SLIDE_IDS.map(function(id){return P.filter(function(p){return p.id===id})[0]}).filter(Boolean);
+ var slides=items.map(function(p,i){
+  var img=i===0?'<img src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'">':'<img data-src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy">';
+  return '<div class="hero-slide'+(i===0?' on':'')+'" onclick="goProduct('+p.id+')" role="button" aria-label="'+esc(p.name)+'">'+img+
+   '<div class="hs-info"><div class="hs-cat">'+catName(p.cat)+'</div><div class="hs-name">'+esc(p.name)+'</div>'+
+   '<div class="hs-price">'+rs(p.price)+'<s>'+rs(p.was)+'</s><span class="hs-disc">-'+disc(p)+'% OFF</span></div></div></div>';
+ }).join("");
+ var dots=items.map(function(p,i){return '<span'+(i===0?' class="on"':'')+'></span>'}).join("");
+ return '<div class="hero-slider" id="heroSlider">'+slides+
+  '<button class="hs-arrow hs-prev" aria-label="Previous product" onclick="event.stopPropagation();heroSlideStep(-1)">&#8249;</button>'+
+  '<button class="hs-arrow hs-next" aria-label="Next product" onclick="event.stopPropagation();heroSlideStep(1)">&#8250;</button>'+
+  '<div class="hs-dots">'+dots+'</div></div>';
+}
+var heroSlideIdx=0,heroSlideTimer=null;
+function heroSlideShow(n){
+ var box=document.getElementById("heroSlider");if(!box)return;
+ var slides=box.querySelectorAll(".hero-slide"),dots=box.querySelectorAll(".hs-dots span");
+ if(!slides.length)return;
+ heroSlideIdx=((n%slides.length)+slides.length)%slides.length;
+ slides.forEach(function(el,i){
+  el.classList.toggle("on",i===heroSlideIdx);
+  var im=el.querySelector("img[data-src]");
+  if(im&&(i===heroSlideIdx||i===(heroSlideIdx+1)%slides.length)){im.src=im.getAttribute("data-src");im.removeAttribute("data-src")}
+ });
+ dots.forEach(function(el,i){el.classList.toggle("on",i===heroSlideIdx)});
+}
+function heroSlideStep(d){heroSlideShow(heroSlideIdx+d);heroSlideRestart()}
+function heroSlideRestart(){
+ clearInterval(heroSlideTimer);
+ heroSlideTimer=setInterval(function(){heroSlideShow(heroSlideIdx+1)},3500);
+}
+function initHeroSlider(){
+ var box=document.getElementById("heroSlider");
+ clearInterval(heroSlideTimer);heroSlideIdx=0;
+ if(!box||window.innerWidth<1021)return;
+ heroSlideShow(0);heroSlideRestart();
+ box.onmouseenter=function(){clearInterval(heroSlideTimer)};
+ box.onmouseleave=function(){heroSlideRestart()};
+}
 function homeHTML(){
  var used={};
  var winter=P.filter(function(p){return p.cat==="winter"}).slice(0,10);
@@ -557,7 +625,7 @@ function homeHTML(){
  '<p>Warm wool shawls, fleece beanies, hot water bags and warm gloves — delivered to your door anywhere in Pakistan. Pay cash when your parcel arrives.</p>'+
  '<button class="cta" onclick="go(\'shop\',\'winter\')">Shop Now →</button>'+
  '<div class="hero-badges"><span>🚚 Free Delivery over Rs 2,999</span><span>💵 Cash on Delivery</span></div></div>'+
- '<div class="hero-img"><img src="'+imgSrc("shawl-men")+'" alt="Winter shawls, beanies and warm essentials"><div class="off"><div><small>UP TO</small><b>40%</b><small>OFF</small></div></div></div></div>'+
+ '<div class="hero-img"><img class="hero-static" src="'+imgSrc("shawl-men")+'" alt="Winter shawls, beanies and warm essentials"><div class="off"><div><small>UP TO</small><b>40%</b><small>OFF</small></div></div>'+heroSliderHTML()+'</div></div>'+
  '<div class="trust">'+
  [["M2 6h20v12H2zM2 10h20","Cash on Delivery","Pay when your parcel arrives"],
   ["M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5","7-Day Easy Return","Wrong, damaged or faulty? Return within 7 days"],
@@ -776,7 +844,7 @@ function render(){
  document.body.classList.toggle("on-checkout",view.t==="checkout");
  renderNav();
  $("#app").innerHTML=view.t==="home"?homeHTML():view.t==="shop"?shopHTML():view.t==="checkout"?checkoutHTML():view.t==="success"?successHTML():infoHTML(view.k);
- tick();initCatAutoScroll();
+ tick();initCatAutoScroll();initHeroSlider();
 }
 var toastT;
 function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2400)}

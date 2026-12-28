@@ -407,6 +407,8 @@ body.on-checkout .wa-float,body.on-checkout footer{display:none}
 
 @media(max-width:760px){*{-webkit-tap-highlight-color:transparent}a,button{-webkit-tap-highlight-color:transparent;outline:none}a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}}
 /* mobile v15: no blue tap box on logo/items */
+/* mobile v21: checkout page par Checkout heading nahi, sirf Cash on Delivery line */
+@media(max-width:760px){.checkout-head h2{display:none}}
 </style>
 </head>
 <body>
@@ -888,7 +890,7 @@ function closeAll(){$("#drawer").classList.remove("on");$("#scrim").classList.re
 function checkoutHTML(){
  if(!cartItems().length)return '<div class="empty" style="margin-top:30px"><h3>Your cart is empty</h3><p>Add something first, then checkout takes under a minute.</p><button class="big teal" style="max-width:280px;margin:18px auto 0" onclick="go(\'shop\',\'all\')">Browse Products</button></div>';
  return '<p class="crumb"><button onclick="go(\'home\')">Home</button> › Checkout</p>'+
- '<div class="lhead"><div><h2>Checkout</h2><p>Cash on Delivery — pay only when your parcel arrives.</p></div></div>'+
+ '<div class="lhead checkout-head"><div><h2>Checkout</h2><p>Cash on Delivery — pay only when your parcel arrives.</p></div></div>'+
  '<div class="co"><form class="panel" novalidate onsubmit="event.preventDefault();placeOrder()">'+
  '<h3>Delivery Details</h3><p class="sub">We will confirm your order on WhatsApp before dispatch.</p>'+
  '<div class="two"><div class="field" id="f-name"><label for="i-name">Full Name *</label><input id="i-name" autocomplete="name" placeholder="e.g. Muhammad Ali"><p class="err">Please write your full name.</p></div>'+

@@ -164,7 +164,7 @@ img.prod{width:min(62vw,240px);height:auto;min-height:0;aspect-ratio:1;margin:0 
 .wrap .trust div{padding:8px 4px;font-size:11.5px}
 }
 
-/* Product mobile fixed layout v14 (2026-12-29): image full width, fixed rows, buttons fixed, WA float after scroll */
+/* Product mobile fixed layout v15 (2026-12-29): image full width, fixed rows, buttons fixed, WA float after scroll */
 .wa-float-p{display:none}
 @media(max-width:760px){
 main{padding:8px 10px 34px}
@@ -204,7 +204,7 @@ body.wa-show-p .wa-float-p{opacity:1;pointer-events:auto;transform:none}
 .gal-thumbs button{flex:0 0 46px;width:46px;height:46px;border-radius:8px}
 }
 
-/* Product mobile fixed layout v14 (2026-12-29): whole box in first view, equal gaps */
+/* Product mobile fixed layout v15 (2026-12-29): whole box in first view, equal gaps */
 @media(max-width:760px){
 main{padding-top:6px}
 .crumb{margin-bottom:4px}
@@ -220,6 +220,20 @@ img.prod{height:min(330px,max(200px,calc(100dvh - 508px)))}
 .wrap .trust div{height:36px}
 .wrap .off{top:18px;right:18px}
 }
+
+/* Product mobile v15 (2026-12-29): no search/chat box, selection pictures LEFT vertical column, whole box first view, no blue tap box */
+@media(max-width:760px){
+*{-webkit-tap-highlight-color:transparent}
+a,button{-webkit-tap-highlight-color:transparent;outline:none}
+a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}
+.site-header .search{display:none!important}
+.gal.multi{display:flex;gap:8px;align-items:flex-start}
+.gal.multi .gal-track{flex:1 1 auto;min-width:0}
+.gal.multi .gal-thumbs{order:-1;flex:0 0 50px;width:50px;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:1px;gap:6px;max-height:min(300px,max(170px,calc(100dvh - 470px)));scrollbar-width:none}
+.gal.multi .gal-thumbs button{flex:0 0 46px;width:46px;height:46px}
+.gal.multi img.prod,img.prod{height:min(300px,max(170px,calc(100dvh - 470px)));min-height:0}
+.wrap .trust div{height:46px;font-size:10px;line-height:1.15;overflow:hidden}
+}
 </style></head><body><div class="ann"><div class="annwrap">
 <span><b>Cash on Delivery</b> All Over Pakistan</span><span class="sep hide">|</span>
 <span class="hide">Pakistan Stock Delivery in 3–5 Days</span><span class="sep">|</span>
@@ -234,7 +248,7 @@ img.prod{height:min(330px,max(200px,calc(100dvh - 508px)))}
 </div>
 </div></header><main>
 <p class="crumb"><a href="../">Home</a> › <a href="../category/beauty.html">Beauty & Personal Care</a> › Wax Heater for Home &amp; Salon Use Black ABS</p>
-<div class="wrap"><div class="gal multi"><div class="gal-track"><img class="prod" src="../images/wax-heater-home-salon-use-black.jpg?v=14" alt="Wax Heater for Home &amp; Salon Use Black ABS"><img class="prod" src="../images/gallery/wax-heater-home-salon-use-black-2.webp?v=14" alt="Wax Heater for Home &amp; Salon Use Black ABS - picture 2" loading="lazy"><img class="prod" src="../images/gallery/wax-heater-home-salon-use-black-3.webp?v=14" alt="Wax Heater for Home &amp; Salon Use Black ABS - picture 3" loading="lazy"></div><div class="gal-thumbs"><button type="button" class="on" aria-label="Picture 1"><img src="../images/wax-heater-home-salon-use-black.jpg?v=14" alt="" loading="lazy"></button><button type="button" class="" aria-label="Picture 2"><img src="../images/gallery/wax-heater-home-salon-use-black-2.webp?v=14" alt="" loading="lazy"></button><button type="button" class="" aria-label="Picture 3"><img src="../images/gallery/wax-heater-home-salon-use-black-3.webp?v=14" alt="" loading="lazy"></button></div></div>
+<div class="wrap"><div class="gal multi"><div class="gal-track"><img class="prod" src="../images/wax-heater-home-salon-use-black.jpg?v=15" alt="Wax Heater for Home &amp; Salon Use Black ABS"><img class="prod" src="../images/gallery/wax-heater-home-salon-use-black-2.webp?v=15" alt="Wax Heater for Home &amp; Salon Use Black ABS - picture 2" loading="lazy"><img class="prod" src="../images/gallery/wax-heater-home-salon-use-black-3.webp?v=15" alt="Wax Heater for Home &amp; Salon Use Black ABS - picture 3" loading="lazy"></div><div class="gal-thumbs"><button type="button" class="on" aria-label="Picture 1"><img src="../images/wax-heater-home-salon-use-black.jpg?v=15" alt="" loading="lazy"></button><button type="button" class="" aria-label="Picture 2"><img src="../images/gallery/wax-heater-home-salon-use-black-2.webp?v=15" alt="" loading="lazy"></button><button type="button" class="" aria-label="Picture 3"><img src="../images/gallery/wax-heater-home-salon-use-black-3.webp?v=15" alt="" loading="lazy"></button></div></div>
 <div><span class="ct">Beauty & Personal Care</span><h1>Wax Heater for Home &amp; Salon Use Black ABS</h1><div class="stars">★★★★★ <small>4 · 177 ratings</small></div>
 <p class="price">Rs 2,199 <s>Rs 3,299</s> <span class="off">-33% OFF</span></p>
 <p class="desc">Get salon-smooth results at home with this premium wax heater, perfect for Pakistan’s warm climate and ideal for weddings, parties, or daily grooming. Designed for both professionals and home users, it delivers fast, clean waxing without the hassle. Its stylish black finish and compact design make it easy to store, while the durable ABS plastic ensures it lasts through daily use. The automatic heating system warms wax quickly and safely, and the protective cover keeps your wax hygienic and free from dust — a must-have for anyone who values cleanliness and efficiency. This new arrival is built to last with its sturdy construction and…</p>

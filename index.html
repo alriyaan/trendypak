@@ -405,6 +405,9 @@ body.on-checkout .wa-float,body.on-checkout footer{display:none}
  /* v11: mobile Add to Cart = small toast only, no big popup covering buttons */
  .toast{width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;font-size:13.5px;line-height:1.35;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
+
+@media(max-width:760px){*{-webkit-tap-highlight-color:transparent}a,button{-webkit-tap-highlight-color:transparent;outline:none}a:focus,button:focus,a:active,button:active{outline:none;box-shadow:none}}
+/* mobile v15: no blue tap box on logo/items */
 </style>
 </head>
 <body>

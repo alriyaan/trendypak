@@ -1,12 +1,22 @@
 <!doctype html>
 <html lang="en"><head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMJ2392DW5"></script>
+<!-- Google tag (gtag.js) | owner opt-out: trendypak.com/?owner=1 -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BMJ2392DW5');
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('owner')==='1')localStorage.setItem('tp_owner','1');
+    if(q.get('owner')==='0')localStorage.removeItem('tp_owner');
+    if(localStorage.getItem('tp_owner')==='1'){window['ga-disable-G-BMJ2392DW5']=true;return;}
+  }catch(e){}
+  var s=document.createElement('script');s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-BMJ2392DW5';
+  document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  gtag('js',new Date());
+  gtag('config','G-BMJ2392DW5');
+})();
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SK Forever Liquid Foundation Price in Pakistan | TrendyPak</title><meta name="description" content="Buy SK Forever Liquid Foundation online in Pakistan for Rs 1,399. Cash on Delivery all over Pakistan, 7-day easy return. Order now at TrendyPak.">

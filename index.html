@@ -315,14 +315,27 @@ body.on-checkout .wa-float,body.on-checkout footer{display:none}
  .hs-disc{background:var(--orange);color:#fff;font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px;margin-left:12px;vertical-align:4px}
  .hs-cta{margin-top:20px;background:var(--orange);color:#fff;font-weight:800;font-size:16px;padding:14px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
  .hs-cta:hover{background:var(--orange-d)}
- .hs-badges{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
- .hs-badges span{background:rgba(255,255,255,.12);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:700}
- .hs-pic{position:relative;margin:28px 36px 28px 8px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28)}
- .hs-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;box-sizing:border-box;padding:14px}
+ .hs-badges{display:flex;gap:8px;margin-top:20px;flex-wrap:nowrap}
+ .hs-badges span{background:rgba(255,255,255,.12);padding:8px 11px;border-radius:10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+ /* No box behind the picture: transparent cutout floats on the banner itself.
+    Scene photos keep the whole picture and fade into the banner at the edges. */
+ .hs-pic{position:relative;margin:0;background:none;border-radius:0;overflow:visible;box-shadow:none;display:flex;align-items:center;justify-content:center;min-width:0}
+ .hs-pic img{position:relative;width:auto;height:auto;max-width:94%;max-height:90%;object-fit:contain;box-sizing:border-box;margin-right:26px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.35))}
+ .hs-pic.scene img{filter:none}
  .hs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(4,32,38,.55);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s ease}
  .hs-arrow:hover{background:rgba(4,32,38,.85)}
  .hs-prev{left:14px}.hs-next{right:14px}
  .hero:hover .hs-arrow{opacity:1}
+}
+@media(min-width:1021px) and (max-height:860px){
+ /* Shorter desktop (laptop): keep headline, price, Shop Now and all 3 badges inside the banner */
+ .hs-text{padding:18px 16px 16px 40px}
+ .hs-head{font-size:clamp(30px,3.4vw,42px);margin:10px 0 6px}
+ .hs-name{font-size:15px}
+ .hs-price{font-size:23px;margin-top:10px}
+ .hs-cta{margin-top:14px;padding:11px 26px;font-size:15px}
+ .hs-badges{margin-top:13px}
+ .hs-badges span{font-size:11.5px;padding:7px 9px}
 }
 @media(min-width:1021px) and (max-width:1119px){
  /* Narrow desktop: trust text wraps to 3 lines, reserve equal height, hero shrinks to keep first view exact */
@@ -597,16 +610,21 @@ function grid(list){return list.length?'<div class="grid">'+list.map(card).join(
 
 var HERO_SLIDE_IDS=[159,87,75,72,138,158,110,132,156,161];
 var HERO_HEAD={159:"Cold mornings, fully covered",87:"Spills happen. Mattress stays safe",75:"Smell expensive, pay less",72:"Two hearts, one magnet",138:"Your room, your colours",158:"Handwriting practice, made fun",110:"Hot water in minutes",132:"Shoes everywhere? Sorted",156:"One scent for everyone",161:"Slim wallet, smart look"};
+/* Transparent cutouts (white background removed) float on the banner with no box;
+   the rest are full scene photos that fade into the banner at the edges. */
+var HERO_CUTOUT={159:"images/home/slider/black-fleece-balaclava-for-men-women.webp",87:"images/home/slider/waterproof-cotton-mattress-protector-brown-double-bed.webp",75:"images/home/slider/janan-zarar-gold-edition-perfume-set-200ml.webp",72:"images/home/slider/magnetic-heart-couple-rings.webp",138:"images/home/slider/rgb-led-light-strip-16ft-remote-control.webp",158:"images/home/slider/sank-magic-practice-copybook-set-for-kids-3.webp",110:"images/home/slider/water-heating-rod-1500w-stainless-steel.webp",132:"images/home/slider/5-tier-shoe-rack-organizer-stainless-steel.webp",156:"images/home/slider/unisex-fragrance-set-zarar-essence-janan-zarar.webp",161:"images/home/slider/men-s-pu-leather-bi-fold-wallet-brown-black-slim.webp"};
+var HERO_SCENE={87:1,75:1,72:1,138:1,158:1,156:1};
 function heroSlideHTML(p,i,clone){
- var img=(i===0&&!clone)||clone==='first'?'<img src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'">':'<img data-src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy">';
+ var src=HERO_CUTOUT[p.id]||imgSrc(p.img);
+ var img=(i===0&&!clone)||clone==='first'?'<img src="'+src+'" alt="'+esc(p.name)+'">':'<img data-src="'+src+'" alt="'+esc(p.name)+'" loading="lazy">';
  return '<div class="hero-slide"'+(clone?' aria-hidden="true"':'')+' onclick="goProduct('+p.id+')" role="button" aria-label="'+esc(p.name)+'">'+
   '<div class="hs-text"><span class="hs-tag">'+catName(p.cat)+' \u00b7 Trending</span>'+
   '<div class="hs-head">'+esc(HERO_HEAD[p.id]||p.name)+'</div>'+
   '<div class="hs-name">'+esc(p.name)+'</div>'+
   '<div class="hs-price">'+rs(p.price)+'<s>'+rs(p.was)+'</s><span class="hs-disc">-'+disc(p)+'% OFF</span></div>'+
   '<button class="hs-cta" onclick="event.stopPropagation();goProduct('+p.id+')">Shop Now \u2192</button>'+
-  '<div class="hs-badges"><span>\ud83d\ude9a Free Delivery over Rs 2,999</span><span>\ud83d\udcb5 Cash on Delivery</span></div></div>'+
-  '<div class="hs-pic">'+img+'</div></div>';
+  '<div class="hs-badges"><span>\ud83d\ude9a Free Delivery over Rs 2,999</span><span>\ud83d\udcb5 Cash on Delivery</span><span>\u21a9\ufe0f 7-Day Easy Return</span></div></div>'+
+  '<div class="hs-pic'+(HERO_SCENE[p.id]?' scene':'')+'">'+img+'</div></div>';
 }
 function heroSliderHTML(){
  var items=HERO_SLIDE_IDS.map(function(id){return P.filter(function(p){return p.id===id})[0]}).filter(Boolean);

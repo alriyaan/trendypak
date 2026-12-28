@@ -380,8 +380,9 @@ body.on-checkout .wa-float,body.on-checkout footer{display:none}
  /* Picture takes the FULL card width edge to edge, tall and big, contain no crop */
  .hs-pic{position:relative;order:-1;margin:0;background:none;align-self:stretch;width:100%;height:min(447px,calc(100dvh - 377px));min-height:300px;flex:none;min-width:0}
  .hs-pic img{position:relative;width:100%;height:100%;object-fit:contain;box-sizing:border-box;display:block}
- .hs-off{position:absolute;top:12px;right:12px;z-index:2;background:var(--orange);color:#fff;font-size:14px;font-weight:800;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.28);white-space:nowrap}
- .hs-heart{display:flex;grid-column:2;justify-self:end;align-self:center;width:32px;height:32px;min-width:32px;min-height:32px;align-items:center;justify-content:center;background:#fff;color:#E63950;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+ .hs-off{position:absolute;top:8px;right:8px;z-index:2;background:var(--orange);color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap}
+ .hs-heart{position:absolute;top:8px;left:8px;z-index:2;display:flex;width:32px;height:32px;min-width:32px;min-height:32px;align-items:center;justify-content:center;background:#fff;color:#E63950;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+ .toast{display:none}
  .hs-heart svg{width:18px;height:18px}
  .hs-heart.on svg{fill:#E63950}
  /* Compact text: tag, one-line headline, one-line name, price + Shop Now one row */
@@ -657,7 +658,7 @@ var HERO_SLIDE_IDS=[159,87,75,72,138,158,110,132,156,161];
 var HERO_HEAD={159:"Cold mornings, fully covered",87:"Spills happen. Mattress stays safe",75:"Smell expensive, pay less",72:"Two hearts, one magnet",138:"Your room, your colours",158:"Handwriting practice, made fun",110:"Hot water in minutes",132:"Shoes everywhere? Sorted",156:"One scent for everyone",161:"Slim wallet, smart look"};
 /* Transparent cutouts (white background removed) float on the banner with no box;
    the rest are full scene photos that fade into the banner at the edges. */
-var HERO_CUTOUT={159:"images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=4",87:"images/home/slider/waterproof-cotton-mattress-protector-brown-double-bed-v2.webp?v=4",75:"images/home/slider/janan-zarar-gold-edition-perfume-set-200ml.webp?v=4",72:"images/home/slider/magnetic-heart-couple-rings-v2.webp?v=4",138:"images/home/slider/rgb-led-light-strip-16ft-remote-control.webp?v=4",158:"images/home/slider/sank-magic-practice-copybook-set-for-kids-3-v2.webp?v=4",110:"images/home/slider/water-heating-rod-1500w-stainless-steel.webp?v=4",132:"images/home/slider/5-tier-shoe-rack-organizer-stainless-steel-v2.webp?v=4",156:"images/home/slider/unisex-fragrance-set-zarar-essence-janan-zarar.webp?v=4",161:"images/home/slider/men-s-pu-leather-bi-fold-wallet-brown-black-slim.webp?v=4"};
+var HERO_CUTOUT={159:"images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=5",87:"images/home/slider/waterproof-cotton-mattress-protector-brown-double-bed-v2.webp?v=5",75:"images/home/slider/janan-zarar-gold-edition-perfume-set-200ml.webp?v=5",72:"images/home/slider/magnetic-heart-couple-rings-v2.webp?v=5",138:"images/home/slider/rgb-led-light-strip-16ft-remote-control.webp?v=5",158:"images/home/slider/sank-magic-practice-copybook-set-for-kids-3-v2.webp?v=5",110:"images/home/slider/water-heating-rod-1500w-stainless-steel.webp?v=5",132:"images/home/slider/5-tier-shoe-rack-organizer-stainless-steel-v2.webp?v=5",156:"images/home/slider/unisex-fragrance-set-zarar-essence-janan-zarar.webp?v=5",161:"images/home/slider/men-s-pu-leather-bi-fold-wallet-brown-black-slim.webp?v=5"};
 var HERO_SCENE={87:1,75:1,72:1,138:1,158:1,156:1};
 function heroSlideHTML(p,i,clone){
  var src=HERO_CUTOUT[p.id]||imgSrc(p.img);

@@ -102,7 +102,6 @@ section{margin-top:38px}
 .card .ph{position:relative;aspect-ratio:1;background:#EEF3F4;cursor:pointer;overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .disc{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:7px;z-index:2}
-.cod{position:absolute;bottom:10px;left:10px;background:rgba(8,62,73,.88);color:#fff;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;z-index:2}
 .heart{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;color:#8AA0A6;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .heart.on{color:#E63950}.heart.on svg{fill:#E63950}
 .card .bd{padding:13px 14px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
@@ -387,7 +386,7 @@ body.on-checkout .wa-float,body.on-checkout footer{display:none}
  /* FIXED layout v6: every row/column size reserved, so Shop Now, price, tag
     sit at the exact same position on all 10 slides whatever the text length.
     Long text truncates with ellipsis, it never pushes the button. */
- .hs-text{padding:11px 16px 0;height:159px;flex:none;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 148px;grid-template-rows:22px 46px 26px 44px;column-gap:12px;align-items:center;min-width:0} /* v16 title centered between category tag and description: 8px gap above title, 8px below, description 8px above Shop Now */
+ .hs-text{padding:11px 16px 0;height:159px;flex:none;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 148px;grid-template-rows:22px 46px 26px 44px;column-gap:12px;align-items:center;min-width:0} /* v19 COD badge removed from item pictures; v16 title centered between category tag and description: 8px gap above title, 8px below, description 8px above Shop Now */
  .hs-tag{grid-row:1;grid-column:1/-1;justify-self:start;align-self:center;height:22px;max-width:100%;box-sizing:border-box;display:flex;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:10px;font-weight:800;letter-spacing:.1em;padding:0 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .hs-head{grid-row:2;grid-column:1/-1;align-self:center;font-family:Poppins,Manrope,sans-serif;font-size:24px;font-weight:800;line-height:1.15;height:30px;margin:0;letter-spacing:-.02em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
  .hs-name{grid-row:3;grid-column:1/-1;align-self:start;color:#C9E6EB;font-size:13px;line-height:1.3;height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -650,7 +649,7 @@ function renderNav(){
 }
 function card(p){
  return '<article class="card"><div class="ph" onclick="goProduct('+p.id+')">'+
- '<span class="disc">-'+disc(p)+'%</span><span class="cod">COD AVAILABLE</span>'+
+ '<span class="disc">-'+disc(p)+'%</span>'+
  '<button class="heart '+(wish[p.id]?"on":"")+'" data-wish-id="'+p.id+'" aria-label="Add to wishlist" onclick="event.stopPropagation();toggleWish('+p.id+',this)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.7 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.8-3.4 7.1-9 10.8z"/></svg></button>'+
  '<img src="'+imgSrc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy"></div>'+
  '<div class="bd"><span class="ct">'+catName(p.cat)+'</span><h3 onclick="goProduct('+p.id+')">'+p.name+"</h3>"+

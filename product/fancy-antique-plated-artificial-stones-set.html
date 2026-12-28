@@ -123,6 +123,46 @@ main{padding:12px 10px 34px}
 .fgrid{grid-template-columns:1fr;gap:24px;padding:34px 0 24px}
 footer li a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* Product first view: whole white box in first screen (2026-12-28) */
+main{padding-top:10px}
+.crumb{margin:2px 0 8px}
+.wrap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;padding:18px;align-items:start}
+img.prod{display:block;width:100%;height:min(540px,calc(100vh - 205px));min-height:330px;aspect-ratio:auto;object-fit:contain}
+.wrap h1{font-size:26px;margin:4px 0}
+.wrap .price{font-size:30px;margin:6px 0}
+.wrap .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;margin:8px 0}
+.wrap ul.points{margin:8px 0;padding-left:20px}
+.wrap ul.points li{margin:4px 0}
+.wrap .btn{padding:13px;margin-top:8px;min-height:48px}
+.wrap .trust{margin-top:12px}
+.wrap .trust div{padding:10px 8px}
+@media(max-height:820px) and (min-width:761px){
+.annwrap{padding:5px 18px}
+.site-header .hwrap{padding-top:8px}
+main{padding-top:6px}
+.crumb{margin:0 0 6px;font-size:12.5px}
+.wrap{padding:14px;gap:20px}
+img.prod{height:calc(100vh - 185px);min-height:300px}
+.wrap h1{font-size:23px}
+.wrap .price{font-size:27px;margin:4px 0}
+.wrap .desc{-webkit-line-clamp:2;margin:6px 0}
+.wrap ul.points{margin:6px 0}
+.wrap ul.points li{margin:2px 0}
+.wrap .btn{padding:11px;min-height:44px;margin-top:7px}
+.wrap .trust{margin-top:10px}
+.wrap .trust div{padding:8px 6px;font-size:12px}
+}
+@media(max-width:760px){
+main{padding-top:8px}
+.crumb{margin:2px 0 8px;font-size:12.5px}
+.wrap{grid-template-columns:1fr;padding:14px;gap:12px}
+img.prod{width:min(62vw,240px);height:auto;min-height:0;aspect-ratio:1;margin:0 auto}
+.wrap h1{font-size:22px}
+.wrap .price{font-size:28px}
+.wrap .desc{-webkit-line-clamp:3}
+.wrap .trust div{padding:8px 4px;font-size:11.5px}
+}
 </style></head><body><div class="ann"><div class="annwrap">
 <span><b>Cash on Delivery</b> All Over Pakistan</span><span class="sep hide">|</span>
 <span class="hide">Pakistan Stock Delivery in 3–5 Days</span><span class="sep">|</span>

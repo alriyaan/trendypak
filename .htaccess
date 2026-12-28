@@ -1,3 +1,8 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.trendypak\.com$ [NC]
 RewriteRule ^(.*)$ https://trendypak.com/$1 [R=301,L]
+
+# HTML hamesha fresh: phone purani cached HTML na dikhaye (2026-12-29)
+<FilesMatch "\.html$">
+  Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>

@@ -384,15 +384,17 @@ body.on-checkout .wa-float,body.on-checkout footer{display:none}
  .hs-heart{position:absolute;top:8px;left:8px;z-index:2;display:flex;width:32px;height:32px;min-width:32px;min-height:32px;align-items:center;justify-content:center;background:#fff;color:#E63950;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.25)}
  .hs-heart svg{width:18px;height:18px}
  .hs-heart.on svg{fill:#E63950}
- /* Compact text: tag, one-line headline, one-line name, price + Shop Now one row */
- .hs-text{padding:10px 16px 0;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;min-width:0}
- .hs-tag{grid-column:1;justify-self:start;align-self:center;height:22px;display:flex;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:10px;font-weight:800;letter-spacing:.1em;padding:0 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
- .hs-head{grid-column:1/-1;font-family:Poppins,Manrope,sans-serif;font-size:24px;font-weight:800;line-height:1.15;height:30px;margin:7px 0 2px;letter-spacing:-.02em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
- .hs-name{grid-column:1/-1;color:#C9E6EB;font-size:13px;line-height:1.3;height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
- .hs-price{font-size:22px;font-weight:800;margin-top:8px;height:32px;display:flex;align-items:center;white-space:nowrap}
+ /* FIXED layout v6: every row/column size reserved, so Shop Now, price, tag
+    sit at the exact same position on all 10 slides whatever the text length.
+    Long text truncates with ellipsis, it never pushes the button. */
+ .hs-text{padding:10px 16px 0;height:143px;flex:none;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 148px;grid-template-rows:22px 39px 18px 44px;column-gap:12px;align-items:center;min-width:0}
+ .hs-tag{grid-row:1;grid-column:1/-1;justify-self:start;align-self:center;height:22px;max-width:100%;box-sizing:border-box;display:flex;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:10px;font-weight:800;letter-spacing:.1em;padding:0 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hs-head{grid-row:2;grid-column:1/-1;align-self:center;font-family:Poppins,Manrope,sans-serif;font-size:24px;font-weight:800;line-height:1.15;height:30px;margin:0;letter-spacing:-.02em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .hs-name{grid-row:3;grid-column:1/-1;align-self:center;color:#C9E6EB;font-size:13px;line-height:1.3;height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .hs-price{grid-row:4;grid-column:1;font-size:22px;font-weight:800;height:44px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
  .hs-price s{font-size:14px;font-weight:600;color:#C9E6EB;margin-left:8px}
  .hs-disc{display:none}
- .hs-cta{margin-top:8px;height:44px;display:flex;align-items:center;background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:0 24px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
+ .hs-cta{grid-row:4;grid-column:2;width:148px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:0;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
  .hs-badges{position:absolute;left:12px;right:12px;bottom:9px;display:flex;gap:6px;height:32px}
  .hs-badges span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.12);padding:2px 4px;border-radius:9px;font-size:9.5px;line-height:1.15;font-weight:700}
  .hs-arrow{display:none}
@@ -657,7 +659,7 @@ var HERO_SLIDE_IDS=[159,87,75,72,138,158,110,132,156,161];
 var HERO_HEAD={159:"Cold mornings, fully covered",87:"Spills happen. Mattress stays safe",75:"Smell expensive, pay less",72:"Two hearts, one magnet",138:"Your room, your colours",158:"Handwriting practice, made fun",110:"Hot water in minutes",132:"Shoes everywhere? Sorted",156:"One scent for everyone",161:"Slim wallet, smart look"};
 /* Transparent cutouts (white background removed) float on the banner with no box;
    the rest are full scene photos that fade into the banner at the edges. */
-var HERO_CUTOUT={159:"images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=5",87:"images/home/slider/waterproof-cotton-mattress-protector-brown-double-bed-v2.webp?v=5",75:"images/home/slider/janan-zarar-gold-edition-perfume-set-200ml.webp?v=5",72:"images/home/slider/magnetic-heart-couple-rings-v2.webp?v=5",138:"images/home/slider/rgb-led-light-strip-16ft-remote-control.webp?v=5",158:"images/home/slider/sank-magic-practice-copybook-set-for-kids-3-v2.webp?v=5",110:"images/home/slider/water-heating-rod-1500w-stainless-steel.webp?v=5",132:"images/home/slider/5-tier-shoe-rack-organizer-stainless-steel-v2.webp?v=5",156:"images/home/slider/unisex-fragrance-set-zarar-essence-janan-zarar.webp?v=5",161:"images/home/slider/men-s-pu-leather-bi-fold-wallet-brown-black-slim.webp?v=5"};
+var HERO_CUTOUT={159:"images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=6",87:"images/home/slider/waterproof-cotton-mattress-protector-brown-double-bed-v2.webp?v=6",75:"images/home/slider/janan-zarar-gold-edition-perfume-set-200ml.webp?v=6",72:"images/home/slider/magnetic-heart-couple-rings-v2.webp?v=6",138:"images/home/slider/rgb-led-light-strip-16ft-remote-control.webp?v=6",158:"images/home/slider/sank-magic-practice-copybook-set-for-kids-3-v2.webp?v=6",110:"images/home/slider/water-heating-rod-1500w-stainless-steel.webp?v=6",132:"images/home/slider/5-tier-shoe-rack-organizer-stainless-steel-v2.webp?v=6",156:"images/home/slider/unisex-fragrance-set-zarar-essence-janan-zarar.webp?v=6",161:"images/home/slider/men-s-pu-leather-bi-fold-wallet-brown-black-slim.webp?v=6"};
 var HERO_SCENE={87:1,75:1,72:1,138:1,158:1,156:1};
 function heroSlideHTML(p,i,clone){
  var src=HERO_CUTOUT[p.id]||imgSrc(p.img);

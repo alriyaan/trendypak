@@ -4,5 +4,7 @@ Disallow: /admin/
 Disallow: /admin-panel.html
 Disallow: /admin-items.html
 Disallow: /api/
+Disallow: /products/
+Disallow: /collections/
 
 Sitemap: https://trendypak.com/sitemap.xml

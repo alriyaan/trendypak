@@ -389,7 +389,7 @@ window.addEventListener("resize",waScroll);
 var _renderTok=0;
 function render(){
  var tok=++_renderTok;
- document.body.classList.toggle("on-checkout",view.t==="checkout");
+ document.body.classList.toggle("on-checkout",view.t==="checkout");document.body.classList.toggle("not-home",view.t!=="home");
  renderNav();
  if(view.t==="home"){
   var parts=homeHTML().split("<!--PART-->");

@@ -19,7 +19,7 @@ html,body{min-height:100%}
 body{font-family:Manrope,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;display:flex;flex-direction:column;min-height:100svh}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px;width:100%}
-.ann{background:var(--teal-d);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:8px 12px}
+.ann{background:var(--teal-d);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:7px 12px;line-height:1.45}
 header{background:#fff;box-shadow:0 1px 0 var(--line)}
 .hrow{display:flex;align-items:center;gap:14px;padding:12px 0}
 .logo{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--teal);line-height:1}
@@ -28,16 +28,17 @@ header{background:#fff;box-shadow:0 1px 0 var(--line)}
 main{flex:1 0 auto;width:100%;max-width:880px;margin:0 auto;padding:26px 24px 40px}
 h1{font-size:30px;font-weight:800;color:var(--teal-d);margin:0 0 4px;letter-spacing:-.01em}
 .sub{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 18px}
-.mo-mob{display:none}
-.phone-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;margin:0 0 16px;box-shadow:0 6px 22px rgba(8,62,73,.06)}
-.phone-card label{display:block;font-weight:800;font-size:14px;margin-bottom:8px;color:var(--teal-d)}
-.mo-search{position:relative;margin:0 0 12px}
+.mo-mob{display:none}.mo-pkg{font-size:13px;font-weight:600;color:var(--mut)}
+.mo-search{position:relative;margin:0 0 18px}
 .mo-search input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:#fff;border-radius:999px;padding:13px 20px 13px 46px;font-size:14px;color:var(--ink);outline:none;font-family:Arial,Helvetica,sans-serif}
 .mo-search input:focus{border-color:var(--teal)}
 .mo-search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round}
-.big{display:block;width:100%;background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:13px 18px;border-radius:999px;min-height:48px;text-align:center}
-.big:hover{background:var(--orange-d)}.big:disabled{opacity:.6}
 .err{color:#B42318;font-weight:800;margin-top:12px}
+.empty .btn{display:inline-block;margin-top:14px;padding:12px 22px;background:var(--teal-d);color:#fff;border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px}
+.empty .btn:disabled{opacity:.6}
+.phone-form{max-width:420px;margin:18px auto 0}
+.phone-form .mo-search{margin:0 0 12px}
+.change-num{font-weight:800;color:var(--teal-d);text-decoration:underline;cursor:pointer}
 .mo-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .mo-tab{border:1px solid var(--line);background:#fff;color:var(--teal-d);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,Helvetica,sans-serif;min-height:40px}
 .mo-tab:hover{border-color:var(--teal)}
@@ -74,8 +75,10 @@ h1{font-size:30px;font-weight:800;color:var(--teal-d);margin:0 0 4px;letter-spac
 .mo-track-btn{display:block;width:100%;margin-top:14px;padding:13px 18px;border:0;border-radius:999px;background:var(--teal-d);color:#fff;font:inherit;font-weight:700;font-size:14.5px;text-align:center;cursor:pointer;text-decoration:none}
 .mo-track-btn:active{opacity:.88}
 .track-info{font-weight:700;margin-top:12px;font-size:14px;color:var(--mut)}
-.empty{text-align:center;padding:56px 20px;color:var(--mut);font-weight:700}
-.empty h2{color:var(--teal-d);font-size:20px;margin-bottom:6px}
+.empty{text-align:center;padding:56px 20px;color:var(--mut)}
+.empty .eic{font-size:40px;line-height:1.2}
+.empty p{margin:8px 0 0;line-height:1.55}
+.empty b{color:var(--ink)}
 .mo-return-help{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;margin:0 0 16px;box-shadow:0 6px 22px rgba(8,62,73,.06)}
 .mo-return-help[hidden]{display:none!important}
 .mo-return-help h2{font-size:19px;color:var(--teal-d);margin:0 0 8px}
@@ -85,17 +88,17 @@ h1{font-size:30px;font-weight:800;color:var(--teal-d);margin:0 0 4px;letter-spac
 .mo-return-btn{display:inline-block;background:var(--teal-d);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:999px;padding:11px 22px}
 .note{font-size:13px;color:var(--mut);text-align:center;margin-top:18px;line-height:1.6;font-weight:600}
 .note a{color:var(--teal-d);font-weight:800}
-footer{flex-shrink:0;margin-top:auto;background:var(--teal-d);color:#BFDCE2;padding:26px 0;text-align:center;font-size:14px;font-weight:600}
+footer{flex-shrink:0;margin-top:auto;height:33px;padding:7px 10px;background:var(--teal-d);color:#BFDCE2;text-align:center;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
 footer a{color:#fff;text-decoration:underline}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media(min-width:761px){.note{display:none}}
 @media(max-width:760px){
  .ann{display:none}
  main{padding:10px 16px 28px}
- .mo-mob{display:inline}.mo-pc{display:none}
+ .mo-mob{display:inline}.mo-pc{display:none}.mo-pkg{display:none}
  h1{font-size:21px;margin:2px 0 2px}
  .sub{font-size:13px;margin:0 0 8px}
- .phone-card{padding:14px 16px;border-radius:16px;margin-bottom:12px}
+ #searchBox{display:none}
  .mo-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px;padding:0}
  .mo-tab{border-radius:999px;padding:8px 4px;font-size:11.5px;line-height:1.25;text-align:center;min-height:38px}
  .card{padding:9px 12px;margin-bottom:7px;border-radius:16px}
@@ -122,7 +125,7 @@ footer a{color:#fff;text-decoration:underline}
  .step.on.step-3{color:#155e75}.step.on.step-3 i{background:#9EFCFF;box-shadow:inset 0 0 0 1px #06b6d4}
  .step.on.step-4{color:#147A3D}.step.on.step-4 i{background:#16a34a}
  .mo-track-btn{margin-top:7px;padding:9px 16px;font-size:14px}
- .empty{padding:36px 16px}
+ .empty{padding:40px 16px}
  .mo-return-help{border-radius:20px;padding:18px;margin:0 0 14px}
  .mo-return-help h2{font-size:18px}
 }
@@ -137,15 +140,7 @@ footer a{color:#fff;text-decoration:underline}
 <main>
 <h1>My Orders</h1>
 <p class="sub"><span class="mo-mob">Your orders on this phone, with live status.</span><span class="mo-pc">Track everything you have ordered in one place.</span></p>
-<div class="phone-card">
-<form id="f">
-<label for="phone">Mobile Number</label>
-<div class="mo-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg><input id="phone" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" aria-label="Mobile number"></div>
-<button class="big" type="submit" id="btn">Show My Orders</button>
-</form>
-<div id="msg" aria-live="polite"></div>
-</div>
-<div class="mo-tabs" role="tablist" aria-label="Order status" id="tabs" hidden>
+<div class="mo-tabs" role="tablist" aria-label="Order status" id="tabs">
 <button type="button" class="mo-tab on" data-tab="progress">In progress</button>
 <button type="button" class="mo-tab" data-tab="advice">Shipper's advice</button>
 <button type="button" class="mo-tab" data-tab="delivered">Delivered</button>
@@ -153,7 +148,7 @@ footer a{color:#fff;text-decoration:underline}
 <button type="button" class="mo-tab" data-tab="return-request">Return request</button>
 <button type="button" class="mo-tab" data-tab="cancelled">Cancelled</button>
 </div>
-<div class="mo-search" id="searchBox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg><input id="moSearch" type="search" placeholder="Order ID, product name or payment method…" aria-label="Search orders by ID"></div>
+<div class="mo-search" id="searchBox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg><input id="moSearch" type="search" placeholder="Order ID, product name or payment method…" aria-label="Search orders by ID"></div>
 <div class="mo-return-help" id="moReturnHelp" hidden>
 <h2>How to return an item</h2>
 <p>TrendyPak offers a <strong>7-day easy return</strong> from the day your order is delivered. If the product does not match the description or has a defect, request a return and we will arrange the next step for you.</p>
@@ -167,14 +162,14 @@ footer a{color:#fff;text-decoration:underline}
 <a class="mo-return-btn" href="https://wa.me/923358378698?text=Assalamualaikum%2C%20I%20want%20to%20return%20an%20item.%20My%20order%20ID%20is%3A%20" target="_blank" rel="noopener">Start a return on WhatsApp</a>
 </div>
 <div id="list" aria-live="polite"></div>
-<p class="note">Need help with an order?<br><a href="https://wa.me/923358378698" target="_blank" rel="noopener">Chat on WhatsApp: 0335 8378698 →</a></p>
+<p class="note">Placed your order on another number?<br><a href="#" id="changeNum">Show orders for another number →</a></p>
 </main>
-<footer><div class="wrap">© 2026 TrendyPak.com — Need help? <a href="https://wa.me/923358378698" target="_blank" rel="noopener">Chat on WhatsApp</a></div></footer>
+<footer>© 2026 <a href="/">trendypak.com</a> · COD all over Pakistan · <a href="tel:03358378698">0335 8378698</a></footer>
 <script>
 var orders=[],filter="progress",searched=false;
-var LABELS={new:"⏳ Order Placed",confirmed:"⏳ Confirmed",processing:"⏳ Processing",shipped:"🚚 Shipped",in_transit:"🚚 In Transit",delivered:"✅ Delivered successfully",cancelled:"✕ Cancelled",returned:"↩ Returned"};
+var LABELS={new:"⏳ Order Placed",confirmed:"⏳ Confirmed",processing:"📦 Processing",shipped:"🚚 Shipped",in_transit:"🚚 In Transit",delivered:"✅ Delivered successfully",cancelled:"✕ Cancelled",returned:"↩ Returned"};
 var STAGE={new:1,confirmed:1,processing:2,shipped:3,in_transit:4,delivered:5};
-var EMPTY={progress:["No orders in progress","Your running orders will show here."],advice:["No shipper's advice yet","Advice about your shipped orders will show here."],delivered:["No delivered orders","Delivered orders will show here."],return:["No returns","Returned orders will show here."],"return-request":["No return requests","Return requests will show here."],cancelled:["No cancelled orders","Cancelled orders will show here."]};
+var EMPTY={progress:["No orders in progress","Orders you place will show here while they are being prepared and delivered."],advice:["No shipper's advice needed","If the courier needs your advice about a delivery, it will show here."],delivered:["No delivered orders yet","Orders that reach you will show here."],return:["No returns yet","Returned or refunded orders will show here."],"return-request":["No return requests yet","If you request a return, it will show here."],cancelled:["No cancelled orders","Cancelled orders will show here."]};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function rs(n){return "Rs "+Number(n||0).toLocaleString("en-PK")}
 function inFilter(o){
@@ -187,48 +182,54 @@ function inFilter(o){
 function render(){
  var list=document.getElementById("list");
  document.getElementById("moReturnHelp").hidden=filter!=="return-request";
- if(!searched){list.innerHTML="";return}
+ if(!searched){list.innerHTML='<div class="card empty"><div class="eic">🛍️</div><p><b>No orders yet.</b><br>Your orders will appear here after you place an order.</p><form class="phone-form" id="f"><div class="mo-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg><input id="phone" inputmode="tel" autocomplete="tel" placeholder="Your mobile number — 03xx xxxxxxx" aria-label="Mobile number"></div><button class="btn" type="submit" id="btn">Show My Orders</button><div id="msg" aria-live="polite"></div></form></div>';bindForm();return}
  var q=(document.getElementById("moSearch").value||"").toLowerCase();
  var show=orders.filter(inFilter).filter(function(o){
   if(!q)return true;
   var hay=(o.order_no+" "+(o.items||[]).map(function(i){return i.name}).join(" ")+" cash on delivery cod").toLowerCase();
   return hay.indexOf(q)>-1;
  });
- if(!orders.length){list.innerHTML='<div class="card empty"><h2>No orders found</h2><p>No order was placed with this mobile number yet. Check the number, or place your first order with Cash on Delivery.</p></div>';return}
- if(!show.length){var e=EMPTY[filter]||EMPTY.progress;list.innerHTML='<div class="card empty"><h2>'+e[0]+"</h2><p>"+e[1]+"</p></div>";return}
+ if(!orders.length){list.innerHTML='<div class="card empty"><div class="eic">🛍️</div><p><b>No orders yet.</b><br>No order was placed with this mobile number yet. Check the number, or place your first order with Cash on Delivery.</p><a class="btn" href="/">Shop now</a><p style="margin-top:14px"><a class="change-num" href="#" id="changeNum2">Use another number</a></p></div>';bindChange();return}
+ if(!show.length){var e=q?["No order found",'No order matches \u201c'+esc(q)+'\u201d. Check the order ID and try again.']:(EMPTY[filter]||EMPTY.progress);list.innerHTML='<div class="card empty"><div class="eic">📦</div><p><b>'+e[0]+"</b><br>"+e[1]+"</p></div>";return}
  list.innerHTML=show.map(function(o){
   var items=(o.items||[]).map(function(it){return '<div class="item"><div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+it.qty+'</div></div><div class="pr">'+rs(it.price*it.qty)+"</div></div>"}).join("");
   var steps=(o.status==="cancelled"||o.status==="returned")?"":'<div class="steps">'+["Order Placed","Processing","Shipped","In Transit","Delivered"].map(function(t,j){return '<div class="step step-'+j+((STAGE[o.status]||1)>j?" on":"")+'"><i></i>'+t+"</div>"}).join("")+"</div>";
-  var track=o.tracking_no?'<p class="track-info">Courier: '+esc(o.courier||"Courier")+" · Tracking number: "+esc(o.tracking_no)+"</p>"+(o.tracking_url?'<a class="mo-track-btn" href="'+esc(o.tracking_url)+'" target="_blank" rel="noopener">Track your order</a>':""):"";
-  return '<article class="card"><div class="row"><div class="ord">Order ID<b>'+esc(o.order_no)+'</b><div class="date">'+esc(o.created_at)+'</div></div><span class="status st-'+esc(o.status)+'">'+esc(LABELS[o.status]||o.status)+"</span></div>"+
-  '<div class="mo-panel"><div><small>Payment</small><strong>Cash on Delivery</strong><p>Pay when your order arrives</p></div><div><small>Delivery city</small><strong>'+esc(o.city||"Pakistan")+"</strong><p>Delivery: "+(o.delivery?rs(o.delivery):"FREE")+"</p></div></div>"+
+  var track=(o.tracking_no?'<p class="track-info">Courier: '+esc(o.courier||"Courier")+" · Tracking number: "+esc(o.tracking_no)+"</p>":"")+'<a class="mo-track-btn" href="'+(o.tracking_url?esc(o.tracking_url):"https://wa.me/923358378698?text="+encodeURIComponent("Assalamualaikum, I want to track my order "+o.order_no))+'" target="_blank" rel="noopener">Track your order</a>';
+  return '<article class="card"><div class="row"><div class="ord">Order ID<b>'+esc(o.order_no)+'<span class="mo-pkg"> (1/1)</span></b><div class="date">'+esc(o.created_at)+'</div></div><span class="status st-'+esc(o.status)+'">'+esc(LABELS[o.status]||o.status)+"</span></div>"+
+  '<div class="mo-panel"><div><small>TrendyPak</small><strong>Package 1 of 1</strong><p>Cash on Delivery</p><p>'+esc(o.courier||"Delivery in 3–5 working days")+(o.tracking_no?" · Tracking number: "+esc(o.tracking_no):"")+'</p></div><div><small>Delivery city</small><strong>'+esc(o.city||"Pakistan")+"</strong><p>Delivery: "+(o.delivery?rs(o.delivery):"FREE")+"</p></div></div>"+
   '<div class="items">'+items+"</div>"+
   '<div class="trow"><span>Delivery</span><span>'+(o.delivery?rs(o.delivery):'<span class="free">FREE</span>')+"</span></div>"+
-  '<div class="total-row"><span class="tl">Total amount</span><span class="total">'+rs(o.total)+"</span></div>"+steps+track+"</article>";
+  '<div class="total-row"><span class="tl"><span class="mo-mob">Total</span><span class="mo-pc">Total amount</span></span><span class="total">'+rs(o.total)+"</span></div>"+steps+track+"</article>";
  }).join("");
 }
 document.querySelectorAll(".mo-tab").forEach(function(b){b.addEventListener("click",function(){filter=b.getAttribute("data-tab");document.querySelectorAll(".mo-tab").forEach(function(x){x.classList.toggle("on",x===b)});render()})});
 document.getElementById("moSearch").addEventListener("input",render);
-document.getElementById("f").addEventListener("submit",function(e){
- e.preventDefault();
- var phone=document.getElementById("phone").value.trim(),btn=document.getElementById("btn"),msg=document.getElementById("msg");
- if(!phone){msg.innerHTML='<p class="err">Please write your mobile number.</p>';return}
- btn.disabled=true;btn.textContent="Checking…";msg.innerHTML="";
+function bindChange(){["changeNum","changeNum2"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("click",function(e){e.preventDefault();searched=false;orders=[];try{localStorage.removeItem("trendypak-phone")}catch(err){}render();var p=document.getElementById("phone");if(p)p.focus();})})}
+function loadOrders(phone,btn,msg){
+ if(btn){btn.disabled=true;btn.textContent="Checking…"}
+ if(msg)msg.innerHTML="";
  fetch("/api/my-orders.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:phone})})
  .then(function(r){return r.json()}).then(function(j){
-  btn.disabled=false;btn.textContent="Show My Orders";
-  if(!j.ok){msg.innerHTML='<p class="err">'+esc(j.error||"Orders could not be loaded. Please try again.")+"</p>";return}
-  orders=j.orders||[];searched=true;
-  document.getElementById("tabs").hidden=false;
-  document.getElementById("searchBox").hidden=false;
-  render();
+  if(!j.ok){if(btn){btn.disabled=false;btn.textContent="Show My Orders"}if(msg)msg.innerHTML='<p class="err">'+esc(j.error||"Orders could not be loaded. Please try again.")+"</p>";return}
+  orders=j.orders||[];searched=true;render();
   try{localStorage.setItem("trendypak-phone",phone)}catch(e){}
  }).catch(function(){
-  btn.disabled=false;btn.textContent="Show My Orders";
-  msg.innerHTML='<p class="err">Orders could not be checked right now. Please try again in a little while.</p>';
+  if(btn){btn.disabled=false;btn.textContent="Show My Orders"}
+  if(msg)msg.innerHTML='<p class="err">Orders could not be checked right now. Please try again in a little while.</p>';
  });
-});
-try{var saved=localStorage.getItem("trendypak-phone");if(saved)document.getElementById("phone").value=saved}catch(e){}
+}
+function bindForm(){
+ var form=document.getElementById("f");if(!form)return;
+ form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var phone=document.getElementById("phone").value.trim(),btn=document.getElementById("btn"),msg=document.getElementById("msg");
+  if(!phone){msg.innerHTML='<p class="err">Please write your mobile number.</p>';return}
+  loadOrders(phone,btn,msg);
+ });
+}
+bindChange();
+render();
+try{var saved=localStorage.getItem("trendypak-phone");if(saved)loadOrders(saved,null,null)}catch(e){}
 </script>
 </body>
 </html>

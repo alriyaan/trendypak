@@ -1,0 +1,11 @@
+# TrendyPak
+
+> Trending products in Pakistan with Cash on Delivery. Beauty, kitchen, fashion, winter, electronics and kids products. Free delivery over Rs 2,999.
+
+## Main pages
+- [Home](https://trendypak.com/): Trending products and categories
+- [Sitemap](https://trendypak.com/sitemap.xml): All product and category pages
+
+## Contact
+- Phone / WhatsApp: 0335 8378698
+- Email: orders@trendypak.com

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta charset="utf-8">
 <!-- Google tag (gtag.js) | owner opt-out: trendypak.com/?owner=1 -->
 <script>
 (function(){
@@ -21,13 +21,13 @@
 })();
 </script>
 
-<meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Trending Products Pakistan - Cash on Delivery | TrendyPak</title>
 <meta name="keywords" content="online shopping pakistan, buy online pakistan, cash on delivery pakistan, winter essentials pakistan, kitchen gadgets pakistan, beauty products pakistan, trendypak"><meta name="description" content="Only trending products, no ordinary stuff. Beauty, kitchen, fashion, winter, electronics & kids. Cash on Delivery, free delivery over Rs 2,999.">
 <meta name="robots" content="index,follow">
-<link rel="preload" as="image" href="images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=25" fetchpriority="high">
+<link rel="preload" as="image" href="images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=25" imagesrcset="images/home/slider/w540/black-fleece-balaclava-for-men-women-v2.webp 540w, images/home/slider/black-fleece-balaclava-for-men-women-v2.webp?v=25 720w" imagesizes="(max-width:760px) 100vw, 540px" fetchpriority="high">
 <link rel="canonical" href="https://trendypak.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TrendyPak"><meta property="og:title" content="Trending Products Pakistan - Cash on Delivery | TrendyPak"><meta property="og:description" content="Only trending products, no ordinary stuff. Beauty, kitchen, fashion, winter, electronics & kids. Cash on Delivery, free delivery over Rs 2,999."><meta property="og:url" content="https://trendypak.com/"><meta property="og:image" content="https://trendypak.com/images/home/slider/black-fleece-balaclava-for-men-women-v2.webp"><meta property="og:locale" content="en_PK">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trending Products Pakistan - Cash on Delivery | TrendyPak"><meta name="twitter:description" content="Only trending products, no ordinary stuff. Beauty, kitchen, fashion, winter, electronics & kids. Cash on Delivery, free delivery over Rs 2,999."><meta name="twitter:image" content="https://trendypak.com/images/home/slider/black-fleece-balaclava-for-men-women-v2.webp">
@@ -423,6 +423,16 @@ body.on-checkout .wa-float,body.on-checkout footer{display:none}
 /* mobile v21: checkout page par Checkout heading nahi, sirf Cash on Delivery line */
 @media(max-width:760px){.checkout-head h2{display:none}}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .skip-link{position:absolute;left:-9999px;top:0;background:var(--teal-d);color:#fff;padding:12px 18px;z-index:200;font-weight:800;border-radius:0 0 12px 0} .skip-link:focus{left:0}
+/* PageSpeed CLS reserve: footer/nav/header space reserved before JS render + font swap, design unchanged */
+html{scrollbar-gutter:stable}
+#app{min-height:100vh;min-height:100svh}
+nav .wrap{min-height:45px}
+.ann .wrap{min-height:32.75px}
+@media(min-width:761px){.hrow{min-height:78px}}
+@font-face{font-family:"Manrope Fallback";src:local("Arial");size-adjust:101%;ascent-override:94%;descent-override:24%}
+@font-face{font-family:"Poppins Fallback";src:local("Arial");size-adjust:107%;ascent-override:92%;descent-override:26%}
+body{font-family:Manrope,"Manrope Fallback",system-ui,sans-serif}
+h1,h2,h3,.logo,.hero h1,.hero .hero-h1,.hs-head,.price b,.promo .ptitle{font-family:Poppins,"Poppins Fallback",Manrope,sans-serif}
 </style>
 </head>
 <body><a class="skip-link" href="#app">Skip to products</a>
@@ -691,7 +701,8 @@ var HERO_CUTOUT={159:"images/home/slider/black-fleece-balaclava-for-men-women-v2
 var HERO_SCENE={87:1,75:1,72:1,138:1,158:1,156:1};
 function heroSlideHTML(p,i,clone){
  var src=HERO_CUTOUT[p.id]||imgSrc(p.img);
- var img=(i===0&&!clone)||clone==='first'?'<img decoding="async" width="800" height="800" fetchpriority="high" src="'+src+'" alt="">':'<img decoding="async" width="800" height="800" data-src="'+src+'" alt="" loading="lazy">';
+ var srcset=src.replace("images/home/slider/","images/home/slider/w540/").replace(/\.webp(\?v=\d+)?$/,".webp")+" 540w, "+src+" 720w";
+ var img=(i===0&&!clone)||clone==='first'?'<img decoding="async" width="800" height="800" fetchpriority="high" src="'+src+'" srcset="'+srcset+'" sizes="(max-width:760px) 100vw, 540px" alt="">':'<img decoding="async" width="800" height="800" data-src="'+src+'" data-srcset="'+srcset+'" sizes="(max-width:760px) 100vw, 540px" alt="" loading="lazy">';
  return '<div class="hero-slide"'+(clone?' aria-hidden="true" inert':'')+' onclick="goProduct('+p.id+')">'+
   '<div class="hs-text"><span class="hs-tag">'+catName(p.cat)+' \u00b7 Trending</span>'+"<button class=\"hs-heart "+(wish[p.id]?"on":"")+"\" data-wish-id=\""+p.id+"\" aria-label=\"Add to wishlist\" onclick=\"event.stopPropagation();toggleWish("+p.id+",this)\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 20.7C6.4 17 3 13.7 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.8-3.4 7.1-9 10.8z\"/></svg></button>"+
   '<div class="hs-head">'+esc(HERO_HEAD[p.id]||p.name)+'</div>'+
@@ -713,7 +724,7 @@ function heroSliderHTML(){
 }
 var heroSlideIdx=0,heroSlidePos=1,heroSlideTimer=null,heroSlideBusy=false,heroSlideCount=0;
 function heroLoadImg(box,src){
- box.querySelectorAll('img[data-src="'+src+'"]').forEach(function(im){im.src=src;im.removeAttribute("data-src")});
+ box.querySelectorAll('img[data-src="'+src+'"]').forEach(function(im){if(im.dataset.srcset){im.srcset=im.dataset.srcset;im.removeAttribute("data-srcset")}im.src=src;im.removeAttribute("data-src")});
 }
 function heroMarkOn(track){
  for(var i=0;i<track.children.length;i++){var on=i===heroSlidePos;track.children[i].classList.toggle("on",on);if(on){track.children[i].removeAttribute("inert");track.children[i].removeAttribute("aria-hidden");track.children[i].querySelectorAll("button,a").forEach(function(b){b.removeAttribute("tabindex")})}else{track.children[i].setAttribute("inert","");track.children[i].setAttribute("aria-hidden","true");track.children[i].querySelectorAll("button,a").forEach(function(b){b.tabIndex=-1})}}
@@ -1007,23 +1018,25 @@ function liveSearch(){var q=$("#q").value.trim();
  if(q.length>=3){view={t:"shop",cat:"all",q:q};render()}
  else if(!q&&view.q){view={t:"home"};render()}}
 var catScrollRAF=null;
-function initCatAutoScroll(){var grid=document.querySelector('.cats');if(!grid)return;if(catScrollRAF)cancelAnimationFrame(catScrollRAF);var direction=1,position=0,pausedUntil=0,pointerDown=false,lastTime=null;grid._maxScroll=grid.scrollWidth-grid.clientWidth;grid.scrollLeft=0;grid.addEventListener('pointerdown',function(){pointerDown=true},{passive:true});function release(){if(pointerDown){pointerDown=false;position=grid.scrollLeft;pausedUntil=Date.now()+3000}}addEventListener('pointerup',release,{passive:true});addEventListener('pointercancel',release,{passive:true});grid.addEventListener('wheel',function(){position=grid.scrollLeft;pausedUntil=Date.now()+3000},{passive:true});function step(time){catScrollRAF=requestAnimationFrame(step);if(window.innerWidth>760||pointerDown||Date.now()<pausedUntil){lastTime=time;return}var max=grid._maxScroll;if(max===undefined){max=grid._maxScroll=grid.scrollWidth-grid.clientWidth}if(max<=0){lastTime=time;return}if(lastTime===null)lastTime=time;var dt=Math.min(time-lastTime,50);lastTime=time;position+=direction*0.025*dt;if(position>=max){position=max;direction=-1;pausedUntil=Date.now()+1000}else if(position<=0){position=0;direction=1;pausedUntil=Date.now()+1000}grid.scrollLeft=position}catScrollRAF=requestAnimationFrame(step)}
+function initCatAutoScroll(){var grid=document.querySelector('.cats');if(!grid)return;if(catScrollRAF)cancelAnimationFrame(catScrollRAF);var direction=1,position=0,pausedUntil=0,pointerDown=false,lastTime=null;grid._maxScroll=undefined;grid.scrollLeft=0;setTimeout(function(){grid._maxScroll=grid.scrollWidth-grid.clientWidth},0);grid.addEventListener('pointerdown',function(){pointerDown=true},{passive:true});function release(){if(pointerDown){pointerDown=false;position=grid.scrollLeft;pausedUntil=Date.now()+3000}}addEventListener('pointerup',release,{passive:true});addEventListener('pointercancel',release,{passive:true});grid.addEventListener('wheel',function(){position=grid.scrollLeft;pausedUntil=Date.now()+3000},{passive:true});function step(time){catScrollRAF=requestAnimationFrame(step);if(window.innerWidth>760||pointerDown||Date.now()<pausedUntil){lastTime=time;return}var max=grid._maxScroll;if(max===undefined){lastTime=time;return}if(max<=0){lastTime=time;return}if(lastTime===null)lastTime=time;var dt=Math.min(time-lastTime,50);lastTime=time;position+=direction*0.025*dt;if(position>=max){position=max;direction=-1;pausedUntil=Date.now()+1000}else if(position<=0){position=0;direction=1;pausedUntil=Date.now()+1000}grid.scrollLeft=position}catScrollRAF=requestAnimationFrame(step)}
 
-var _flashTop=null,_waRAF=0,_waShown=null;
-function waScroll(){if(_waRAF)return;_waRAF=requestAnimationFrame(function(){_waRAF=0;
- var show=true;
- if(window.innerWidth<=760&&view.t==="home"){if(_flashTop===null){var f=document.querySelector(".flash");_flashTop=f?f.offsetTop:0}
-  show=(window.scrollY+window.innerHeight-60>_flashTop)}
- if(show!==_waShown){_waShown=show;document.body.classList.toggle("wa-show",show)}})}
-window.addEventListener("scroll",waScroll,{passive:true});
-window.addEventListener("resize",function(){_flashTop=null;waScroll()});
+var _waIO=null;
+function waScroll(){ /* IntersectionObserver: no offsetTop layout read, no forced reflow */
+ if(_waIO){_waIO.disconnect();_waIO=null}
+ var f=(window.innerWidth<=760&&view.t==="home")?document.querySelector(".flash"):null;
+ if(!f||!("IntersectionObserver" in window)){document.body.classList.add("wa-show");return}
+ document.body.classList.remove("wa-show");
+ _waIO=new IntersectionObserver(function(es){var r=es[0].boundingClientRect;
+  document.body.classList.toggle("wa-show",r.top<window.innerHeight-60)},{rootMargin:"0px 0px -60px 0px"});
+ _waIO.observe(f)}
+window.addEventListener("resize",waScroll);
 function render(){
  document.body.classList.toggle("on-checkout",view.t==="checkout");
  renderNav();
  $("#app").innerHTML=view.t==="home"?homeHTML():view.t==="shop"?shopHTML():view.t==="checkout"?checkoutHTML():view.t==="success"?successHTML():infoHTML(view.k);
- _flashTop=null;_waShown=null;tick();initHeroSlider();
- /* Layout reads (flash offsetTop, cats scrollWidth) deferred past paint so
-    they never force a synchronous reflow right after the innerHTML write. */
+ tick();initHeroSlider();
+ /* Deferred past paint; cats measurement uses setTimeout, WA uses
+    IntersectionObserver, so nothing forces a synchronous reflow. */
  requestAnimationFrame(function(){requestAnimationFrame(function(){initCatAutoScroll();waScroll()})});
 }
 var toastT;
@@ -1035,7 +1048,9 @@ function tick(){var e=$("#timer");if(!e)return;
  e.innerHTML="<span>Ends tonight</span><b>"+z(h)+"</b>:<b>"+z(m)+"</b>:<b>"+z(x)+"</b>"}
 setInterval(tick,1000);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
-var _hh=0;function syncHeaderH(){requestAnimationFrame(function(){requestAnimationFrame(function(){var h=document.querySelector('header');if(!h)return;var v=h.offsetHeight;if(v!==_hh){_hh=v;document.documentElement.style.setProperty('--header-h',v+'px')}})})}window.addEventListener('resize',syncHeaderH);syncHeaderH();
+var _hh=0,_headerRO=null;function syncHeaderH(){if(_headerRO)return;var h=document.querySelector('header');if(!h)return;
+ if("ResizeObserver" in window){_headerRO=new ResizeObserver(function(es){var v=Math.round(es[0].contentRect.height);if(v&&v!==_hh){_hh=v;document.documentElement.style.setProperty('--header-h',v+'px')}});_headerRO.observe(h)}
+ else setTimeout(function(){var v=h.offsetHeight;if(v!==_hh){_hh=v;document.documentElement.style.setProperty('--header-h',v+'px')}},0)}syncHeaderH();
 try{var _q=new URLSearchParams(location.search);if(_q.get("view")==="checkout")view={t:"checkout"};else if(_q.get("q")){view={t:"shop",cat:"all",q:_q.get("q")};var _qi=document.getElementById("q");if(_qi)_qi.value=_q.get("q")}else if(_q.get("cat"))view={t:"shop",cat:_q.get("cat")};render();syncHeader();syncWish();syncHeaderH();if(_q.get("cart"))openCart()}catch(e){render();syncHeader();syncWish();syncHeaderH()}
 </script>
 </body>

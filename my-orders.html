@@ -16,31 +16,33 @@
 :root{--teal:#0B5563;--teal-d:#083E49;--teal-l:#E6F2F4;--orange:#C24E12;--orange-d:#A8430E;--ink:#1B2A2E;--mut:#55676D;--line:#E6ECEE;--bg:#F5F8F8;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
-body{font-family:Manrope,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;display:flex;flex-direction:column;min-height:100svh}
+body{font-family:Manrope,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;display:flex;flex-direction:column;min-height:100svh;min-height:100dvh}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px;width:100%}
 .ann{background:var(--teal-d);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:7px 12px;line-height:1.45}
 header{background:#fff;box-shadow:0 1px 0 var(--line)}
-.hrow{display:flex;align-items:center;gap:14px;padding:12px 0}
+.hrow{display:flex;align-items:center;gap:14px;padding:10px 0}
 .logo{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--teal);line-height:1}
 .logo small{display:block;font-size:9px;letter-spacing:.32em;color:var(--mut);font-weight:700;margin-top:2px}
 .back{margin-left:auto;font-weight:800;color:var(--teal);min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:13px}
-main{flex:1 0 auto;width:100%;max-width:880px;margin:0 auto;padding:26px 24px 40px}
+main{flex:1 0 auto;width:100%;max-width:880px;margin:0 auto;padding:18px 18px 24px}
 h1{font-size:30px;font-weight:800;color:var(--teal-d);margin:0 0 4px;letter-spacing:-.01em}
-.sub{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 18px}
+.sub{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 14px}
 .mo-mob{display:none}.mo-pkg{font-size:13px;font-weight:600;color:var(--mut)}
-.mo-search{position:relative;margin:0 0 18px}
+.mo-search{position:relative;margin:0 0 14px}
 .mo-search input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:#fff;border-radius:999px;padding:13px 20px 13px 46px;font-size:14px;color:var(--ink);outline:none;font-family:Arial,Helvetica,sans-serif}
 .mo-search input:focus{border-color:var(--teal)}
 .mo-search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round}
 .err{color:#B42318;font-weight:800;margin-top:12px}
-.empty .btn{display:inline-block;margin-top:14px;padding:12px 22px;background:var(--teal-d);color:#fff;border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px}
+.empty .btn{display:inline-block;margin-top:14px;padding:13px 36px;background:var(--teal-d);color:#fff;border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px}
 .empty .btn:disabled{opacity:.6}
 .phone-form{max-width:420px;margin:18px auto 0}
 .phone-form .mo-search{margin:0 0 12px}
 .change-num{font-weight:800;color:var(--teal-d);text-decoration:underline;cursor:pointer}
-.mo-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.mo-tab{border:1px solid var(--line);background:#fff;color:var(--teal-d);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,Helvetica,sans-serif;min-height:40px}
+.show-form-link{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.show-form-link b{color:var(--teal-d);text-decoration:underline}
+.mo-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;margin:0 0 14px}
+.mo-tab{border:1px solid var(--line);background:#fff;color:var(--teal-d);border-radius:999px;padding:9px 6px;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,Helvetica,sans-serif;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
 .mo-tab:hover{border-color:var(--teal)}
 .mo-tab.on{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
 .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;margin-bottom:16px;box-shadow:0 6px 22px rgba(8,62,73,.06)}
@@ -75,7 +77,7 @@ h1{font-size:30px;font-weight:800;color:var(--teal-d);margin:0 0 4px;letter-spac
 .mo-track-btn{display:block;width:100%;margin-top:14px;padding:13px 18px;border:0;border-radius:999px;background:var(--teal-d);color:#fff;font:inherit;font-weight:700;font-size:14.5px;text-align:center;cursor:pointer;text-decoration:none}
 .mo-track-btn:active{opacity:.88}
 .track-info{font-weight:700;margin-top:12px;font-size:14px;color:var(--mut)}
-.empty{text-align:center;padding:56px 20px;color:var(--mut)}
+.empty{text-align:center;padding:34px 20px;color:var(--mut)}
 .empty .eic{font-size:40px;line-height:1.2}
 .empty p{margin:8px 0 0;line-height:1.55}
 .empty b{color:var(--ink)}
@@ -86,15 +88,16 @@ h1{font-size:30px;font-weight:800;color:var(--teal-d);margin:0 0 4px;letter-spac
 .mo-return-help ol{margin:0 0 12px;padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--ink)}
 .mo-return-note{background:var(--teal-l);border-radius:12px;padding:10px 14px}
 .mo-return-btn{display:inline-block;background:var(--teal-d);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:999px;padding:11px 22px}
-.note{font-size:13px;color:var(--mut);text-align:center;margin-top:18px;line-height:1.6;font-weight:600}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:12px;line-height:1.6;font-weight:600}
 .note a{color:var(--teal-d);font-weight:800}
-footer{flex-shrink:0;margin-top:auto;height:33px;padding:7px 10px;background:var(--teal-d);color:#BFDCE2;text-align:center;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+footer{position:sticky;bottom:0;z-index:10;flex-shrink:0;margin-top:auto;height:33px;padding:7px 10px;background:var(--teal-d);color:#BFDCE2;text-align:center;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
 footer a{color:#fff;text-decoration:underline}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media(min-width:761px){.note{display:none}}
 @media(max-width:760px){
  .ann{display:none}
- main{padding:10px 16px 28px}
+ .wrap{padding:0 16px}
+ main{padding:8px 16px 14px}
  .mo-mob{display:inline}.mo-pc{display:none}.mo-pkg{display:none}
  h1{font-size:21px;margin:2px 0 2px}
  .sub{font-size:13px;margin:0 0 8px}
@@ -125,7 +128,8 @@ footer a{color:#fff;text-decoration:underline}
  .step.on.step-3{color:#155e75}.step.on.step-3 i{background:#9EFCFF;box-shadow:inset 0 0 0 1px #06b6d4}
  .step.on.step-4{color:#147A3D}.step.on.step-4 i{background:#16a34a}
  .mo-track-btn{margin-top:7px;padding:9px 16px;font-size:14px}
- .empty{padding:40px 16px}
+ .empty{padding:24px 16px}
+ .phone-form{margin-top:14px}
  .mo-return-help{border-radius:20px;padding:18px;margin:0 0 14px}
  .mo-return-help h2{font-size:18px}
 }
@@ -162,11 +166,11 @@ footer a{color:#fff;text-decoration:underline}
 <a class="mo-return-btn" href="https://wa.me/923358378698?text=Assalamualaikum%2C%20I%20want%20to%20return%20an%20item.%20My%20order%20ID%20is%3A%20" target="_blank" rel="noopener">Start a return on WhatsApp</a>
 </div>
 <div id="list" aria-live="polite"></div>
-<p class="note">Placed your order on another number?<br><a href="#" id="changeNum">Show orders for another number →</a></p>
+<p class="note" id="anotherNote">Placed your order on another number?<br><a href="#" id="changeNum">Show orders for another number →</a></p>
 </main>
 <footer>© 2026 <a href="/">trendypak.com</a> · COD all over Pakistan · <a href="tel:03358378698">0335 8378698</a></footer>
 <script>
-var orders=[],filter="progress",searched=false;
+var orders=[],filter="progress",searched=false,showForm=false,checking=false;
 var LABELS={new:"⏳ Order Placed",confirmed:"⏳ Confirmed",processing:"📦 Processing",shipped:"🚚 Shipped",in_transit:"🚚 In Transit",delivered:"✅ Delivered successfully",cancelled:"✕ Cancelled",returned:"↩ Returned"};
 var STAGE={new:1,confirmed:1,processing:2,shipped:3,in_transit:4,delivered:5};
 var EMPTY={progress:["No orders in progress","Orders you place will show here while they are being prepared and delivered."],advice:["No shipper's advice needed","If the courier needs your advice about a delivery, it will show here."],delivered:["No delivered orders yet","Orders that reach you will show here."],return:["No returns yet","Returned or refunded orders will show here."],"return-request":["No return requests yet","If you request a return, it will show here."],cancelled:["No cancelled orders","Cancelled orders will show here."]};
@@ -182,14 +186,20 @@ function inFilter(o){
 function render(){
  var list=document.getElementById("list");
  document.getElementById("moReturnHelp").hidden=filter!=="return-request";
- if(!searched){list.innerHTML='<div class="card empty"><div class="eic">🛍️</div><p><b>No orders yet.</b><br>Your orders will appear here after you place an order.</p><form class="phone-form" id="f"><div class="mo-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg><input id="phone" inputmode="tel" autocomplete="tel" placeholder="Your mobile number — 03xx xxxxxxx" aria-label="Mobile number"></div><button class="btn" type="submit" id="btn">Show My Orders</button><div id="msg" aria-live="polite"></div></form></div>';bindForm();return}
+ var noteEl=document.getElementById("anotherNote");if(noteEl)noteEl.style.display=(searched&&orders.length)?"":"none";
+ if(!searched){
+  if(checking){list.innerHTML='<div class="card empty"><div class="eic">📦</div><p><b>Checking your orders…</b></p></div>';return}
+  var formHtml=showForm?'<form class="phone-form" id="f"><div class="mo-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.4 4.4"/></svg><input id="phone" inputmode="tel" autocomplete="tel" placeholder="Your mobile number — 03xx xxxxxxx" aria-label="Mobile number"></div><button class="btn" type="submit" id="btn">Show My Orders</button><div id="msg" aria-live="polite"></div></form>':'<br><a class="show-form-link" href="#" id="showFormLink">Placed an order already? <b>Show orders for your number →</b></a>';
+  list.innerHTML='<div class="card empty"><div class="eic">🛍️</div><p><b>No orders yet.</b><br>Your orders will appear here after you place an order.</p><a class="btn" href="/">Shop Now</a>'+formHtml+'</div>';
+  var sl=document.getElementById("showFormLink");if(sl)sl.addEventListener("click",function(e){e.preventDefault();showForm=true;render();var p=document.getElementById("phone");if(p)p.focus()});
+  bindForm();return}
  var q=(document.getElementById("moSearch").value||"").toLowerCase();
  var show=orders.filter(inFilter).filter(function(o){
   if(!q)return true;
   var hay=(o.order_no+" "+(o.items||[]).map(function(i){return i.name}).join(" ")+" cash on delivery cod").toLowerCase();
   return hay.indexOf(q)>-1;
  });
- if(!orders.length){list.innerHTML='<div class="card empty"><div class="eic">🛍️</div><p><b>No orders yet.</b><br>No order was placed with this mobile number yet. Check the number, or place your first order with Cash on Delivery.</p><a class="btn" href="/">Shop now</a><p style="margin-top:14px"><a class="change-num" href="#" id="changeNum2">Use another number</a></p></div>';bindChange();return}
+ if(!orders.length){list.innerHTML='<div class="card empty"><div class="eic">🛍️</div><p><b>No orders yet.</b><br>No order was placed with this mobile number yet. Check the number, or place your first order with Cash on Delivery.</p><a class="btn" href="/">Shop Now</a><p style="margin-top:14px"><a class="change-num" href="#" id="changeNum2">Use another number</a></p></div>';bindChange();return}
  if(!show.length){var e=q?["No order found",'No order matches \u201c'+esc(q)+'\u201d. Check the order ID and try again.']:(EMPTY[filter]||EMPTY.progress);list.innerHTML='<div class="card empty"><div class="eic">📦</div><p><b>'+e[0]+"</b><br>"+e[1]+"</p></div>";return}
  list.innerHTML=show.map(function(o){
   var items=(o.items||[]).map(function(it){return '<div class="item"><div><div class="nm">'+esc(it.name)+'</div><div class="qt">Qty '+it.qty+'</div></div><div class="pr">'+rs(it.price*it.qty)+"</div></div>"}).join("");
@@ -204,18 +214,18 @@ function render(){
 }
 document.querySelectorAll(".mo-tab").forEach(function(b){b.addEventListener("click",function(){filter=b.getAttribute("data-tab");document.querySelectorAll(".mo-tab").forEach(function(x){x.classList.toggle("on",x===b)});render()})});
 document.getElementById("moSearch").addEventListener("input",render);
-function bindChange(){["changeNum","changeNum2"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("click",function(e){e.preventDefault();searched=false;orders=[];try{localStorage.removeItem("trendypak-phone")}catch(err){}render();var p=document.getElementById("phone");if(p)p.focus();})})}
+function bindChange(){["changeNum","changeNum2"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("click",function(e){e.preventDefault();searched=false;orders=[];showForm=true;try{localStorage.removeItem("trendypak-phone")}catch(err){}render();var p=document.getElementById("phone");if(p)p.focus();})})}
 function loadOrders(phone,btn,msg){
  if(btn){btn.disabled=true;btn.textContent="Checking…"}
  if(msg)msg.innerHTML="";
  fetch("/api/my-orders.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:phone})})
  .then(function(r){return r.json()}).then(function(j){
-  if(!j.ok){if(btn){btn.disabled=false;btn.textContent="Show My Orders"}if(msg)msg.innerHTML='<p class="err">'+esc(j.error||"Orders could not be loaded. Please try again.")+"</p>";return}
-  orders=j.orders||[];searched=true;render();
+  if(!j.ok){if(btn){btn.disabled=false;btn.textContent="Show My Orders"}if(msg)msg.innerHTML='<p class="err">'+esc(j.error||"Orders could not be loaded. Please try again.")+"</p>";else{checking=false;searched=true;orders=[];render()}return}
+  orders=j.orders||[];searched=true;checking=false;render();
   try{localStorage.setItem("trendypak-phone",phone)}catch(e){}
  }).catch(function(){
   if(btn){btn.disabled=false;btn.textContent="Show My Orders"}
-  if(msg)msg.innerHTML='<p class="err">Orders could not be checked right now. Please try again in a little while.</p>';
+  if(msg)msg.innerHTML='<p class="err">Orders could not be checked right now. Please try again in a little while.</p>';else{checking=false;searched=true;orders=[];render()}
  });
 }
 function bindForm(){
@@ -228,8 +238,10 @@ function bindForm(){
  });
 }
 bindChange();
+var saved=null;try{saved=localStorage.getItem("trendypak-phone")}catch(e){}
+if(saved)checking=true;
 render();
-try{var saved=localStorage.getItem("trendypak-phone");if(saved)loadOrders(saved,null,null)}catch(e){}
+if(saved)loadOrders(saved,null,null);
 </script>
 </body>
 </html>

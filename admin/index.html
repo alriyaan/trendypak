@@ -409,13 +409,23 @@ body.ordview .ordentry{display:none}
 .count{left:30px}
 .search{order:3;flex-basis:100%;max-width:none}
 }
+/* Safa admin jaisa Orders page */
+.bigtabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.bigtabs button{padding:16px;border-radius:14px;font-weight:900;font-size:17px;background:#fff;border:2px solid var(--line);color:var(--mut);min-height:56px}
+.bigtabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ordcards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.ordcards .oc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.ordcards small{display:block;color:var(--mut);font-weight:800;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.ordcards b{display:block;font-size:22px;color:var(--teal-d);margin-top:2px}
+.ordcards .oc.profit b{color:var(--green)}
+@media(max-width:760px){.ordcards{grid-template-columns:1fr 1fr}.bigtabs button{font-size:15px;padding:13px}}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
 <div class="logo">Trendy<span>Pak</span><small>TRENDYPAK.COM</small></div>
 <div id="loginBox">
 <p id="loginText">Enter password</p>
-<input type="password" id="pw" placeholder="Enter password" autocomplete="current-password">
+<div style="position:relative"><input type="password" id="pw" placeholder="Enter password" autocomplete="current-password" style="padding-right:52px"><button type="button" id="showPw" onclick="togglePw()" aria-label="Show password" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;margin:0;background:none;font-size:20px">👁</button></div>
 <button onclick="doLogin()">Login</button>
 <br><a class="forgot" onclick="showForgot()">Forgot password?</a>
 </div>
@@ -465,7 +475,7 @@ body.ordview .ordentry{display:none}
 <div class="dstat profit"><small>Net Profit</small><b id="statProfit">Rs 0</b></div>
 </div>
 </section>
-<section id="notifPanel" aria-label="Orders record"><button class="ordback" onclick="showProducts()">← Back to Products</button><div class="ordhead"><div><h3>Orders Record</h3><p id="ordCount">Har customer ka alag order — poora record yahan rahega.</p></div><div class="ordsearch"><input id="ordQ" type="search" placeholder="Order no, customer, phone ya city search…" aria-label="Search orders" oninput="render()"></div></div><div class="ordchips" id="ordChips"></div><div id="notifList"><p style="color:var(--mut);font-weight:600;padding:10px 0">Orders load ho rahe hain…</p></div></section>
+<section id="notifPanel" aria-label="Orders record"><div class="bigtabs"><button class="on" onclick="showOrders()">Orders</button><button onclick="showProducts()">Products</button></div><div class="ordcards" id="ordCards"></div><div class="ordhead"><div><h3>Orders Record</h3><p id="ordCount">Har customer ka alag order — poora record yahan rahega.</p></div><div class="ordsearch"><input id="ordQ" type="search" placeholder="Order no, customer, phone ya city search…" aria-label="Search orders" oninput="render()"></div></div><div class="ordchips" id="ordChips"></div><div id="notifList"><p style="color:var(--mut);font-weight:600;padding:10px 0">Orders load ho rahe hain…</p></div></section>
 <div id="notifDrop" onclick="if(event.target===this)closeNotif()"><div class="notifbox" role="dialog" aria-label="Notifications"><button class="notifclose" onclick="closeNotif()" aria-label="Close">✕</button><h3>Notifications</h3><p class="sub" id="notifSub">Orders load ho rahe hain…</p><div id="notifRows"></div></div></div>
 <section id="catSection" aria-label="Shop by Category"><div class="cats" id="catbar"></div></section>
 <section id="adReadyBox"><h2>Ad Ready — aaj ad in par lagao</h2><ol id="adReadyList"></ol></section>
@@ -644,6 +654,7 @@ let lastSeen=+localStorage.getItem('tp-admin-seen')||0;
 const IMG={};document.querySelectorAll('#image-assets img').forEach(i=>IMG[i.dataset.img]=i.src);
 document.querySelectorAll('[data-catimg]').forEach(i=>i.src=IMG[i.dataset.catimg]||'');
 function loginMode(){document.getElementById('loginText').textContent='Enter password';}
+function togglePw(){const i=document.getElementById('pw');const b=document.getElementById('showPw');const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'🙈':'👁';b.setAttribute('aria-label',show?'Hide password':'Show password');i.focus();}
 function showForgot(){document.getElementById('loginBox').hidden=true;document.getElementById('resetBox').hidden=true;document.getElementById('forgotBox').hidden=false;}
 function showLogin(){document.getElementById('forgotBox').hidden=true;document.getElementById('resetBox').hidden=true;document.getElementById('loginBox').hidden=false;}
 async function doForgot(){const v=document.getElementById('forgotEmail').value.trim();if(!v)return alert('Please enter your email');
@@ -753,6 +764,7 @@ const counts={all:notifs.length};notifs.forEach(o=>{counts[o.status]=(counts[o.s
 document.getElementById('ordChips').innerHTML=[['all','All Orders'],['new','New'],['confirmed','Confirmed'],['processing','Processing'],['shipped','Shipped'],['in_transit','In Transit'],['delivered','Delivered'],['cancelled','Cancelled'],['returned','Returned']].map(f=>`<button class="${ordFilter===f[0]?'on':''}" onclick="setOrdFilter('${f[0]}')">${f[1]}<span class="n">${counts[f[0]]||0}</span></button>`).join('');
 const shown=notifs.filter(o=>(ordFilter==='all'||o.status===ordFilter)&&(!oq||[o.order_no,o.customer_name,o.phone,o.city,o.status,(o.items||[]).map(it=>it.product_name).join(' ')].join(' ').toLowerCase().includes(oq)));
 document.getElementById('ordCount').textContent='Total orders: '+notifs.length+' · Showing: '+shown.length+' · New: '+(counts.new||0)+' · Processing: '+(counts.processing||0)+' · Delivered: '+(counts.delivered||0);
+{const sm=summary||{};const oc=document.getElementById('ordCards');if(oc)oc.innerHTML=[['Total Orders',notifs.length],['New Orders',counts.new||0],['Processing',counts.processing||0],['Delivered',counts.delivered||0],['Total Sale',fmt(sm.sale||0)],['COD',fmt(sm.cod||0)],['Unread',notifs.filter(o=>!o.admin_read).length],['Net Profit',document.getElementById('statProfit')?.textContent||fmt(0)]].map(x=>'<div class="oc'+(x[0]==='Net Profit'?' profit':'')+'"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');}
 document.getElementById('notifList').innerHTML=shown.length?shown.map(o=>{
 const first=(o.items||[])[0];const prod=first?PRODUCTS[first.product_id-1]:null;
 const lines=(o.items||[]).map(it=>it.product_name+' x'+it.qty).join(', ');

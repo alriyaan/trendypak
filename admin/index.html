@@ -425,6 +425,36 @@ body.ordview .ordentry{display:none}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #D7263D;outline-offset:2px}
 button:active,a:active{color:#D7263D}
 .hact:active,.ordback:active,.bigtabs button:active{background:#D7263D;color:#fff}
+
+/* Single date box + two-calendar popup */
+.datebar .drange{flex:0 1 340px;min-width:250px}
+.datebox{width:100%;display:flex;align-items:center;gap:10px;background:#fff;color:#17323A;font:inherit;font-weight:800;padding:12px 16px;border-radius:12px;border:0;min-height:48px;text-align:left;white-space:nowrap;overflow:hidden}
+.datebox .cal{font-size:19px;flex:0 0 auto}
+.datebox .dtxt{flex:1;overflow:hidden;text-overflow:ellipsis}
+.datebox .chev{flex:0 0 auto;color:var(--orange-d);font-weight:900}
+#dateDrop{position:fixed;inset:0;background:rgba(10,35,40,.5);z-index:95;display:none}
+#dateDrop.open{display:block}
+.datepop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.3);color:#17323A}
+.datepop h3{font-size:21px;color:var(--teal-d);margin:0 40px 4px 0}
+.datepop .sub{color:var(--mut);font-weight:700;font-size:13.5px;margin:0 0 14px}
+.datepop .selshow{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:900;text-align:center;margin-bottom:14px}
+.twocal{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.calbox h4{margin:0 0 8px;font-size:14px;color:var(--orange-d);text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calhead b{font-size:16px;color:var(--teal-d)}
+.calnav{width:40px;height:40px;border-radius:50%;background:var(--teal-l);font-weight:900;font-size:18px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calgrid .wd{text-align:center;font-size:11px;font-weight:900;color:var(--mut);padding:5px 0}
+.calgrid .day{height:40px;border-radius:10px;font:inherit;font-weight:700;background:#FBFDFD;border:1px solid transparent}
+.calgrid .day:hover{border-color:var(--teal)}
+.calgrid .day.inrange{background:#FDEBDD}
+.calgrid .day.sel{background:var(--orange);color:#fff;font-weight:900}
+.calgrid .blank{height:40px}
+.dateacts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.dateacts .apply{flex:1;background:var(--orange);color:#fff;font-weight:900;padding:14px;border-radius:12px;min-height:50px;font-size:16px}
+.dateacts .clear,.dateacts .cancel{background:#fff;border:1.5px solid var(--line);color:var(--teal-d);font-weight:900;padding:14px 20px;border-radius:12px;min-height:50px}
+@media(max-width:900px){.datebar .drange{flex:1 1 100%;min-width:0}}
+@media(max-width:640px){.twocal{grid-template-columns:1fr}.datepop{padding:16px}.calgrid .day{height:42px}}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
@@ -469,7 +499,8 @@ button:active,a:active{color:#D7263D}
 <button class="dbtn" data-range="30" onclick="setRange('30',this)">30 days</button>
 <button class="dbtn on" data-range="all" onclick="setRange('all',this)">All</button>
 </div>
-<div class="drange"><input type="date" id="dFrom" aria-label="Start date"><span>to</span><input type="date" id="dTo" aria-label="End date"><button class="dbtn" data-range="custom" onclick="setRange('custom',this)">Apply dates</button></div>
+<div class="drange"><input type="hidden" id="dFrom"><input type="hidden" id="dTo"><button type="button" class="datebox" id="dateBox" onclick="openDatePop()" aria-label="Select date range"><span class="cal">📅</span><span class="dtxt" id="dateBoxTxt">All dates</span><span class="chev">▾</span></button></div>
+<div id="dateDrop" onclick="if(event.target===this)closeDatePop()"><div class="datepop" role="dialog" aria-label="Select dates"><button class="notifclose" onclick="closeDatePop()" aria-label="Close">✕</button><h3>Select dates</h3><p class="sub">Left calendar se start date, right calendar se end date chunein.</p><div class="selshow" id="dateSelShow">All dates</div><div class="twocal"><div class="calbox"><h4>Start date</h4><div id="calStart"></div></div><div class="calbox"><h4>End date</h4><div id="calEnd"></div></div></div><div class="dateacts"><button class="clear" onclick="clearDates()">Clear</button><button class="cancel" onclick="closeDatePop()">Cancel</button><button class="apply" onclick="applyDates()">Apply dates</button></div></div></div>
 </div>
 <div class="dstats">
 <div class="dstat"><small>Total Orders</small><b id="statTotal">0</b></div>
@@ -690,6 +721,31 @@ document.getElementById('gridTitle').textContent=c==='all'?'All Products':CATNAM
 document.getElementById('products').scrollIntoView({behavior:'smooth'});}
 
 function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+/* Single date box + two-calendar popup */
+let calFrom='',calTo='',calStartMonth=null,calEndMonth=null;
+function fmtDate(v){if(!v)return '';const d=new Date(v+'T00:00:00');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function openDatePop(){calFrom=document.getElementById('dFrom').value||range.from||'';calTo=document.getElementById('dTo').value||range.to||'';
+const now=new Date();calStartMonth=calFrom?new Date(calFrom+'T00:00:00'):new Date(now.getFullYear(),now.getMonth(),1);
+calEndMonth=calTo?new Date(calTo+'T00:00:00'):new Date(now.getFullYear(),now.getMonth(),1);
+calStartMonth.setDate(1);calEndMonth.setDate(1);renderCals();document.getElementById('dateDrop').classList.add('open');}
+function closeDatePop(){document.getElementById('dateDrop').classList.remove('open')}
+function calHTML(which,month,sel){const y=month.getFullYear(),m=month.getMonth();const first=new Date(y,m,1);const days=new Date(y,m+1,0).getDate();
+let h='<div class="calhead"><button class="calnav" onclick="moveCal(\''+which+'\',-1)" aria-label="Previous month">‹</button><b>'+first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</b><button class="calnav" onclick="moveCal(\''+which+'\',1)" aria-label="Next month">›</button></div><div class="calgrid">';
+['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(w=>h+='<div class="wd">'+w+'</div>');
+for(let i=0;i<first.getDay();i++)h+='<div class="blank"></div>';
+for(let d=1;d<=days;d++){const v=dstr(new Date(y,m,d));let cls='day';if(calFrom&&calTo&&v>calFrom&&v<calTo)cls+=' inrange';if(v===sel)cls+=' sel';
+h+='<button class="'+cls+'" onclick="pickDate(\''+which+'\',\''+v+'\')">'+d+'</button>';}
+return h+'</div>';}
+function renderCals(){document.getElementById('calStart').innerHTML=calHTML('start',calStartMonth,calFrom);
+document.getElementById('calEnd').innerHTML=calHTML('end',calEndMonth,calTo);
+document.getElementById('dateSelShow').textContent=(calFrom||calTo)?((calFrom?fmtDate(calFrom):'Start date')+' – '+(calTo?fmtDate(calTo):'End date')):'All dates';}
+function moveCal(which,n){const d=which==='start'?calStartMonth:calEndMonth;d.setMonth(d.getMonth()+n);renderCals();}
+function pickDate(which,v){if(which==='start'){calFrom=v;if(calTo&&calTo<v)calTo=v;}else{calTo=v;if(calFrom&&calFrom>v)calFrom=v;}renderCals();}
+function clearDates(){calFrom='';calTo='';document.getElementById('dFrom').value='';document.getElementById('dTo').value='';closeDatePop();setRange('all',document.querySelector('.dbtn[data-range="all"]'));}
+function applyDates(){if(!calFrom||!calTo)return alert('Please select both dates');
+document.getElementById('dFrom').value=calFrom;document.getElementById('dTo').value=calTo;closeDatePop();
+document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('on'));setRange('custom',null);}
 function setRange(kind,btn){const now=new Date();let from='',to='',label='All time';
 if(kind==='today'){from=to=dstr(now);label='Today — '+from}
 else if(kind==='yesterday'){const y=new Date(now-864e5);from=to=dstr(y);label='Yesterday — '+from}
@@ -699,7 +755,7 @@ if(!from||!to)return alert('Please select both dates');if(from>to){const t=from;
 label=from+' to '+to}
 if(kind!=='custom'){document.getElementById('dFrom').value='';document.getElementById('dTo').value=''}range={from,to,label};
 document.querySelectorAll('.dbtn').forEach(b=>b.classList.toggle('on',b===btn));
-document.querySelector('.datebar').title=label;loadOrders();}
+document.querySelector('.datebar').title=label;const db=document.getElementById('dateBoxTxt');if(db)db.textContent=(from&&to)?fmtDate(from)+(from===to?'':' – '+fmtDate(to)):'All dates';loadOrders();}
 async function loadOrders(){try{
 const q=new URLSearchParams();if(range.from)q.set('from',range.from);if(range.to)q.set('to',range.to);
 const r=await fetch('/api/orders.php?'+q.toString());const j=await r.json().catch(()=>null);

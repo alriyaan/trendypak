@@ -122,12 +122,13 @@ $summary['profit_items'] = array_map(fn($r) => [
 
 // Bell / "New Order" ke liye: date filter se alag, taaza orders ki id + category.
 $recent = $db->query(
-    'SELECT o.id, i.category FROM orders o
+    'SELECT o.id, o.status, i.category, i.product_id FROM orders o
      JOIN order_items i ON i.order_id = o.id
      ORDER BY o.id DESC LIMIT 500'
 )->fetchAll();
 foreach ($recent as &$r) {
     $r['id'] = (int)$r['id'];
+    $r['product_id'] = (int)$r['product_id'];
 }
 unset($r);
 

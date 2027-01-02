@@ -14,6 +14,15 @@ $d = tp_body();
 $id = (int)($d['id'] ?? 0);
 $status = trim((string)($d['status'] ?? ''));
 $allowed = ['new', 'confirmed', 'processing', 'shipped', 'in_transit', 'delivered', 'cancelled', 'returned'];
+// Sirf read/unread badalna ho to status zaroori nahi.
+if (array_key_exists('admin_read', $d) && $status === '') {
+    if ($id <= 0) tp_json(['ok' => false, 'error' => 'Invalid order.'], 422);
+    $db = tp_db(); tp_order_tables($db);
+    $read = !empty($d['admin_read']) ? 1 : 0;
+    $st = $db->prepare('UPDATE orders SET admin_read = ? WHERE id = ?');
+    $st->execute([$read, $id]);
+    tp_json(['ok' => true, 'id' => $id, 'admin_read' => $read]);
+}
 if ($id <= 0 || !in_array($status, $allowed, true)) {
     tp_json(['ok' => false, 'error' => 'Invalid order or status.'], 422);
 }

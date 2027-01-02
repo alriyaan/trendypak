@@ -383,6 +383,20 @@ body.ordview #catSection,body.ordview #adReadyBox,body.ordview #products,body.or
 .ordentry .go{background:var(--orange);color:#fff;font-weight:900;padding:13px 22px;border-radius:999px;white-space:nowrap}
 body.ordview .ordentry{display:none}
 @media(max-width:760px){.ordhead h3{font-size:21px}.ordsearch{max-width:none;flex-basis:100%}.ordstep{min-width:62px;font-size:10.5px}}
+
+/* Easy Orders + notification panel */
+.ordcard{line-height:1.55}.ordcust,.orditems,.ordmoney{margin-top:12px}.ordmoney span{background:var(--bg);border-radius:10px;padding:7px 11px}
+.readbadge{font-size:11.5px;font-weight:900;padding:5px 10px;border-radius:999px}.readbadge.unread{background:#D7263D;color:#fff}.readbadge.read{background:#E4F6EA;color:#14803C}
+.readbtn{background:#fff;border:1.5px solid var(--teal);color:var(--teal-d);font-weight:900;padding:10px 16px;border-radius:999px;min-height:44px}
+#notifDrop{position:fixed;inset:0;background:rgba(10,35,40,.45);z-index:90;display:none}
+#notifDrop.open{display:block}
+.notifbox{position:absolute;top:74px;right:16px;width:min(430px,calc(100vw - 24px));max-height:calc(100vh - 96px);overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.notifbox h3{font-size:21px;color:var(--teal-d);margin:0 34px 4px 0}.notifbox .sub{color:var(--mut);font-weight:700;font-size:13.5px;line-height:1.5}
+.notifclose{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--teal-l);font-weight:900}
+.nrow{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:11px;background:#fff;line-height:1.5}
+.nrow.unread{border-color:#D7263D;background:#FFF7F8}.nrow b{color:var(--teal-d)}.nrow small{display:block;color:var(--mut);font-weight:700;margin-top:2px}
+.nacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.markall{background:var(--teal);color:#fff;font-weight:900;padding:11px 18px;border-radius:999px;min-height:46px;margin-top:12px}
+@media(max-width:760px){.notifbox{top:64px;right:12px}.ordcard{padding:15px}.ordmoney{gap:8px}}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
@@ -412,7 +426,8 @@ body.ordview .ordentry{display:none}
 <div class="logo" onclick="setCat('all')">Trendy<span>Pak</span><small>TRENDYPAK.COM</small></div>
 <form class="search" onsubmit="event.preventDefault();render()"><input id="q" type="search" placeholder="Search products…" aria-label="Search products" oninput="render()"><button type="submit">Search</button></form>
 <div class="hacts">
-<button class="hact" onclick="toggleNotif()" aria-label="Notifications"><span class="ic">🔔</span><span class="count" id="bellCount">0</span><span class="tx"><small>ORDERS</small><b>Orders Record</b></span></button>
+<button class="hact" onclick="toggleNotif()" aria-label="Notifications"><span class="ic">🔔</span><span class="count" id="bellCount" hidden>0</span><span class="tx"><small>NOTIFICATIONS</small><b>Notifications</b></span></button>
+<button class="hact" onclick="showOrders()" aria-label="Orders"><span class="ic">📦</span><span class="count" id="ordPendingCount" hidden>0</span><span class="tx"><small>ORDERS</small><b>Orders</b></span></button>
 <button class="hact" onclick="logout()"><span class="ic">⎋</span><span class="tx"><small>ADMIN</small><b>Logout</b></span></button>
 </div></div></div>
 <nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen Gadgets</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty &amp; Personal Care</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics &amp; Gadgets</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>
@@ -438,8 +453,8 @@ body.ordview .ordentry{display:none}
 <div class="dstat profit"><small>Net Profit</small><b id="statProfit">Rs 0</b></div>
 </div>
 </section>
-<button class="ordentry" onclick="showOrders()"><span><b>📦 Orders Record</b><small id="ordEntrySub">Click karein — andar total orders, new, processing, delivered sab show hoga.</small></span><span class="go">Orders kholo →</span></button>
 <section id="notifPanel" aria-label="Orders record"><button class="ordback" onclick="showProducts()">← Back to Products</button><div class="ordhead"><div><h3>Orders Record</h3><p id="ordCount">Har customer ka alag order — poora record yahan rahega.</p></div><div class="ordsearch"><input id="ordQ" type="search" placeholder="Order no, customer, phone ya city search…" aria-label="Search orders" oninput="render()"></div></div><div class="ordchips" id="ordChips"></div><div id="notifList"><p style="color:var(--mut);font-weight:600;padding:10px 0">Orders load ho rahe hain…</p></div></section>
+<div id="notifDrop" onclick="if(event.target===this)closeNotif()"><div class="notifbox" role="dialog" aria-label="Notifications"><button class="notifclose" onclick="closeNotif()" aria-label="Close">✕</button><h3>Notifications</h3><p class="sub" id="notifSub">Orders load ho rahe hain…</p><div id="notifRows"></div></div></div>
 <section id="catSection" aria-label="Shop by Category"><div class="cats" id="catbar"></div></section>
 <section id="adReadyBox"><h2>Ad Ready — aaj ad in par lagao</h2><ol id="adReadyList"></ol></section>
 <section id="products"><div class="shead"><h2 id="gridTitle">All Products</h2><p id="gridCount"></p></div>
@@ -702,8 +717,10 @@ document.getElementById('grid').innerHTML=list.map(p=>{const net=p.sale-p.cost-2
 <div class="adm-net">Profit margin ${fmt(net)} (${Math.round((p.sale/p.cost-1)*100)}%)</div>
 <div class="add">${newQty?`<span class="newordbadge">${newQty}</span>`:``}<a class="markaz-btn${newQty?' hasnew':''}" href="${p.link}" target="_blank" rel="noopener">${newQty?'<span class="newordtxt">● New Order — </span>':''}Open on Markaz ↗</a></div>
 </div></article>`}).join('')||'<p style="font-weight:700;color:var(--mut)">No products found.</p>';
-const unseenIds=new Set(recent.filter(r=>r.status==='new').map(r=>r.id));
-const bc=document.getElementById('bellCount');bc.textContent=unseenIds.size;bc.hidden=false;
+const unreadOrders=notifs.filter(o=>!o.admin_read);
+const bc=document.getElementById('bellCount');bc.textContent=unreadOrders.length;bc.hidden=!unreadOrders.length;
+const pc=document.getElementById('ordPendingCount');if(pc){pc.textContent=unreadOrders.length;pc.hidden=!unreadOrders.length;}
+renderNotifPanel(unreadOrders);
 updateSummary();
 const newCats=new Set(recent.filter(r=>r.status==='new').map(r=>r.category));
 document.querySelectorAll('#nav button').forEach(b=>{const c=b.dataset.cat;
@@ -723,7 +740,6 @@ const oq=(document.getElementById('ordQ')?.value||'').toLowerCase();
 const counts={all:notifs.length};notifs.forEach(o=>{counts[o.status]=(counts[o.status]||0)+1});
 document.getElementById('ordChips').innerHTML=[['all','All Orders'],['new','New'],['confirmed','Confirmed'],['processing','Processing'],['shipped','Shipped'],['in_transit','In Transit'],['delivered','Delivered'],['cancelled','Cancelled'],['returned','Returned']].map(f=>`<button class="${ordFilter===f[0]?'on':''}" onclick="setOrdFilter('${f[0]}')">${f[1]}<span class="n">${counts[f[0]]||0}</span></button>`).join('');
 const shown=notifs.filter(o=>(ordFilter==='all'||o.status===ordFilter)&&(!oq||[o.order_no,o.customer_name,o.phone,o.city,o.status,(o.items||[]).map(it=>it.product_name).join(' ')].join(' ').toLowerCase().includes(oq)));
-const _es=document.getElementById('ordEntrySub');if(_es)_es.textContent='Total orders: '+notifs.length+' · New: '+(counts.new||0)+' · Processing: '+(counts.processing||0)+' · Delivered: '+(counts.delivered||0)+' — click karein, andar sab show hoga.';
 document.getElementById('ordCount').textContent='Total orders: '+notifs.length+' · Showing: '+shown.length+' · New: '+(counts.new||0)+' · Processing: '+(counts.processing||0)+' · Delivered: '+(counts.delivered||0);
 document.getElementById('notifList').innerHTML=shown.length?shown.map(o=>{
 const first=(o.items||[])[0];const prod=first?PRODUCTS[first.product_id-1]:null;
@@ -731,13 +747,13 @@ const lines=(o.items||[]).map(it=>it.product_name+' x'+it.qty).join(', ');
 const itemRows=(o.items||[]).map(it=>esc(it.product_name)+' x'+it.qty+' — '+fmt(it.price*it.qty)).join('<br>');
 const copy=[o.customer_name,o.phone,o.address+(o.area?', '+o.area:''),o.city,lines,(o.note?'Note: '+o.note:''),'Total: '+fmt(o.total)+' (Cash on Delivery)'].filter(Boolean).join('\n');
 const ocats=[...new Set((o.items||[]).map(it=>PRODUCTS[it.product_id-1]?.cat).filter(Boolean))].join(' ');
-return `<article class="notif ordcard" id="order-${o.id}" data-cats="${ocats}">
-<div class="ordtop"><div><span class="ordno">🛒 ${esc(o.order_no)}</span><div class="orddate">${esc(o.created_at)}</div></div><span class="stbadge st-${esc(o.status)}">${esc(OLABELS[o.status]||o.status)}</span></div>
+return `<article class="notif ordcard" id="order-${o.id}" data-cats="${ocats}" onclick="openOrder(${o.id},event)">
+<div class="ordtop"><div><span class="ordno">🛒 ${esc(o.order_no)}</span><div class="orddate">${esc(o.created_at)}</div></div><span><span class="readbadge ${o.admin_read?'read':'unread'}">${o.admin_read?'Read':'Unread'}</span> <span class="stbadge st-${esc(o.status)}">${esc(OLABELS[o.status]||o.status)}</span></span></div>
 ${ordStepsHtml(o.status)}
 <div class="ordcust">${esc(o.customer_name)} · ${esc(o.phone)}<br><small>${esc(o.address)}${o.area?', '+esc(o.area):''}, ${esc(o.city)}</small>${o.note?`<span class="custnote">Customer note: ${esc(o.note)}</span>`:''}</div>
 <div class="orditems">${itemRows||esc(lines)}</div>
 <div class="ordmoney"><span>Subtotal ${fmt(o.subtotal)}</span><span>Delivery ${fmt(o.delivery)}</span><span class="grand">Total (COD) ${fmt(o.total)}</span>${o.markaz_order_no?`<span>Markaz order: ${esc(o.markaz_order_no)}</span>`:''}${o.courier?`<span>Courier: ${esc(o.courier)}</span>`:''}${o.tracking_no?`<span>Tracking: ${esc(o.tracking_no)}</span>`:''}</div>
-<span class="acts"><button class="copybtn" data-copy="${esc(copy)}" onclick="copyCust(this)">Copy customer details</button>
+<span class="acts"><button class="readbtn" onclick="setRead(${o.id},${o.admin_read?0:1})">${o.admin_read?'Mark unread':'Mark read'}</button><button class="copybtn" data-copy="${esc(copy)}" onclick="copyCust(this)">Copy customer details</button>
 ${prod?`<a href="${prod.link}" target="_blank" rel="noopener">Markaz item ↗</a>`:''}</span>
 <span class="ostatus"><select class="o-st" aria-label="Order status">${[['new','Order Placed'],['confirmed','Confirmed'],['processing','Processing'],['shipped','Shipped'],['in_transit','In Transit'],['delivered','Delivered'],['cancelled','Cancelled'],['returned','Returned']].map(s=>`<option value="${s[0]}"${o.status===s[0]?' selected':''}>${s[1]}</option>`).join('')}</select>
 <input class="o-courier" placeholder="Courier name" value="${esc(o.courier||'')}">
@@ -758,9 +774,31 @@ const card=pid?document.getElementById('prod-'+pid):null;
 if(card){card.classList.add('hl');card.scrollIntoView({behavior:'smooth',block:'center'});}
 else if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},80);}}
 
+
+function renderNotifPanel(unread){
+ const sub=document.getElementById('notifSub'),rows=document.getElementById('notifRows');if(!sub||!rows)return;
+ sub.textContent='Total orders: '+notifs.length+' · Unread: '+unread.length+(unread.length?' · '+unread.length+' order check karne baqi hain.':' · Saare orders check ho gaye hain.');
+ rows.innerHTML=(unread.length?'<button class="markall" onclick="markAllRead()">Mark all read</button>':'')+(notifs.length?notifs.map(o=>`<div class="nrow ${o.admin_read?'':'unread'}"><b>📦 ${esc(o.order_no)}</b> <span class="readbadge ${o.admin_read?'read':'unread'}">${o.admin_read?'Read':'Unread'}</span><small>${esc(o.customer_name)} · ${esc(o.city)} · ${fmt(o.total)} · ${esc(o.created_at)}</small><span class="nacts"><button class="readbtn" onclick="openOrder(${o.id})">Open order</button><button class="readbtn" onclick="setRead(${o.id},${o.admin_read?0:1})">${o.admin_read?'Mark unread':'Mark read'}</button></span></div>`).join(''):'<p class="sub" style="margin-top:12px">Abhi koi order nahi aaya.</p>');
+}
+async function setRead(id,val){
+ const o=notifs.find(x=>x.id===id);if(o)o.admin_read=val;render();
+ try{await fetch('/api/update-order.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,admin_read:val})});}catch(e){}
+}
+async function markAllRead(){
+ const ids=notifs.filter(o=>!o.admin_read).map(o=>o.id);notifs.forEach(o=>o.admin_read=1);render();
+ for(const id of ids){try{await fetch('/api/update-order.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,admin_read:1})});}catch(e){}}
+}
+function openOrder(id,ev){
+ if(ev&&ev.target.closest('button,a,select,input'))return;
+ closeNotif();showOrders();
+ const o=notifs.find(x=>x.id===id);
+ if(o&&!o.admin_read)setRead(id,1);
+ setTimeout(()=>{const el=document.getElementById('order-'+id);if(el){el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'center'});}},120);
+}
+function closeNotif(){document.getElementById('notifDrop')?.classList.remove('open');}
 function showOrders(){document.body.classList.add('ordview');try{history.replaceState(null,'','#orders')}catch(e){}window.scrollTo({top:0,behavior:'smooth'});loadOrders();}
 function showProducts(){document.body.classList.remove('ordview');try{history.replaceState(null,'',location.pathname)}catch(e){}window.scrollTo({top:0,behavior:'smooth'});}
-function toggleNotif(){showOrders();}
+function toggleNotif(){loadOrders();document.getElementById('notifDrop')?.classList.toggle('open');}
 loginMode();render();
 if(new URLSearchParams(location.search).get('reset')){document.getElementById('loginBox').hidden=true;document.getElementById('resetBox').hidden=false;document.getElementById('loginWrap').hidden=false;document.documentElement.classList.remove('tp-checking');}
 else fetch('/api/login.php').then(r=>r.json()).then(j=>{if(j.logged_in)enter();else showLoginPage()}).catch(()=>{try{if(localStorage.getItem('tp-admin-logged')==='1')return}catch(e){}showLoginPage()});

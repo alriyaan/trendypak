@@ -118,10 +118,15 @@ function tp_order_tables(PDO $db): void
         tracking_no VARCHAR(120) NOT NULL DEFAULT '',
         tracking_url VARCHAR(500) NOT NULL DEFAULT '',
         markaz_order_no VARCHAR(120) NOT NULL DEFAULT '',
+        admin_read TINYINT(1) NOT NULL DEFAULT 0,
         updated_at TIMESTAMP NULL DEFAULT NULL,
         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         INDEX idx_orders_created (created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $cols = $db->query("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'orders'")->fetchAll(PDO::FETCH_COLUMN);
+    if (!in_array('admin_read', $cols, true)) {
+        $db->exec("ALTER TABLE orders ADD COLUMN admin_read TINYINT(1) NOT NULL DEFAULT 0");
+    }
     $db->exec("CREATE TABLE IF NOT EXISTS order_items (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         order_id INT UNSIGNED NOT NULL,

@@ -455,6 +455,20 @@ button:active,a:active{color:#D7263D}
 .dateacts .clear,.dateacts .cancel{background:#fff;border:1.5px solid var(--line);color:var(--teal-d);font-weight:900;padding:14px 20px;border-radius:12px;min-height:50px}
 @media(max-width:900px){.datebar .drange{flex:1 1 100%;min-width:0}}
 @media(max-width:640px){.twocal{grid-template-columns:1fr}.datepop{padding:16px}.calgrid .day{height:42px}}
+
+/* Safa jaisi line wali orders: ek line, click par processing detail khule */
+.notif.ordcard{padding:0;overflow:hidden}
+.ordline{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;padding:15px 16px;font:inherit;cursor:pointer;border-bottom:1px solid var(--line)}
+.ordline:hover{background:#F4FAFB}
+.ordline .lno{font-weight:900;color:var(--teal-d);white-space:nowrap}
+.ordline .lcust{flex:1;min-width:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ordline .lcust small{display:block;color:var(--mut);font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ordline .ltotal{font-weight:900;color:var(--orange-d);white-space:nowrap}
+.ordline .chev{font-weight:900;color:var(--teal);transition:.2s;flex:0 0 auto}
+.notif.ordcard.open .ordline .chev{transform:rotate(180deg)}
+.orddetail{display:none;padding:4px 16px 16px}
+.notif.ordcard.open .orddetail{display:block}
+@media(max-width:640px){.ordline{flex-wrap:wrap;gap:7px 10px;padding:13px 14px}.ordline .lcust{flex:1 1 55%}.ordline .ltotal{margin-left:auto}}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
@@ -833,8 +847,9 @@ const lines=(o.items||[]).map(it=>it.product_name+' x'+it.qty).join(', ');
 const itemRows=(o.items||[]).map(it=>esc(it.product_name)+' x'+it.qty+' — '+fmt(it.price*it.qty)).join('<br>');
 const copy=[o.customer_name,o.phone,o.address+(o.area?', '+o.area:''),o.city,lines,(o.note?'Note: '+o.note:''),'Total: '+fmt(o.total)+' (Cash on Delivery)'].filter(Boolean).join('\n');
 const ocats=[...new Set((o.items||[]).map(it=>PRODUCTS[it.product_id-1]?.cat).filter(Boolean))].join(' ');
-return `<article class="notif ordcard" id="order-${o.id}" data-cats="${ocats}" onclick="openOrder(${o.id},event)">
-<div class="ordtop"><div><span class="ordno">🛒 ${esc(o.order_no)}</span><div class="orddate">${esc(o.created_at)}</div></div><span><span class="readbadge ${o.admin_read?'read':'unread'}">${o.admin_read?'Read':'Unread'}</span> <span class="stbadge st-${esc(o.status)}">${esc(OLABELS[o.status]||o.status)}</span></span></div>
+return `<article class="notif ordcard${openOrders.has(o.id)?' open':''}" id="order-${o.id}" data-cats="${ocats}">
+<button type="button" class="ordline" onclick="openOrder(${o.id},event)" aria-expanded="${openOrders.has(o.id)}"><span class="lno">🛒 ${esc(o.order_no)}</span><span class="lcust">${esc(o.customer_name)} · ${esc(o.city)}<small>${esc(lines)} · ${esc(o.created_at)}</small></span><span class="readbadge ${o.admin_read?'read':'unread'}">${o.admin_read?'Read':'Unread'}</span><span class="stbadge st-${esc(o.status)}">${esc(OLABELS[o.status]||o.status)}</span><span class="ltotal">${fmt(o.total)}</span><span class="chev">▾</span></button>
+<div class="orddetail">
 ${ordStepsHtml(o.status)}
 <div class="ordcust">${esc(o.customer_name)} · ${esc(o.phone)}<br><small>${esc(o.address)}${o.area?', '+esc(o.area):''}, ${esc(o.city)}</small>${o.note?`<span class="custnote">Customer note: ${esc(o.note)}</span>`:''}</div>
 <div class="orditems">${itemRows||esc(lines)}</div>
@@ -846,7 +861,7 @@ ${prod?`<a href="${prod.link}" target="_blank" rel="noopener">Markaz item ↗</a
 <input class="o-track" placeholder="Tracking number" value="${esc(o.tracking_no||'')}">
 <input class="o-url" placeholder="Tracking link (https://…)" value="${esc(o.tracking_url||'')}">
 <input class="o-markaz" placeholder="Markaz order no" value="${esc(o.markaz_order_no||'')}">
-<button onclick="saveOrder(${o.id},this)">Save status</button></span></article>`}).join('')
+<button onclick="saveOrder(${o.id},this)">Save status</button></span></div></article>`}).join('')
 :'<p style="color:var(--mut);font-weight:600;padding:14px 0">Is filter / date range mein koi order nahi hai.</p>';
 }
 function goCat(c){setCat(c);document.body.classList.add('ordview');try{history.replaceState(null,'','#orders')}catch(e){}
@@ -874,12 +889,14 @@ async function markAllRead(){
  const ids=notifs.filter(o=>!o.admin_read).map(o=>o.id);notifs.forEach(o=>o.admin_read=1);render();
  for(const id of ids){try{await fetch('/api/update-order.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,admin_read:1})});}catch(e){}}
 }
+const openOrders=new Set();
 function openOrder(id,ev){
+ if(ev&&ev.currentTarget&&ev.currentTarget.classList.contains('ordline')){const was=openOrders.has(id);if(was)openOrders.delete(id);else openOrders.add(id);const el=document.getElementById('order-'+id);if(el){el.classList.toggle('open',!was);ev.currentTarget.setAttribute('aria-expanded',String(!was));}const o=notifs.find(x=>x.id===id);if(!was&&o&&!o.admin_read)setRead(id,1);return;}
  if(ev&&ev.target.closest('button,a,select,input'))return;
  closeNotif();showOrders();
  const o=notifs.find(x=>x.id===id);
  if(o&&!o.admin_read)setRead(id,1);
- setTimeout(()=>{const el=document.getElementById('order-'+id);if(el){el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'center'});}},120);
+ openOrders.add(id);setTimeout(()=>{const el=document.getElementById('order-'+id);if(el){el.classList.add('open','hl');el.scrollIntoView({behavior:'smooth',block:'center'});}},120);
 }
 function closeNotif(){document.getElementById('notifDrop')?.classList.remove('open');}
 function showOrders(){document.body.classList.add('ordview');try{history.replaceState(null,'','#orders')}catch(e){}window.scrollTo({top:0,behavior:'smooth'});loadOrders();}

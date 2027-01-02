@@ -419,6 +419,12 @@ body.ordview .ordentry{display:none}
 .ordcards b{display:block;font-size:22px;color:var(--teal-d);margin-top:2px}
 .ordcards .oc.profit b{color:var(--green)}
 @media(max-width:760px){.ordcards{grid-template-columns:1fr 1fr}.bigtabs button{font-size:15px;padding:13px}}
+/* Click/back blue ki jagah red */
+*{-webkit-tap-highlight-color:rgba(215,38,61,.28)}
+::selection{background:#D7263D;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #D7263D;outline-offset:2px}
+button:active,a:active{color:#D7263D}
+.hact:active,.ordback:active,.bigtabs button:active{background:#D7263D;color:#fff}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">

@@ -336,7 +336,44 @@ main.wrap>section{margin-top:8px}
 .datebar .dstats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .datebar .dstat:last-child{grid-column:1/3}
 }
-.adready{display:inline-block;background:#1B8A4B;color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;margin:6px 0}#adReadyBox{background:#EAF7EF;border:2px solid #1B8A4B;border-radius:16px;padding:14px 18px}#adReadyBox h2{font-size:18px;margin:0 0 8px}#adReadyList{margin:0;padding-left:22px;font-weight:700;line-height:1.7}</style></head>
+.adready{display:inline-block;background:#1B8A4B;color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;margin:6px 0}#adReadyBox{background:#EAF7EF;border:2px solid #1B8A4B;border-radius:16px;padding:14px 18px}#adReadyBox h2{font-size:18px;margin:0 0 8px}#adReadyList{margin:0;padding-left:22px;font-weight:700;line-height:1.7}
+/* Orders Record page (Safa-style) — mobile + PC */
+#notifPanel{display:block}
+.ordhead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.ordhead h3{font-size:24px;color:var(--teal-d)}
+.ordhead p{color:var(--mut);font-weight:700;font-size:13.5px}
+.ordsearch{flex:1;min-width:220px;max-width:420px}
+.ordsearch input{width:100%;font:inherit;font-weight:700;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;background:#FBFDFD;outline:none;min-height:48px}
+.ordsearch input:focus{border-color:var(--teal)}
+.ordchips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.ordchips button{background:#fff;border:1.5px solid var(--line);padding:10px 15px;border-radius:999px;font-weight:800;font-size:13.5px;min-height:44px}
+.ordchips button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ordchips .n{background:var(--orange);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
+.ordchips button.on .n{background:#fff;color:var(--orange-d)}
+.notif.ordcard{display:block;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;background:#fff}
+.notif.ordcard.hl{border-color:#D7263D}
+.ordtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.ordno{font-size:19px;font-weight:900;color:var(--teal-d)}
+.orddate{color:var(--mut);font-weight:700;font-size:13px}
+.stbadge{font-size:12px;font-weight:900;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.st-new{background:#FFF1F3;color:#D7263D}.st-confirmed{background:#E6F2F4;color:var(--teal-d)}
+.st-processing{background:#FFF3E0;color:#B25E00}.st-shipped,.st-in_transit{background:#E8EEFF;color:#2B4ACB}
+.st-delivered{background:#E4F6EA;color:#14803C}.st-cancelled,.st-returned{background:#F1F1F1;color:#666}
+.ordcust{margin-top:10px;font-weight:700;line-height:1.65}
+.ordcust small{color:var(--mut);font-weight:700}
+.orditems{margin-top:10px;background:var(--bg);border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.7}
+.ordmoney{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-weight:800}
+.ordmoney .grand{color:var(--orange-d);font-size:18px}
+.ordsteps{display:flex;gap:0;margin-top:14px;flex-wrap:wrap}
+.ordstep{flex:1;min-width:86px;text-align:center;font-size:11.5px;font-weight:800;color:#9AB0B6;position:relative;padding-top:18px}
+.ordstep::before{content:"";position:absolute;top:5px;left:0;right:0;height:4px;background:#E1EAEC}
+.ordstep::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#E1EAEC;border:2px solid #fff}
+.ordstep.done{color:var(--teal-d)}.ordstep.done::before,.ordstep.done::after{background:var(--green)}
+.ordstep.cur{color:var(--orange-d)}.ordstep.cur::after{background:var(--orange)}
+.notif.ordcard .acts{margin-top:12px}
+.notif.ordcard .custnote{display:block}
+@media(max-width:760px){.ordhead h3{font-size:21px}.ordsearch{max-width:none;flex-basis:100%}.ordstep{min-width:62px;font-size:10.5px}}
+</style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
 <div class="logo">Trendy<span>Pak</span><small>TRENDYPAK.COM</small></div>
@@ -365,7 +402,7 @@ main.wrap>section{margin-top:8px}
 <div class="logo" onclick="setCat('all')">Trendy<span>Pak</span><small>TRENDYPAK.COM</small></div>
 <form class="search" onsubmit="event.preventDefault();render()"><input id="q" type="search" placeholder="Search products…" aria-label="Search products" oninput="render()"><button type="submit">Search</button></form>
 <div class="hacts">
-<button class="hact" onclick="toggleNotif()" aria-label="Notifications"><span class="ic">🔔</span><span class="count" id="bellCount">0</span><span class="tx"><small>ORDERS</small><b>Notifications</b></span></button>
+<button class="hact" onclick="toggleNotif()" aria-label="Notifications"><span class="ic">🔔</span><span class="count" id="bellCount">0</span><span class="tx"><small>ORDERS</small><b>Orders Record</b></span></button>
 <button class="hact" onclick="logout()"><span class="ic">⎋</span><span class="tx"><small>ADMIN</small><b>Logout</b></span></button>
 </div></div></div>
 <nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen Gadgets</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty &amp; Personal Care</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics &amp; Gadgets</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>
@@ -391,7 +428,7 @@ main.wrap>section{margin-top:8px}
 <div class="dstat profit"><small>Net Profit</small><b id="statProfit">Rs 0</b></div>
 </div>
 </section>
-<div id="notifPanel"><h3>Order Notifications</h3><div id="notifList"><p style="color:var(--mut);font-weight:600;padding:10px 0">No orders yet.</p></div></div>
+<section id="notifPanel" aria-label="Orders record"><div class="ordhead"><div><h3>Orders Record</h3><p id="ordCount">Har customer ka alag order — poora record yahan rahega.</p></div><div class="ordsearch"><input id="ordQ" type="search" placeholder="Order no, customer, phone ya city search…" aria-label="Search orders" oninput="render()"></div></div><div class="ordchips" id="ordChips"></div><div id="notifList"><p style="color:var(--mut);font-weight:600;padding:10px 0">Orders load ho rahe hain…</p></div></section>
 <section aria-label="Shop by Category"><div class="cats" id="catbar"></div></section>
 <section id="adReadyBox"><h2>Ad Ready — aaj ad in par lagao</h2><ol id="adReadyList"></ol></section>
 <section id="products"><div class="shead"><h2 id="gridTitle">All Products</h2><p id="gridCount"></p></div>
@@ -401,7 +438,7 @@ main.wrap>section{margin-top:8px}
 <div><div class="logo">Trendy<span>Pak</span><small style="color:#8FB6BE">TRENDYPAK.COM</small></div>
 <p>TrendyPak admin panel — cost price, sale price, net margin and orders, all in one place.</p></div>
 <div><h4>Categories</h4><ul><li><button onclick="setCat('winter')">Winter Essentials</button></li><li><button onclick="setCat('kitchen')">Home &amp; Kitchen Gadgets</button></li><li><button onclick="setCat('beauty')">Beauty &amp; Personal Care</button></li><li><button onclick="setCat('fashion')">Fashion Accessories</button></li><li><button onclick="setCat('electronics')">Electronics &amp; Gadgets</button></li><li><button onclick="setCat('kids')">Kids &amp; Baby</button></li></ul></div>
-<div><h4>Admin</h4><ul><li><button onclick="toggleNotif()">Order Notifications</button></li><li><button onclick="setCat('all')">All Products</button></li><li><button onclick="logout()">Logout</button></li></ul></div>
+<div><h4>Admin</h4><ul><li><button onclick="toggleNotif()">Orders Record</button></li><li><button onclick="setCat('all')">All Products</button></li><li><button onclick="logout()">Logout</button></li></ul></div>
 <div><h4>Contact Us</h4><ul><li><a href="https://wa.me/923358378698" target="_blank" rel="noopener">WhatsApp: 0335 8378698</a></li><li><a href="tel:+923358378698">Call: 0335 8378698</a></li></ul></div>
 </div><div class="fbot"><span>© 2026 TrendyPak.com — Admin Panel</span><div class="pay"><span>CASH ON DELIVERY</span><span>MARKAZ DROPSHIPPING</span></div></div>
 </div></footer>
@@ -564,7 +601,7 @@ const PRODUCTS=[{"name": "Winter Beanie + Neck Warmer Set — Fleece Lined", "ca
 const CATNAME={"winter": "Winter Essentials", "kitchen": "Home & Kitchen Gadgets", "beauty": "Beauty & Personal Care", "fashion": "Fashion Accessories", "electronics": "Electronics & Gadgets", "kids": "Kids & Baby"};
 const fmt=n=>'Rs '+n.toLocaleString('en-PK');
 let curCat='all';
-let orders={},notifs=[],byCategory={},recent=[],totalOrders=0,summary={},range={from:'',to:'',label:'All time'};
+let orders={},notifs=[],byCategory={},recent=[],totalOrders=0,summary={},range={from:'',to:'',label:'All time'},ordFilter='all';
 let lastSeen=+localStorage.getItem('tp-admin-seen')||0;
 const IMG={};document.querySelectorAll('#image-assets img').forEach(i=>IMG[i.dataset.img]=i.src);
 document.querySelectorAll('[data-catimg]').forEach(i=>i.src=IMG[i.dataset.catimg]||'');
@@ -633,6 +670,12 @@ if(window.matchMedia('(max-width:760px)').matches){net=(sm.sale||0)-(169*(sm.liv
 else{net=-(215*(sm.live_orders||0));(sm.profit_items||[]).forEach(it=>{const p=PRODUCTS[it.product_id-1];if(p)net+=(it.amount||0)-(p.cost*(it.qty||0));});}
 document.getElementById('statProfit').textContent=fmt(net===0?0:net);}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const OSTEPS=[['new','Order Placed'],['confirmed','Confirmed'],['processing','Processing'],['shipped','Shipped'],['delivered','Delivered']];
+const OLABELS={new:'Order Placed',confirmed:'Confirmed',processing:'Processing',shipped:'Shipped',in_transit:'In Transit',delivered:'Delivered',cancelled:'Cancelled',returned:'Returned'};
+function setOrdFilter(f){ordFilter=f;render();}
+function ordStepsHtml(st){if(st==='cancelled'||st==='returned')return '<div class="ordsteps"><span class="ordstep cur">'+OLABELS[st]+'</span></div>';
+const idx=st==='in_transit'?3:OSTEPS.findIndex(x=>x[0]===st);
+return '<div class="ordsteps">'+OSTEPS.map((x,i)=>'<span class="ordstep'+(i<idx?' done':i===idx?' cur done':'')+'">'+x[1]+'</span>').join('')+'</div>';}
 function render(){
 const q=(document.getElementById('q').value||'').toLowerCase();
 const list=PRODUCTS.map((p,i)=>({...p,i})).filter(p=>(curCat==='all'||p.cat===curCat)&&(!q||p.name.toLowerCase().includes(q)||p.markaz.toLowerCase().includes(q)));
@@ -665,13 +708,23 @@ const isNew=newCats.has(c);
 return `<button class="cat ${curCat===c?'on':''} ${n?'hasorder':''}" onclick="goCat('${c}')">
 ${isNew?`<span class="ordmark">● New Order</span>`:''}
 <span class="ring"><img src="${IMG[CATIMG[c]]||''}" alt="${CATNAME[c]}"></span><b>${CATNAME[c]}</b><small>${pc} products</small></button>`}).join('');
-document.getElementById('notifList').innerHTML=notifs.length?notifs.map(o=>{
+const oq=(document.getElementById('ordQ')?.value||'').toLowerCase();
+const counts={all:notifs.length};notifs.forEach(o=>{counts[o.status]=(counts[o.status]||0)+1});
+document.getElementById('ordChips').innerHTML=[['all','All Orders'],['new','New'],['confirmed','Confirmed'],['processing','Processing'],['shipped','Shipped'],['in_transit','In Transit'],['delivered','Delivered'],['cancelled','Cancelled'],['returned','Returned']].map(f=>`<button class="${ordFilter===f[0]?'on':''}" onclick="setOrdFilter('${f[0]}')">${f[1]}<span class="n">${counts[f[0]]||0}</span></button>`).join('');
+const shown=notifs.filter(o=>(ordFilter==='all'||o.status===ordFilter)&&(!oq||[o.order_no,o.customer_name,o.phone,o.city,o.status,(o.items||[]).map(it=>it.product_name).join(' ')].join(' ').toLowerCase().includes(oq)));
+document.getElementById('ordCount').textContent='Total orders: '+notifs.length+' · Showing: '+shown.length+' · New: '+(counts.new||0)+' · Processing: '+(counts.processing||0)+' · Delivered: '+(counts.delivered||0);
+document.getElementById('notifList').innerHTML=shown.length?shown.map(o=>{
 const first=(o.items||[])[0];const prod=first?PRODUCTS[first.product_id-1]:null;
 const lines=(o.items||[]).map(it=>it.product_name+' x'+it.qty).join(', ');
+const itemRows=(o.items||[]).map(it=>esc(it.product_name)+' x'+it.qty+' — '+fmt(it.price*it.qty)).join('<br>');
 const copy=[o.customer_name,o.phone,o.address+(o.area?', '+o.area:''),o.city,lines,(o.note?'Note: '+o.note:''),'Total: '+fmt(o.total)+' (Cash on Delivery)'].filter(Boolean).join('\n');
 const ocats=[...new Set((o.items||[]).map(it=>PRODUCTS[it.product_id-1]?.cat).filter(Boolean))].join(' ');
-return `<div class="notif" id="order-${o.id}" data-cats="${ocats}"><span>🛒 <b>${esc(o.order_no)}</b> — ${esc(lines)}<br>
-<small>${esc(o.created_at)} · ${esc(o.customer_name)} · ${esc(o.phone)} · ${esc(o.city)}<br>${esc(o.address)}${o.area?', '+esc(o.area):''} · Total ${fmt(o.total)}${o.note?`<span class="custnote">Customer note: ${esc(o.note)}</span>`:''}</small></span>
+return `<article class="notif ordcard" id="order-${o.id}" data-cats="${ocats}">
+<div class="ordtop"><div><span class="ordno">🛒 ${esc(o.order_no)}</span><div class="orddate">${esc(o.created_at)}</div></div><span class="stbadge st-${esc(o.status)}">${esc(OLABELS[o.status]||o.status)}</span></div>
+${ordStepsHtml(o.status)}
+<div class="ordcust">${esc(o.customer_name)} · ${esc(o.phone)}<br><small>${esc(o.address)}${o.area?', '+esc(o.area):''}, ${esc(o.city)}</small>${o.note?`<span class="custnote">Customer note: ${esc(o.note)}</span>`:''}</div>
+<div class="orditems">${itemRows||esc(lines)}</div>
+<div class="ordmoney"><span>Subtotal ${fmt(o.subtotal)}</span><span>Delivery ${fmt(o.delivery)}</span><span class="grand">Total (COD) ${fmt(o.total)}</span>${o.markaz_order_no?`<span>Markaz order: ${esc(o.markaz_order_no)}</span>`:''}${o.courier?`<span>Courier: ${esc(o.courier)}</span>`:''}${o.tracking_no?`<span>Tracking: ${esc(o.tracking_no)}</span>`:''}</div>
 <span class="acts"><button class="copybtn" data-copy="${esc(copy)}" onclick="copyCust(this)">Copy customer details</button>
 ${prod?`<a href="${prod.link}" target="_blank" rel="noopener">Markaz item ↗</a>`:''}</span>
 <span class="ostatus"><select class="o-st" aria-label="Order status">${[['new','Order Placed'],['confirmed','Confirmed'],['processing','Processing'],['shipped','Shipped'],['in_transit','In Transit'],['delivered','Delivered'],['cancelled','Cancelled'],['returned','Returned']].map(s=>`<option value="${s[0]}"${o.status===s[0]?' selected':''}>${s[1]}</option>`).join('')}</select>
@@ -679,8 +732,8 @@ ${prod?`<a href="${prod.link}" target="_blank" rel="noopener">Markaz item ↗</a
 <input class="o-track" placeholder="Tracking number" value="${esc(o.tracking_no||'')}">
 <input class="o-url" placeholder="Tracking link (https://…)" value="${esc(o.tracking_url||'')}">
 <input class="o-markaz" placeholder="Markaz order no" value="${esc(o.markaz_order_no||'')}">
-<button onclick="saveOrder(${o.id},this)">Save status</button></span></div>`}).join('')
-:'<p style="color:var(--mut);font-weight:600;padding:10px 0">No orders in this date range.</p>';
+<button onclick="saveOrder(${o.id},this)">Save status</button></span></article>`}).join('')
+:'<p style="color:var(--mut);font-weight:600;padding:14px 0">Is filter / date range mein koi order nahi hai.</p>';
 }
 function goCat(c){setCat(c);
 const target=c==='all'?notifs[0]:notifs.find(o=>(o.items||[]).some(it=>PRODUCTS[it.product_id-1]?.cat===c));
@@ -692,8 +745,7 @@ if(el)el.classList.add('hl');
 const card=pid?document.getElementById('prod-'+pid):null;
 if(card){card.classList.add('hl');card.scrollIntoView({behavior:'smooth',block:'center'});}
 else if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},80);}}
-function toggleNotif(){const p=document.getElementById('notifPanel');p.classList.toggle('open');
-if(p.classList.contains('open')){p.scrollIntoView({behavior:'smooth'});}}
+function toggleNotif(){document.getElementById('notifPanel').scrollIntoView({behavior:'smooth'});}
 loginMode();render();
 if(new URLSearchParams(location.search).get('reset')){document.getElementById('loginBox').hidden=true;document.getElementById('resetBox').hidden=false;document.getElementById('loginWrap').hidden=false;document.documentElement.classList.remove('tp-checking');}
 else fetch('/api/login.php').then(r=>r.json()).then(j=>{if(j.logged_in)enter();else showLoginPage()}).catch(()=>{try{if(localStorage.getItem('tp-admin-logged')==='1')return}catch(e){}showLoginPage()});

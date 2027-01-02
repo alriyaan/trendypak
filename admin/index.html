@@ -469,6 +469,30 @@ button:active,a:active{color:#D7263D}
 .orddetail{display:none;padding:4px 16px 16px}
 .notif.ordcard.open .orddetail{display:block}
 @media(max-width:640px){.ordline{flex-wrap:wrap;gap:7px 10px;padding:13px 14px}.ordline .lcust{flex:1 1 55%}.ordline .ltotal{margin-left:auto}}
+
+/* Correction: single date box + Apply button right side waisa hi, popup mobile fit no scroll */
+.datebar .drange{flex:0 1 470px;min-width:300px;display:flex;gap:8px;align-items:center}
+.datebar .drange .datebox{flex:1 1 auto;width:auto;min-width:0}
+.datebar .drange .dbtn{flex:0 0 auto;padding:12px 16px}
+#dateDrop .datepop{max-height:calc(100dvh - 16px);overflow:hidden}
+@media(max-width:640px){
+.datebar .drange{flex:1 1 100%;min-width:0}
+.datepop{top:50%;width:calc(100vw - 16px);padding:12px;border-radius:16px}
+.datepop h3{font-size:17px;margin-bottom:2px}
+.datepop .sub{font-size:12px;margin-bottom:8px}
+.datepop .selshow{padding:8px 10px;margin-bottom:10px;font-size:14px}
+.twocal{grid-template-columns:1fr 1fr;gap:10px}
+.calbox h4{font-size:11px;margin-bottom:4px}
+.calhead{margin-bottom:4px}.calhead b{font-size:13px}
+.calnav{width:30px;height:30px;font-size:16px}
+.calgrid{gap:2px}
+.calgrid .wd{font-size:10px;padding:2px 0}
+.calgrid .day{height:30px;font-size:12.5px;border-radius:7px;padding:0}
+.calgrid .blank{height:30px}
+.dateacts{margin-top:10px;gap:8px;flex-wrap:nowrap}
+.dateacts .apply{padding:11px 8px;min-height:44px;font-size:14px}
+.dateacts .clear,.dateacts .cancel{padding:11px 12px;min-height:44px;font-size:13.5px}
+}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
@@ -513,8 +537,8 @@ button:active,a:active{color:#D7263D}
 <button class="dbtn" data-range="30" onclick="setRange('30',this)">30 days</button>
 <button class="dbtn on" data-range="all" onclick="setRange('all',this)">All</button>
 </div>
-<div class="drange"><input type="hidden" id="dFrom"><input type="hidden" id="dTo"><button type="button" class="datebox" id="dateBox" onclick="openDatePop()" aria-label="Select date range"><span class="cal">📅</span><span class="dtxt" id="dateBoxTxt">All dates</span><span class="chev">▾</span></button></div>
-<div id="dateDrop" onclick="if(event.target===this)closeDatePop()"><div class="datepop" role="dialog" aria-label="Select dates"><button class="notifclose" onclick="closeDatePop()" aria-label="Close">✕</button><h3>Select dates</h3><p class="sub">Left calendar se start date, right calendar se end date chunein.</p><div class="selshow" id="dateSelShow">All dates</div><div class="twocal"><div class="calbox"><h4>Start date</h4><div id="calStart"></div></div><div class="calbox"><h4>End date</h4><div id="calEnd"></div></div></div><div class="dateacts"><button class="clear" onclick="clearDates()">Clear</button><button class="cancel" onclick="closeDatePop()">Cancel</button><button class="apply" onclick="applyDates()">Apply dates</button></div></div></div>
+<div class="drange"><input type="hidden" id="dFrom"><input type="hidden" id="dTo"><button type="button" class="datebox" id="dateBox" onclick="openDatePop()" aria-label="Select date range"><span class="cal">📅</span><span class="dtxt" id="dateBoxTxt">Select dates</span><span class="chev">▾</span></button><button class="dbtn" data-range="custom" onclick="applyDates()">Apply dates</button></div>
+<div id="dateDrop" onclick="if(event.target===this)closeDatePop()"><div class="datepop" role="dialog" aria-label="Select dates"><button class="notifclose" onclick="closeDatePop()" aria-label="Close">✕</button><h3>Select dates</h3><p class="sub">Left calendar se start date, right calendar se end date chunein.</p><div class="selshow" id="dateSelShow">Select dates</div><div class="twocal"><div class="calbox"><h4>Start date</h4><div id="calStart"></div></div><div class="calbox"><h4>End date</h4><div id="calEnd"></div></div></div><div class="dateacts"><button class="clear" onclick="clearDates()">Clear</button><button class="cancel" onclick="closeDatePop()">Cancel</button><button class="apply" onclick="applyDates()">Apply dates</button></div></div></div>
 </div>
 <div class="dstats">
 <div class="dstat"><small>Total Orders</small><b id="statTotal">0</b></div>
@@ -753,11 +777,11 @@ h+='<button class="'+cls+'" onclick="pickDate(\''+which+'\',\''+v+'\')">'+d+'</b
 return h+'</div>';}
 function renderCals(){document.getElementById('calStart').innerHTML=calHTML('start',calStartMonth,calFrom);
 document.getElementById('calEnd').innerHTML=calHTML('end',calEndMonth,calTo);
-document.getElementById('dateSelShow').textContent=(calFrom||calTo)?((calFrom?fmtDate(calFrom):'Start date')+' – '+(calTo?fmtDate(calTo):'End date')):'All dates';}
+document.getElementById('dateSelShow').textContent=(calFrom||calTo)?((calFrom?fmtDate(calFrom):'Start date')+' – '+(calTo?fmtDate(calTo):'End date')):'Select dates';}
 function moveCal(which,n){const d=which==='start'?calStartMonth:calEndMonth;d.setMonth(d.getMonth()+n);renderCals();}
-function pickDate(which,v){if(which==='start'){calFrom=v;if(calTo&&calTo<v)calTo=v;}else{calTo=v;if(calFrom&&calFrom>v)calFrom=v;}renderCals();}
+function pickDate(which,v){if(which==='start'){calFrom=v;if(calTo&&calTo<v)calTo=v;}else{calTo=v;if(calFrom&&calFrom>v)calFrom=v;}document.getElementById('dFrom').value=calFrom;document.getElementById('dTo').value=calTo;const db=document.getElementById('dateBoxTxt');if(db&&calFrom&&calTo)db.textContent=fmtDate(calFrom)+(calFrom===calTo?'':' – '+fmtDate(calTo));renderCals();}
 function clearDates(){calFrom='';calTo='';document.getElementById('dFrom').value='';document.getElementById('dTo').value='';closeDatePop();setRange('all',document.querySelector('.dbtn[data-range="all"]'));}
-function applyDates(){if(!calFrom||!calTo)return alert('Please select both dates');
+function applyDates(){if(!calFrom)calFrom=document.getElementById('dFrom').value;if(!calTo)calTo=document.getElementById('dTo').value;if(!calFrom||!calTo)return openDatePop();
 document.getElementById('dFrom').value=calFrom;document.getElementById('dTo').value=calTo;closeDatePop();
 document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('on'));setRange('custom',null);}
 function setRange(kind,btn){const now=new Date();let from='',to='',label='All time';
@@ -769,7 +793,7 @@ if(!from||!to)return alert('Please select both dates');if(from>to){const t=from;
 label=from+' to '+to}
 if(kind!=='custom'){document.getElementById('dFrom').value='';document.getElementById('dTo').value=''}range={from,to,label};
 document.querySelectorAll('.dbtn').forEach(b=>b.classList.toggle('on',b===btn));
-document.querySelector('.datebar').title=label;const db=document.getElementById('dateBoxTxt');if(db)db.textContent=(from&&to)?fmtDate(from)+(from===to?'':' – '+fmtDate(to)):'All dates';loadOrders();}
+document.querySelector('.datebar').title=label;const db=document.getElementById('dateBoxTxt');if(db)db.textContent=(from&&to)?fmtDate(from)+(from===to?'':' – '+fmtDate(to)):'Select dates';loadOrders();}
 async function loadOrders(){try{
 const q=new URLSearchParams();if(range.from)q.set('from',range.from);if(range.to)q.set('to',range.to);
 const r=await fetch('/api/orders.php?'+q.toString());const j=await r.json().catch(()=>null);

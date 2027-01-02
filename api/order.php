@@ -78,14 +78,25 @@ try {
     tp_json(['ok' => false, 'error' => 'Could not save the order.'], 500);
 }
 
-// Order notification email — panel bell ke saath orders@trendypak.com par bhi.
+// Order notification email — panel bell ke saath dono email par:
+// orders@trendypak.com aur main Gmail alriyaan74@gmail.com (taake miss na ho,
+// Gmail par phone notification aa jata hai).
 // Email fail ho jaye to bhi order save rehta hai, customer ko error nahi milta.
 $emailSent = false;
 try {
     $cfg = tp_config();
-    $to = trim((string)($cfg['notify_email'] ?? 'orders@trendypak.com'));
+    // notify_email config mein ek ya comma se alag kai email ho sakti hain;
+    // dono pakki email hamesha shamil rakho, chahe server config purani ho.
+    $recipients = ['orders@trendypak.com', 'alriyaan74@gmail.com'];
+    foreach (explode(',', (string)($cfg['notify_email'] ?? '')) as $candidate) {
+        $candidate = strtolower(trim($candidate));
+        if (filter_var($candidate, FILTER_VALIDATE_EMAIL)) {
+            $recipients[] = $candidate;
+        }
+    }
+    $to = implode(', ', array_values(array_unique($recipients)));
     $from = trim((string)($cfg['from_email'] ?? 'orders@trendypak.com'));
-    if (filter_var($to, FILTER_VALIDATE_EMAIL)) {
+    if ($to !== '') {
         $orderNo = 'TP-' . str_pad((string)$orderId, 6, '0', STR_PAD_LEFT);
         $lines = ["A new order has arrived on TrendyPak.com.", "", "Order: $orderNo", ""];
         foreach ($clean as $it) {

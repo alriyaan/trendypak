@@ -14,8 +14,8 @@ return [
     // Yahi password admin-panel.html par login ke liye lagega.
     'admin_password' => '',
 
-    // Har naye order ki email is address par jayegi (panel bell ke saath).
-    'notify_email' => 'orders@trendypak.com',
+    // Har naye order ki email dono address par jayegi (panel bell ke saath).
+    'notify_email' => 'orders@trendypak.com, alriyaan74@gmail.com',
     'from_email' => 'orders@trendypak.com',
 
     // Forgot password ka reset link is email par jayega.

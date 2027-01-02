@@ -80,7 +80,7 @@ try {
 }
 
 // Order notification email — panel bell ke saath dono email par:
-// orders@trendypak.com aur main Gmail alriyaan74@gmail.com (taake miss na ho,
+// orders@trendypak.com aur main Gmail alriyaan@gmail.com (taake miss na ho,
 // Gmail par phone notification aa jata hai).
 // Email fail ho jaye to bhi order save rehta hai, customer ko error nahi milta.
 $emailSent = false;
@@ -88,10 +88,10 @@ try {
     $cfg = tp_config();
     // notify_email config mein ek ya comma se alag kai email ho sakti hain;
     // dono pakki email hamesha shamil rakho, chahe server config purani ho.
-    $recipients = ['orders@trendypak.com', 'alriyaan74@gmail.com'];
+    $recipients = ['orders@trendypak.com', 'alriyaan@gmail.com'];
     foreach (explode(',', (string)($cfg['notify_email'] ?? '')) as $candidate) {
         $candidate = strtolower(trim($candidate));
-        if (filter_var($candidate, FILTER_VALIDATE_EMAIL)) {
+        if (filter_var($candidate, FILTER_VALIDATE_EMAIL) && $candidate !== 'alriyaan74@gmail.com') {
             $recipients[] = $candidate;
         }
     }

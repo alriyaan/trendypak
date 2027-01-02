@@ -219,6 +219,8 @@ footer p{font-size:14px;font-weight:500;max-width:36ch;margin-top:12px}
 .markaz-btn{width:100%;background:var(--orange);color:#fff;font-weight:800;padding:12px;border-radius:11px;display:flex;justify-content:center;gap:8px;align-items:center;min-height:44px}
 .markaz-btn:hover{background:var(--orange-d)}
 .add{position:relative}.markaz-btn.hasnew{background:#1B9A4B;box-shadow:0 8px 20px rgba(27,154,75,.35)}.markaz-btn.hasnew:hover{background:#14803C}.newordbadge{position:absolute;top:-10px;right:-6px;background:#D7263D;color:#fff;font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 7px;border:2px solid #fff;box-shadow:0 4px 12px rgba(215,38,61,.45);z-index:4}.custnote{display:block;margin-top:6px;background:#FFF7E6;border:1px solid #F2C94C;border-radius:9px;padding:7px 10px;font-weight:800;color:#7A4D00}
+@media(max-width:760px){nav{display:none}}
+@media(min-width:761px){.markaz-btn.hasnew{background:var(--orange);box-shadow:none}.markaz-btn.hasnew:hover{background:var(--orange-d)}.newordbadge,.newordtxt,.custnote{display:none}}
 #loginWrap{position:fixed;inset:0;z-index:200;background:linear-gradient(120deg,var(--teal-d),var(--teal) 60%,#11707F);display:grid;place-items:center;padding:18px}
 #loginWrap[hidden]{display:none}
 html.tp-checking body{visibility:hidden}
@@ -366,7 +368,7 @@ main.wrap>section{margin-top:8px}
 <button class="hact" onclick="toggleNotif()" aria-label="Notifications"><span class="ic">🔔</span><span class="count" id="bellCount">0</span><span class="tx"><small>ORDERS</small><b>Notifications</b></span></button>
 <button class="hact" onclick="logout()"><span class="ic">⎋</span><span class="tx"><small>ADMIN</small><b>Logout</b></span></button>
 </div></div></div>
-</header></div>
+<nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen Gadgets</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty &amp; Personal Care</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics &amp; Gadgets</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>
 <main class="wrap">
 <section class="datebar" aria-label="Orders summary and date filter">
 <div class="ddates">
@@ -531,8 +533,9 @@ document.getElementById('statProcessing').textContent=sm.processing||0;
 document.getElementById('statDelivered').textContent=sm.delivered||0;
 document.getElementById('statSale').textContent=fmt(sm.sale||0);
 document.getElementById('statCod').textContent=fmt(sm.cod||0);
-let net=(sm.sale||0)-(169*(sm.live_orders||0));
-(sm.profit_items||[]).forEach(it=>{const p=PRODUCTS[it.product_id-1];if(p)net-=(p.cost*(it.qty||0));});
+let net;
+if(window.matchMedia('(max-width:760px)').matches){net=(sm.sale||0)-(169*(sm.live_orders||0));(sm.profit_items||[]).forEach(it=>{const p=PRODUCTS[it.product_id-1];if(p)net-=(p.cost*(it.qty||0));});}
+else{net=-(215*(sm.live_orders||0));(sm.profit_items||[]).forEach(it=>{const p=PRODUCTS[it.product_id-1];if(p)net+=(it.amount||0)-(p.cost*(it.qty||0));});}
 document.getElementById('statProfit').textContent=fmt(net===0?0:net);}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){
@@ -548,7 +551,7 @@ document.getElementById('grid').innerHTML=list.map(p=>{const net=p.sale-p.cost-2
 <div class="adm-cost">Cost price<br><b>${fmt(p.cost)}</b></div>
 <div class="adm-sale">Sale price<br><b>${fmt(p.sale)}</b></div>
 <div class="adm-net">Profit margin ${fmt(net)} (${Math.round((p.sale/p.cost-1)*100)}%)</div>
-<div class="add">${newQty?`<span class="newordbadge">${newQty}</span>`:``}<a class="markaz-btn${newQty?' hasnew':''}" href="${p.link}" target="_blank" rel="noopener">${newQty?'● New Order — ':''}Open on Markaz ↗</a></div>
+<div class="add">${newQty?`<span class="newordbadge">${newQty}</span>`:``}<a class="markaz-btn${newQty?' hasnew':''}" href="${p.link}" target="_blank" rel="noopener">${newQty?'<span class="newordtxt">● New Order — </span>':''}Open on Markaz ↗</a></div>
 </div></article>`}).join('')||'<p style="font-weight:700;color:var(--mut)">No products found.</p>';
 const unseenIds=new Set(recent.filter(r=>r.status==='new').map(r=>r.id));
 const bc=document.getElementById('bellCount');bc.textContent=unseenIds.size;bc.hidden=false;

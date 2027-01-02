@@ -397,6 +397,18 @@ body.ordview .ordentry{display:none}
 .nrow.unread{border-color:#D7263D;background:#FFF7F8}.nrow b{color:var(--teal-d)}.nrow small{display:block;color:var(--mut);font-weight:700;margin-top:2px}
 .nacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.markall{background:var(--teal);color:#fff;font-weight:900;padding:11px 18px;border-radius:999px;min-height:46px;margin-top:12px}
 @media(max-width:760px){.notifbox{top:64px;right:12px}.ordcard{padding:15px}.ordmoney{gap:8px}}
+/* Top bar one line: TrendyPak name + Orders left, notification center, logout right */
+.hrow{flex-wrap:nowrap}
+@media(max-width:760px){
+.hrow{flex-wrap:wrap;gap:8px;padding:10px 0}
+.hrow .logo{font-size:23px;order:1}
+.hrow .logo small{display:none}
+.hacts{order:2;margin-left:auto;gap:2px;flex-wrap:nowrap}
+.hact{padding:5px 6px}
+.hact .ic{width:36px;height:36px}
+.count{left:30px}
+.search{order:3;flex-basis:100%;max-width:none}
+}
 </style></head>
 <body>
 <div id="loginWrap" hidden><div class="login-card">
@@ -426,8 +438,8 @@ body.ordview .ordentry{display:none}
 <div class="logo" onclick="setCat('all')">Trendy<span>Pak</span><small>TRENDYPAK.COM</small></div>
 <form class="search" onsubmit="event.preventDefault();render()"><input id="q" type="search" placeholder="Search products…" aria-label="Search products" oninput="render()"><button type="submit">Search</button></form>
 <div class="hacts">
-<button class="hact" onclick="toggleNotif()" aria-label="Notifications"><span class="ic">🔔</span><span class="count" id="bellCount" hidden>0</span><span class="tx"><small>NOTIFICATIONS</small><b>Notifications</b></span></button>
 <button class="hact" onclick="showOrders()" aria-label="Orders"><span class="ic">📦</span><span class="count" id="ordPendingCount" hidden>0</span><span class="tx"><small>ORDERS</small><b>Orders</b></span></button>
+<button class="hact" onclick="toggleNotif()" aria-label="Notifications"><span class="ic">🔔</span><span class="count" id="bellCount" hidden>0</span><span class="tx"><small>NOTIFICATIONS</small><b>Notifications</b></span></button>
 <button class="hact" onclick="logout()"><span class="ic">⎋</span><span class="tx"><small>ADMIN</small><b>Logout</b></span></button>
 </div></div></div>
 <nav><div class="wrap" id="nav"><button class="all on" data-cat="all" onclick="setCat('all',this)">All Products</button><button data-cat="winter" onclick="setCat('winter',this)">Winter Essentials</button><button data-cat="kitchen" onclick="setCat('kitchen',this)">Home &amp; Kitchen Gadgets</button><button data-cat="beauty" onclick="setCat('beauty',this)">Beauty &amp; Personal Care</button><button data-cat="fashion" onclick="setCat('fashion',this)">Fashion Accessories</button><button data-cat="electronics" onclick="setCat('electronics',this)">Electronics &amp; Gadgets</button><button data-cat="kids" onclick="setCat('kids',this)">Kids &amp; Baby</button></div></nav></header></div>

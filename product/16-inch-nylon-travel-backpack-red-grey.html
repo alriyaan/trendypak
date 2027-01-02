@@ -298,9 +298,15 @@ img.prod{background:transparent!important;box-shadow:none!important;border:none!
 <p class="price">Rs 2,299 <s>Rs 3,499</s> <span class="off">-34% OFF</span></p>
 <p class="desc">Perfect for daily use in Pakistan’s hot weather, this stylish 16-inch backpack keeps your essentials cool and organized. Whether you’re heading to work, school, or a casual outing, its durable nylon construction ensures long-lasting performance without the heavy weight. The sleek design with multiple zippered compartments makes it ideal for both urban and travel settings. Made from premium quality nylon, this backpack is built to withstand daily wear and tear while remaining lightweight. Its stylish look, available in trendy red and beige, makes it a fashionable choice for any occasion. The zippers are smooth and reliable, and the soft…</p>
 <ul class="points"><li>The sleek design with multiple zippered compartments makes it ideal for both urban and travel settings.</li><li>Its stylish look, available in trendy red and beige, makes it a fashionable choice for any occasion.</li><li>The zippers are smooth and reliable, and the soft…</li></ul>
+<style>.tp-colors{margin:14px 0 4px}.tp-colors .tp-clabel{font-weight:800;color:#0B5563;margin-bottom:8px}.tp-crow{display:flex;gap:14px;flex-wrap:wrap}.tp-cbtn{background:#fff;border:2px solid #d7e3e6;border-radius:12px;padding:8px 10px 6px;cursor:pointer;text-align:center;min-width:74px;font:inherit}.tp-cbtn .tp-dot{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 5px;border:2px solid #c9d6da}.tp-cbtn .tp-cname{display:block;font-size:13px;font-weight:800;color:#1B2A2E}.tp-cbtn.on{border-color:#F26522;box-shadow:0 0 0 2px #FDE3D3}.tp-cmsg{display:none;color:#D92D20;font-weight:800;font-size:13.5px;margin-top:8px}</style>
+<div class="tp-colors" id="tpColors"><div class="tp-clabel">Select Color: <span id="tpSelColor">—</span></div><div class="tp-crow">
+<button type="button" class="tp-cbtn" data-color="Grey" onclick="selectColor('Grey',this)"><span class="tp-dot" style="background:#8A8D93"></span><span class="tp-cname">Grey</span></button>
+<button type="button" class="tp-cbtn" data-color="Red" onclick="selectColor('Red',this)"><span class="tp-dot" style="background:#C0392B"></span><span class="tp-cname">Red</span></button>
+<button type="button" class="tp-cbtn" data-color="Black" onclick="selectColor('Black',this)"><span class="tp-dot" style="background:#111111"></span><span class="tp-cname">Black</span></button>
+</div><div class="tp-cmsg" id="tpColorMsg">Please select a color first — Grey, Red or Black.</div></div>
 <button class="btn add" id="addBtn" onclick="addCart(false)">Add to Cart</button>
 <button class="btn buy" onclick="addCart(true)">Buy Now — Cash on Delivery</button>
-<a class="btn wa" href="https://wa.me/923358378698?text=I%20want%20to%20order%3A%2016%20Inch%20Nylon%20Travel%20Backpack%20Red%20Grey%20Women%20-%20Rs%202%2C299%20%28Cash%20on%20Delivery%29" target="_blank" rel="noopener">Order on WhatsApp</a>
+<a class="btn wa" onclick="return waColorCheck()" href="https://wa.me/923358378698?text=I%20want%20to%20order%3A%2016%20Inch%20Nylon%20Travel%20Backpack%20Red%20Grey%20Women%20-%20Rs%202%2C299%20%28Cash%20on%20Delivery%29" target="_blank" rel="noopener">Order on WhatsApp</a>
 <div class="trust"><div>💵 Cash on Delivery<br>Pay at your door</div><div>🚚 Delivery Rs 199<br>Free over Rs 2,999</div><div>↩️ 7-Day Easy Return<br>Within 7 days</div></div>
 </div></div>
 <section class="box pdetails"><h2>Product Details</h2><p>A 16-inch nylon backpack in red and grey for women who need a practical bag for work, school, casual outings or travel. Its multiple zippered compartments help keep daily essentials organised and easy to reach, while the lightweight nylon build makes it comfortable to carry through busy days in the city.</p><ul><li>16-inch size for carrying daily essentials easily</li><li>Nylon build with a lightweight comfortable feel</li><li>Multiple zippered compartments help keep things organised</li><li>Suitable for work, school and travel</li><li>Red and grey colour combination for women</li></ul></section>
@@ -312,13 +318,18 @@ img.prod{background:transparent!important;box-shadow:none!important;border:none!
 var PID=93;
 function cart(){try{return JSON.parse(localStorage.getItem("trendypak-cart-v1")||"{}")||{}}catch(e){return {}}}
 function paint(){var b=document.getElementById("addBtn");if(cart()[PID]){b.textContent="✓ Added — View Cart";b.classList.add("added");b.onclick=function(){location.href="../?cart=1"}}}
-function addCart(buy){var c=cart();c[PID]=(c[PID]||0)+1;try{localStorage.setItem("trendypak-cart-v1",JSON.stringify(c))}catch(e){}
+function selColor(){try{return (JSON.parse(localStorage.getItem("trendypak-colors-v1")||"{}")||{})[PID]||""}catch(e){return ""}}
+function paintColor(){var s=selColor();document.getElementById("tpSelColor").textContent=s||"—";document.querySelectorAll(".tp-cbtn").forEach(function(b){b.classList.toggle("on",b.dataset.color===s)});if(s){document.getElementById("tpColorMsg").style.display="none";document.querySelectorAll("a.wa,a.wa-float-p").forEach(function(a){var u=new URL(a.href);u.searchParams.set("text","I want to order: 16 Inch Nylon Travel Backpack Red Grey Women - Color: "+s+" - Rs 2,299 (Cash on Delivery)");a.href=u.toString()})}}
+function selectColor(name,btn){var c={};try{c=JSON.parse(localStorage.getItem("trendypak-colors-v1")||"{}")||{}}catch(e){}c[PID]=name;try{localStorage.setItem("trendypak-colors-v1",JSON.stringify(c))}catch(e){}paintColor()}
+function needColor(){if(selColor())return false;var m=document.getElementById("tpColorMsg");m.style.display="block";document.getElementById("tpColors").scrollIntoView({behavior:"smooth",block:"center"});return true}
+function waColorCheck(){return !needColor()}
+function addCart(buy){if(needColor())return;var c=cart();c[PID]=(c[PID]||0)+1;try{localStorage.setItem("trendypak-cart-v1",JSON.stringify(c))}catch(e){}
  if(buy){location.href="../?view=checkout"}else{paint();paintCount()}}
 
 
 function paintCount(){var c=cart(),n=0;for(var k in c)n+=c[k];var e=document.getElementById("ccount");if(e){e.textContent=n;e.hidden=!n}}
-paint();paintCount();
-</script><a class="wa-float-p" href="https://wa.me/923358378698?text=I%20want%20to%20order%3A%2016%20Inch%20Nylon%20Travel%20Backpack%20Red%20Grey%20Women%20-%20Rs%202%2C299%20%28Cash%20on%20Delivery%29" target="_blank" rel="noopener" aria-label="Order on WhatsApp">Order on WhatsApp</a><script>(function(){function t(){var w=document.querySelector('.wrap');var show=w&&w.getBoundingClientRect().bottom<window.innerHeight-40;document.body.classList.toggle('wa-show-p',!!show)}addEventListener('scroll',t,{passive:true});addEventListener('resize',t);t()})();</script><script>
+paint();paintCount();paintColor();
+</script><a class="wa-float-p" onclick="return waColorCheck()" href="https://wa.me/923358378698?text=I%20want%20to%20order%3A%2016%20Inch%20Nylon%20Travel%20Backpack%20Red%20Grey%20Women%20-%20Rs%202%2C299%20%28Cash%20on%20Delivery%29" target="_blank" rel="noopener" aria-label="Order on WhatsApp">Order on WhatsApp</a><script>(function(){function t(){var w=document.querySelector('.wrap');var show=w&&w.getBoundingClientRect().bottom<window.innerHeight-40;document.body.classList.toggle('wa-show-p',!!show)}addEventListener('scroll',t,{passive:true});addEventListener('resize',t);t()})();</script><script>
 document.querySelectorAll('.gal').forEach(function(g){
  var track=g.querySelector('.gal-track'),thumbs=g.querySelectorAll('.gal-thumbs button');
  if(!track||!thumbs.length)return;

@@ -10,6 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 }
 
 $db = tp_db();
+tp_order_tables($db);
 
 // Date filter: ?from=YYYY-MM-DD&to=YYYY-MM-DD (dono shamil). Khali = saray orders.
 $from = trim((string)($_GET['from'] ?? ''));

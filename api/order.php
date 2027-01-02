@@ -52,6 +52,7 @@ $delivery = $subtotal >= 2999 ? 0 : 199;
 $total = $subtotal + $delivery;
 
 $db = tp_db();
+tp_order_tables($db);
 $db->beginTransaction();
 try {
     $st = $db->prepare(

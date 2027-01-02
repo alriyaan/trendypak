@@ -31,6 +31,7 @@ if ($id <= 0 || !preg_match('/^03\d{9}$/', $phone)) {
 usleep(250000);
 
 $db = tp_db();
+tp_order_tables($db);
 
 // Tracking columns puranay database mein na hon to bhi kaam chalay.
 $cols = $db->query(

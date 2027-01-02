@@ -306,7 +306,7 @@ function orderText(d){
 function waOrder(){if(!cartItems().length){toast("Your cart is empty");return}
  var d=($("#i-name")&&val("name"))?{name:val("name"),phone:val("phone"),city:val("city"),area:val("area"),addr:val("addr"),note:val("note")}:null;
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(orderText(d)),"_blank")}
-function placeOrder(){
+async function placeOrder(){
  var d={name:val("name"),phone:val("phone").replace(/[\s-]/g,""),city:val("city"),area:val("area"),addr:val("addr"),note:val("note")};
  var bad=[];
  if(d.name.length<3)bad.push("name");
@@ -315,13 +315,23 @@ function placeOrder(){
  if(d.addr.length<10)bad.push("addr");
  ["name","phone","city","addr"].forEach(function(k){$("#f-"+k).classList.toggle("bad",bad.indexOf(k)>-1)});
  if(bad.length){$("#i-"+bad[0]).focus();toast("Please complete the highlighted fields");return}
- lastOrder={d:d,text:orderText(d),total:subtotal()+ship(),items:cartItems().map(function(x){return{name:x.p.name+colorTxt(x),q:x.q,price:x.p.price,img:x.p.img}}),no:"TP-"+String(Date.now()).slice(-6)};
- // Order backend par bhi save karo (admin panel ke liye). WhatsApp wala
- // rasta waisa hi hai — backend fail ho jaye to bhi order rukta nahi.
- try{fetch("/api/order.php",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
-  body:JSON.stringify({name:d.name,phone:d.phone,city:d.city,area:d.area,address:d.addr,note:d.note,
-   items:cartItems().map(function(x){return{id:x.p.id,name:x.p.name+colorTxt(x),cat:x.p.cat,qty:x.q,price:x.p.price}})})})
-  .then(function(r){return r.json()}).then(function(j){if(j&&j.order_no&&lastOrder)lastOrder.no=j.order_no}).catch(function(){});}catch(e){}
+ lastOrder={d:d,text:orderText(d),total:subtotal()+ship(),items:cartItems().map(function(x){return{name:x.p.name+colorTxt(x),q:x.q,price:x.p.price,img:x.p.img}}),no:""};
+ // Order pehle backend par save confirm karo (admin panel + email ke liye).
+ // Save fail ho to jhooti success nahi: cart waisa hi rehta hai, customer
+ // dobara try ya WhatsApp se bhej sakta hai.
+ var btn=document.querySelector(".place-order");if(btn){btn.disabled=true;btn.textContent="Placing your order…"}
+ try{
+  var r=await fetch("/api/order.php",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({name:d.name,phone:d.phone,city:d.city,area:d.area,address:d.addr,note:d.note,
+    items:cartItems().map(function(x){return{id:x.p.id,name:x.p.name+colorTxt(x),cat:x.p.cat,qty:x.q,price:x.p.price}})})});
+  var j=await r.json().catch(function(){return null});
+  if(!r.ok||!j||!j.ok||!j.order_no)throw new Error((j&&j.error)||"save failed");
+  lastOrder.no=j.order_no;
+ }catch(e){
+  if(btn){btn.disabled=false;btn.textContent="Place Order — "+rs(subtotal()+ship())}
+  toast("Order save nahi ho saka. Dobara try karein ya neeche WhatsApp se bhej dein.");
+  return;
+ }
  view={t:"success"};cart={};syncHeader();render();window.scrollTo(0,0);
 }
 function successHTML(){

@@ -27,6 +27,7 @@ if ($trackingUrl !== '' && !preg_match('#^https?://#i', $trackingUrl)) {
 }
 
 $db = tp_db();
+tp_order_tables($db);
 
 // Puranay database mein tracking columns na hon to pehli dafa bana dein.
 $cols = $db->query(

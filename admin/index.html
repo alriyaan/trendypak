@@ -607,10 +607,11 @@ document.querySelectorAll('.dbtn').forEach(b=>b.classList.toggle('on',b===btn));
 document.querySelector('.datebar').title=label;loadOrders();}
 async function loadOrders(){try{
 const q=new URLSearchParams();if(range.from)q.set('from',range.from);if(range.to)q.set('to',range.to);
-const r=await fetch('/api/orders.php?'+q.toString());const j=await r.json();
-if(!j.ok){if(r.status===401){showLoginPage();return}}
+const r=await fetch('/api/orders.php?'+q.toString());const j=await r.json().catch(()=>null);
+if(!j||!j.ok){if(r.status===401){showLoginPage();return}
+document.getElementById('notifList').innerHTML='<p style="color:#D92D4E;font-weight:800;padding:10px 0">Orders load nahi ho sakay — backend error hai, ye zero asal nahi hai. Page refresh karein.</p>';return}
 orders=j.by_product||{};byCategory=j.by_category||{};notifs=j.orders||[];recent=j.recent||[];totalOrders=j.total_orders||0;summary=j.summary||{};
-render();}catch(e){}}
+render();}catch(e){document.getElementById('notifList').innerHTML='<p style="color:#D92D4E;font-weight:800;padding:10px 0">Orders load nahi ho sakay — connection/backend error hai, ye zero asal nahi hai.</p>'}}
 function copyCust(btn){navigator.clipboard.writeText(btn.dataset.copy).then(()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)})}
 async function saveOrder(id,btn){const box=btn.closest('.ostatus');const body={id,status:box.querySelector('.o-st').value,courier:box.querySelector('.o-courier').value,tracking_no:box.querySelector('.o-track').value,tracking_url:box.querySelector('.o-url').value,markaz_order_no:box.querySelector('.o-markaz').value};
 btn.disabled=true;btn.textContent='Saving…';

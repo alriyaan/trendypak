@@ -23,6 +23,7 @@ if (!preg_match('/^03\d{9}$/', $phone)) {
 usleep(250000);
 
 $db = tp_db();
+tp_order_tables($db);
 
 $cols = $db->query(
     "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
